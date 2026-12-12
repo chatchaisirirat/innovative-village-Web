@@ -18,7 +18,7 @@
     ['C1', 'C1', 'cowork', 42.5, 42.7, 'XL', 'Karaoke'], ['C4', 'C4', 'cowork', 37.4, 22.5, 'M'],
     ['C6', 'C6', 'cowork', 33.4, 37.8, 'L', 'Sound Lab', 'Monitor + Sound'], ['C8', 'C8', 'cowork', 32.9, 19.3, 'S', '(Bitcoin)'],
     ['C9', 'C9', 'cowork', 26.8, 16.4, 'XL'], ['D1', 'D1', 'cowork', 63.7, 45.1],
-    ['A3A4', 'A3–A4', 'cowork', 68.9, 65.2, '', 'Outdoor', '', 7.6, 8.6],
+    ['A3A4', 'A3–A4', 'cowork', 68.9, 65.2, '', 'Camping', '', 7.6, 8.6],
     ['C3', 'C3', 'facility', 45.6, 23.9, '', 'Minimart'], ['C7', 'C7', 'facility', 32.3, 26.8, '', 'Massage'],
     ['C12', 'C12', 'facility', 15.6, 33.3, '', 'Pilates'],
     ['C13', 'C13', 'villager', 17.5, 13.4], ['B7', 'B7', 'villager', 22.5, 47.8], ['B6', 'B6', 'villager', 34.7, 54.1],
