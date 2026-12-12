@@ -222,7 +222,7 @@
 .mx-works{background:var(--b700)}
 .mx-horizon.h4{top:0}
 .mx-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:52px}
-.mx-gal li{display:flex;flex-direction:column;gap:14px}
+.mx-gal li{display:flex;flex-direction:column;gap:14px;min-width:0}
 .mx-gal li.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:center}
 .mx-gal .g{display:block;width:100%;padding:0;border:3px solid #fff;border-radius:16px;overflow:hidden;background:var(--b600);cursor:zoom-in;box-shadow:0 8px 0 var(--b900);aspect-ratio:4/3;transition:transform .25s var(--smooth),box-shadow .25s}
 .mx-gal li.big .g{aspect-ratio:992/440}
@@ -367,7 +367,13 @@
   .mx-tl::before{display:none}
   .mx-courses ul{grid-template-columns:1fr}
   .mx-gal{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mx-gal li.big{grid-template-columns:1fr}
+  .mx-gal li.big{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1340px){
+  /* labels would run past the screen edge: list them under the loop, left loop | right loop */
+  .mx-labels{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));grid-template-rows:repeat(3,auto);grid-auto-flow:column;justify-content:center;gap:14px 72px;margin-top:16px}
+  .mx-labels li,.mx-labels li.l,.mx-labels li.r{position:static;transform:none;flex-direction:row;white-space:normal}
+  .mx-pm{margin-top:44px}
 }
 @media (max-width:760px){
   .mx-art{margin-left:12%;width:88%}
@@ -376,7 +382,7 @@
   .mx-seg{display:flex;width:100%}
   .mx-seg .half{flex:1;justify-content:center;padding-inline:10px}
   .mx-inf-svg{width:100%}
-  .mx-labels{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:28px}
+  .mx-labels{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:10px 16px;margin-top:28px}
   .mx-labels li,.mx-labels li.l,.mx-labels li.r{position:static;transform:none;flex-direction:row;white-space:normal;font-size:17px}
   .mx-pm{margin-top:36px}
   .mx-phones{height:460px;max-width:340px}
@@ -384,9 +390,9 @@
   .mx-bub{position:relative;left:auto;top:auto;margin:0;flex:none;scroll-snap-align:start}
   .mx-bub.ring{display:none}
   .mx-tl{grid-template-columns:1fr}
-  .mx-gal{grid-template-columns:1fr}
+  .mx-gal{grid-template-columns:minmax(0,1fr)}
   .mx-gal li.wide{grid-column:auto}
-  .mx-gal li.wide .g{aspect-ratio:4/3;flex:none}
+  .mx-gal li.wide .g{aspect-ratio:4/3;flex:none;height:auto}
   .mx-fcard{grid-template-columns:1fr}
   .mx-strip{margin-inline:0}
 }
