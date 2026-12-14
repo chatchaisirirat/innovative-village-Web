@@ -576,5 +576,11 @@ main{overflow-x:clip}
 .r3d-tools button{min-height:34px;padding:0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--charcoal);font:500 13px var(--font-th);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .r3d-tools button:hover,.r3d-tools button[aria-pressed="true"]{background:var(--lime)}
 .r3d-hint{position:absolute;left:10px;bottom:8px;margin:0;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.85);font:12px var(--font-th);color:var(--muted)}
-.r3d.r3d-fs{aspect-ratio:auto;width:100vw;height:100vh}
 @media (max-width:560px){.r3d-hint{display:none}.r3d-tools button{min-height:32px;padding:0 10px}}
+.r3d-wide{aspect-ratio:16/9;max-height:78vh;width:100%;border:1px solid #cfcfcf}
+.r3d-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;aspect-ratio:16/10;border:0;cursor:pointer;font-family:var(--font-th);color:var(--charcoal);background:radial-gradient(circle at 50% 40%,#fff 0,var(--light) 70%)}
+.r3d-link[hidden]{display:none}
+.r3d-link b{font-size:18px;font-weight:600}
+.r3d-link span:last-child{font-size:14px;color:var(--muted)}
+.r3d-link:hover .r3d-badge{transform:scale(1.08)}
+@media (max-width:760px){.r3d-wide{aspect-ratio:4/5;max-height:80vh}}

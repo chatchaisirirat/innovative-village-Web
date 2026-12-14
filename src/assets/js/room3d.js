@@ -37,6 +37,9 @@ export function mountRoom3D(host, opts) {
   controls.addEventListener('change', draw);
   function size() {
     const w = stage.clientWidth || 1, h = stage.clientHeight || 1;
+    // fixed pixel budget: a big viewer keeps the same GPU cost as a small one (set once per resize, never mid-drag)
+    const pr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1.4e6 / (w * h)));
+    renderer.setPixelRatio(Math.max(pr, 0.75));
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
     draw();
   }

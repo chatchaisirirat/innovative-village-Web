@@ -22,20 +22,16 @@
       var k = b.dataset.r3d;
       if (k === 'roof') b.setAttribute('aria-pressed', api.toggleRoof() ? 'true' : 'false');
       if (k === 'home') api.home();
-      if (k === 'full') {
-        var fs = document.fullscreenElement;
-        if (fs) document.exitFullscreen && document.exitFullscreen();
-        else if (box.requestFullscreen) box.requestFullscreen().catch(function () {});
-      }
     });
-    document.addEventListener('fullscreenchange', function () {
-      var on = document.fullscreenElement === box;
-      box.classList.toggle('r3d-fs', on);
-      var fb = tools.querySelector('[data-r3d="full"]'); if (fb) fb.textContent = on ? 'ออกจากเต็มจอ' : 'เต็มจอ';
+    var link = document.getElementById('p-3d-link');
+    if (link) link.addEventListener('click', function () {
+      box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      open();
     });
     return {
       show: function (on) {
         box.hidden = !on;
+        var l = document.getElementById('p-3d-link'); if (l) l.hidden = !on;
         if (api) { if (on) api.start(); else api.stop(); }
       }
     };

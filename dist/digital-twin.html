@@ -61,21 +61,11 @@
     <!-- DETAIL PANEL -->
     <aside class="panel" id="panel" aria-live="polite">
       <div class="ph ph-b r-16-10" role="img" id="p-photo" aria-label="">[ภาพ]</div>
-      <div class="r3d" id="p-3d" hidden>
-        <div class="r3d-stage" aria-label="โมเดล 3D ห้อง A3–A4 หมุนดูด้วยการลาก ซูมด้วยล้อเมาส์หรือสองนิ้ว"></div>
-        <button type="button" class="r3d-open" id="r3d-open">
-          <span class="r3d-badge" aria-hidden="true">3D</span>
-          <b>ดูห้อง A3–A4 แบบ 3D</b>
-          <span>หมุน ซูม และดูภายในห้องได้</span>
-        </button>
-        <p class="r3d-status" hidden></p>
-        <div class="r3d-tools" hidden>
-          <button type="button" data-r3d="roof" aria-pressed="false">หลังคา</button>
-          <button type="button" data-r3d="home">มุมเริ่มต้น</button>
-          <button type="button" data-r3d="full">เต็มจอ</button>
-        </div>
-        <p class="r3d-hint" hidden>ลากเพื่อหมุน · เลื่อนล้อ/จีบนิ้วเพื่อซูม · คลิกขวาลากเพื่อเลื่อน</p>
-      </div>
+      <button type="button" class="r3d-link" id="p-3d-link" hidden>
+        <span class="r3d-badge" aria-hidden="true">3D</span>
+        <b>ดูห้อง A3–A4 แบบ 3D</b>
+        <span>เปิดโมเดลขนาดใหญ่ด้านล่าง ↓</span>
+      </button>
       <div class="in">
         <div class="stack" style="gap:6px">
           <span class="cat"><span class="dot" id="p-dot" aria-hidden="true"></span><span id="p-cat"></span></span>
@@ -88,6 +78,22 @@
       </div>
     </aside>
   </div>
+
+  <!-- 3D (A3–A4 only) — full width so it never needs fullscreen -->
+    <div class="r3d r3d-wide" id="p-3d" hidden>
+      <div class="r3d-stage" aria-label="โมเดล 3D ห้อง A3–A4 หมุนดูด้วยการลาก ซูมด้วยล้อเมาส์หรือสองนิ้ว"></div>
+      <button type="button" class="r3d-open" id="r3d-open">
+        <span class="r3d-badge" aria-hidden="true">3D</span>
+        <b>ดูห้อง A3–A4 แบบ 3D</b>
+        <span>หมุน ซูม และดูภายในห้องได้</span>
+      </button>
+      <p class="r3d-status" hidden></p>
+      <div class="r3d-tools" hidden>
+        <button type="button" data-r3d="roof" aria-pressed="false">หลังคา</button>
+        <button type="button" data-r3d="home">มุมเริ่มต้น</button>
+      </div>
+      <p class="r3d-hint" hidden>ลากเพื่อหมุน · เลื่อนล้อ/จีบนิ้วเพื่อซูม · คลิกขวาลากเพื่อเลื่อน</p>
+    </div>
 
   <!-- LIST VIEW -->
   <section aria-label="รายการยูนิตทั้งหมด" class="th" style="display:flex;flex-direction:column;gap:20px;padding-top:24px;border-top:1px solid var(--light)">
