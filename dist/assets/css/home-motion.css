@@ -438,3 +438,29 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
 /* Growing Together: logo cards pop in on scroll (scale + fade; transform stays free for hover, translate for float) */
 .hm .hm-lg{opacity:0;scale:.85}
 .hm .hm-lg.hm-in{opacity:1;scale:1;transition:opacity .45s var(--d,0s),scale .7s var(--hm-spring) var(--d,0s),transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+
+/* ---------- WHY: A Green Place (reference design) ---------- */
+.why-sec{position:relative;overflow:hidden;background:linear-gradient(180deg,#f6f5f0 0%,#f2f1ea 100%);padding:88px 0 96px}
+.why-leaves{position:absolute;right:-40px;top:-30px;width:min(52vw,760px);opacity:.09;filter:blur(14px);pointer-events:none}
+.why-in{position:relative;display:flex;flex-direction:column;gap:64px}
+.why-head{max-width:none}
+.why-kicker{display:flex;align-items:center;gap:16px}
+.why-sec .eyebrow::before,.why-sec .eyebrow::after{display:none}
+.why-sec .eyebrow{margin:0;padding:0;font-family:'Montserrat',var(--font-en);font-weight:500;font-size:15px;letter-spacing:.2em;color:#3e4a40}
+.why-sec .h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(30px,3.5vw,50px);line-height:1.15;letter-spacing:.005em;color:#1f3224;max-width:none;margin:14px 0 22px}
+.why-sec .sub{color:#4e5650}
+.why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.why-card{display:flex;flex-direction:column;gap:22px;padding:26px 24px 28px;background:#f9f8f4;border:2px solid #dcdbd3;border-radius:18px;box-shadow:0 10px 24px rgba(40,48,36,.06);min-width:0;transition:box-shadow .3s,border-color .3s}
+.why-card:hover{box-shadow:0 16px 34px rgba(40,48,36,.11);border-color:#cfcdc2}
+.why-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.why-tag{padding:6px 12px;border:1.5px solid #d6d5cd;border-radius:6px;background:#efeee8;font:600 12.5px/1 'Montserrat',var(--font-en);letter-spacing:.06em;color:#2f3a31;white-space:nowrap}
+.why-num{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:30px;line-height:1;color:#b8935a;font-variant-numeric:oldstyle-nums;font-feature-settings:"onum"}
+.why-card>svg{width:44px;height:44px;margin-top:2px}
+.why-card h3{margin:4px 0 0;font:700 18.5px/1.25 'Montserrat',var(--font-en);letter-spacing:0;color:#1f3224}
+.why-card p{margin:0;flex:1;font-family:var(--font-th);font-weight:400;font-size:16px;line-height:1.7;color:#2b332d}
+.why-link{display:inline-flex;align-items:center;gap:12px;margin-top:8px;font:500 17px 'Montserrat',var(--font-en);color:#4a5a4e;text-decoration:none}
+.why-link svg{transition:transform .25s}
+.why-link:hover{color:#1f3224}.why-link:hover svg{transform:translateX(4px)}
+@media (max-width:899px){.why-br{display:none}}
+@media (max-width:1100px){.why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.why-sec{padding:64px 0 72px}.why-grid{grid-template-columns:minmax(0,1fr);gap:18px}.why-in{gap:40px}.why-sec .eyebrow{font-size:13px}.why-leaves{width:90vw;opacity:.07}}
