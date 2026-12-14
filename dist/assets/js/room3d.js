@@ -28,7 +28,7 @@ export function mountRoom3D(host, opts) {
   controls.enableDamping = true;
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.minDistance = 1.5; controls.maxDistance = 22;
-  const HOME = { pos: new THREE.Vector3(5.6, 6.2, 7.4), target: new THREE.Vector3(0, 0.7, 0) };
+  const HOME = { pos: new THREE.Vector3(5.0, 5.6, 6.6), target: new THREE.Vector3(0, 0.7, 0) };
   function home() { camera.position.copy(HOME.pos); controls.target.copy(HOME.target); controls.update(); }
   home();
 
@@ -53,6 +53,10 @@ export function mountRoom3D(host, opts) {
     root.traverse((o) => { if (o.isMesh && o.material && o.material.transparent) o.renderOrder = 2; });
     status.hidden = true;
     host.classList.add('r3d-ready');
+    let meshes = 0, tris = 0;
+    root.traverse((o) => { if (o.isMesh) { meshes++; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } });
+    const gl = renderer.getContext();
+    host.dataset.r3dInfo = meshes + ' meshes, ' + Math.round(tris) + ' tris, webgl ' + (gl ? 'ok' : 'none');
     draw();
   }
   function fail() { status.textContent = 'โหลดโมเดล 3D ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง'; }
