@@ -215,3 +215,40 @@
 
   window.IV = { submit: submit, validate: validate, values: values, WD: WD, MO: MO, MONTHS: MONTHS, esc: esc, params: new URLSearchParams(query) };
 })();
+
+/* ---------- header v2: sliding nav underline + sticky hide-on-scroll ---------- */
+(function () {
+  'use strict';
+  var hd = document.querySelector('.site-header'); if (!hd) return;
+  var nav = hd.querySelector('.nav'), ink = nav && nav.querySelector('.nav-ink');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (nav && ink) {
+    var cur = nav.querySelector('a[aria-current="page"]');
+    var place = function (a) {
+      if (!a || getComputedStyle(ink).display === 'none') { ink.style.opacity = '0'; return; }
+      var n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+      ink.style.opacity = '1'; ink.style.width = (r.width - 20) + 'px'; ink.style.translate = (r.left - n.left + 10) + 'px 0';
+    };
+    var settle = function () { place(cur); };
+    nav.addEventListener('pointerover', function (e) { var a = e.target.closest && e.target.closest('a'); if (a && nav.contains(a)) place(a); });
+    nav.addEventListener('pointerleave', settle);
+    nav.addEventListener('focusin', function (e) { if (e.target.tagName === 'A') place(e.target); });
+    nav.addEventListener('focusout', settle);
+    window.addEventListener('resize', settle);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+    settle(); if (!cur) ink.style.opacity = '0';
+  } else if (nav) { hd.classList.add('no-ink'); }
+  var last = window.scrollY, tk = false;
+  window.addEventListener('scroll', function () {
+    if (tk) return; tk = true;
+    requestAnimationFrame(function () {
+      tk = false; var y = window.scrollY, open = nav && nav.classList.contains('open');
+      hd.classList.toggle('hd-scrolled', y > 60);
+      if (!reduce && !open) {
+        if (y > last + 6 && y > 220) hd.classList.add('hd-hide');
+        else if (y < last - 6 || y < 220) hd.classList.remove('hd-hide');
+      }
+      last = y;
+    });
+  }, { passive: true });
+})();
