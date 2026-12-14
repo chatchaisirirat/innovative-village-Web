@@ -8,17 +8,6 @@
 .hm-progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--lime);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
 
 /* ---------- buttons & links (always on) ---------- */
-.home-page .btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .2s var(--hm-snap),box-shadow .2s var(--hm-snap),filter .15s,background .2s,color .2s}
-.home-page .btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 -2px rgba(53,54,58,.18);filter:none}
-.home-page .btn:active{transform:translateY(1px) scale(.98);box-shadow:none;transition-duration:.08s}
-.home-page .btn-lime::after,.home-page .btn-dark::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s var(--hm-smooth);z-index:-1;pointer-events:none}
-.home-page .btn-lime:hover::after,.home-page .btn-dark:hover::after{left:130%}
-.home-page .btn-outline::before,.home-page .btn-ghost::before,.home-page .btn-ghost-lime::before{content:"";position:absolute;inset:0;background:var(--charcoal);clip-path:inset(0 100% 0 0);transition:clip-path .3s var(--hm-smooth);z-index:-1}
-.home-page .btn-ghost-lime::before{background:var(--lime)}
-.home-page .btn-outline:hover,.home-page .btn-ghost:hover{color:var(--white)}
-.home-page .btn-ghost-lime:hover{color:var(--charcoal)}
-.home-page .btn-outline:hover::before,.home-page .btn-ghost:hover::before,.home-page .btn-ghost-lime:hover::before{clip-path:inset(0)}
-.home-page .bg-lime .btn-ghost:hover{color:var(--lime)}
 .home-page .btn-text svg{transition:transform .25s var(--hm-spring)}
 .home-page .btn-text:hover svg{transform:translateX(5px)}
 .home-page .link,.home-page .more{position:relative;display:inline-flex;align-items:center;gap:8px;text-decoration:none}

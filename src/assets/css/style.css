@@ -505,3 +505,55 @@ main{overflow-x:clip}
 .rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rv-d,0s)}
 .rv.rv-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{transform:none;transition:opacity .4s ease}}
+
+/* ---------- Gleam buttons (from ShinyButton prompt, site colours) ----------
+   A light arc runs round the border, dotted speckle + soft sheen inside;
+   on hover/focus the arc widens and an inner glow rises from the bottom. */
+@property --g-a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@property --g-o{syntax:"<angle>";initial-value:0deg;inherits:false}
+@property --g-p{syntax:"<percentage>";initial-value:5%;inherits:false}
+@property --g-s{syntax:"<color>";initial-value:#fff;inherits:false}
+@keyframes g-spin{to{--g-a:360deg}}
+@keyframes g-rot{to{rotate:360deg}}
+.header-cta,.btn-lime,.btn-dark,.btn-outline,.btn-ghost,.btn-ghost-lime{
+  --fill:var(--lime);--edge:var(--fill);--acc:var(--charcoal);--acc2:#f4fbd0;--glow:rgba(255,255,255,.32);--dot:#fff;--sheen:rgba(255,255,255,.7);
+  --g-ease:.8s cubic-bezier(.25,1,.5,1);
+  position:relative;isolation:isolate;overflow:hidden;border:2px solid transparent;border-radius:999px;
+  background:
+    linear-gradient(var(--fill),var(--fill)) padding-box,
+    conic-gradient(from calc(var(--g-a) - var(--g-o)),transparent,var(--acc) var(--g-p),var(--g-s) calc(var(--g-p) * 2),var(--acc) calc(var(--g-p) * 3),transparent calc(var(--g-p) * 4)) border-box,
+    linear-gradient(var(--edge),var(--edge)) border-box;
+  animation:g-spin 3s linear infinite;
+  transition:--g-o var(--g-ease),--g-p var(--g-ease),--g-s var(--g-ease),box-shadow var(--g-ease),translate .1s,filter .15s
+}
+.btn-dark{--fill:var(--charcoal);--acc:var(--lime);--acc2:#e3f08a;--glow:rgba(188,215,50,.55);--sheen:rgba(188,215,50,.55)}
+.btn-outline,.btn-ghost{--fill:var(--white);--edge:var(--charcoal);--acc:var(--lime);--acc2:#e3f08a;--glow:rgba(188,215,50,.45);--dot:var(--charcoal);--sheen:rgba(188,215,50,.5)}
+.bg-light .btn-ghost{--fill:var(--light)}
+.bg-lime .btn-ghost{--fill:var(--lime);--acc:#fff;--acc2:#fff;--glow:rgba(255,255,255,.6);--sheen:rgba(255,255,255,.7)}
+.btn-ghost-lime{--fill:var(--charcoal);--edge:var(--lime);--acc:#fff;--acc2:#fff;--glow:rgba(188,215,50,.5);--sheen:rgba(188,215,50,.5)}
+/* speckle: dot grid revealed by a turning cone */
+.header-cta::before,.btn-lime::before,.btn-dark::before,.btn-outline::before,.btn-ghost::before,.btn-ghost-lime::before{
+  content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:calc(100% - 6px);height:calc(100% - 6px);z-index:-1;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(circle at 2px 2px,var(--dot) .5px,transparent 0) 0 0/4px 4px space;
+  -webkit-mask-image:conic-gradient(from calc(var(--g-a) + 45deg),#000,transparent 10% 90%,#000);mask-image:conic-gradient(from calc(var(--g-a) + 45deg),#000,transparent 10% 90%,#000);
+  opacity:.4;animation:g-spin 3s linear infinite
+}
+/* sheen: soft diagonal light turning behind the label */
+.header-cta::after,.btn-lime::after,.btn-dark::after,.btn-outline::after,.btn-ghost::after,.btn-ghost-lime::after{
+  content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:100%;aspect-ratio:1;z-index:-1;pointer-events:none;
+  background:linear-gradient(-50deg,transparent,var(--sheen),transparent);
+  -webkit-mask-image:radial-gradient(circle at bottom,transparent 40%,#000);mask-image:radial-gradient(circle at bottom,transparent 40%,#000);
+  opacity:.6;animation:g-rot 3s linear infinite
+}
+.header-cta:is(:hover,:focus-visible),.btn-lime:is(:hover,:focus-visible),.btn-dark:is(:hover,:focus-visible),.btn-outline:is(:hover,:focus-visible),.btn-ghost:is(:hover,:focus-visible),.btn-ghost-lime:is(:hover,:focus-visible){
+  --g-p:20%;--g-o:95deg;--g-s:var(--acc2);filter:none;box-shadow:inset 0 -1ex 2rem 4px var(--glow)
+}
+.header-cta:active,.btn-lime:active,.btn-dark:active,.btn-outline:active,.btn-ghost:active,.btn-ghost-lime:active{translate:0 1px}
+.header-cta[disabled],.btn-lime[disabled],.btn-dark[disabled],.btn-outline[disabled]{box-shadow:none}
+@media (prefers-reduced-motion:reduce){
+  .header-cta,.btn-lime,.btn-dark,.btn-outline,.btn-ghost,.btn-ghost-lime,
+  .header-cta::before,.btn-lime::before,.btn-dark::before,.btn-outline::before,.btn-ghost::before,.btn-ghost-lime::before,
+  .header-cta::after,.btn-lime::after,.btn-dark::after,.btn-outline::after,.btn-ghost::after,.btn-ghost-lime::after{animation:none}
+  .header-cta,.btn-lime,.btn-dark,.btn-outline,.btn-ghost,.btn-ghost-lime{transition:none}
+}
+.btn[disabled],.btn[disabled]::before,.btn[disabled]::after{animation:none}
