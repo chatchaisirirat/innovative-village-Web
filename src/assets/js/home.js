@@ -398,13 +398,14 @@
     c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
   });
 
-  // mouse + scroll parallax (smoothed)
+  // mouse parallax on the layers above the photo only (transforms set directly, no style recalc of the section)
   if (!reduce) {
+    var layers = [[sec.querySelector('.w2-circles'), 16], [sec.querySelector('.w2-leaves'), 30]];
     var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
     function tick() {
       cx += (tx - cx) * .08; cy += (ty - cy) * .08;
-      sec.style.setProperty('--px', cx.toFixed(3)); sec.style.setProperty('--py', cy.toFixed(3));
-      raf = (Math.abs(tx - cx) > .001 || Math.abs(ty - cy) > .001) ? requestAnimationFrame(tick) : 0;
+      layers.forEach(function (l) { if (l[0]) l[0].style.transform = 'translate3d(' + (cx * l[1]).toFixed(1) + 'px,' + (cy * l[1]).toFixed(1) + 'px,0)'; });
+      raf = (Math.abs(tx - cx) > .002 || Math.abs(ty - cy) > .002) ? requestAnimationFrame(tick) : 0;
     }
     sec.addEventListener('pointermove', function (e) {
       if (!fine.matches) return;
@@ -413,16 +414,6 @@
       if (!raf) raf = requestAnimationFrame(tick);
     });
     sec.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(tick); });
-    var sraf = 0;
-    window.addEventListener('scroll', function () {
-      if (sraf) return;
-      sraf = requestAnimationFrame(function () {
-        sraf = 0;
-        var r = sec.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) return;
-        sec.style.setProperty('--sp', (-r.top).toFixed(0));
-      });
-    }, { passive: true });
   }
 
   // mobile carousel progress

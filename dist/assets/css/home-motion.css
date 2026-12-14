@@ -447,37 +447,39 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
   --px:0;--py:0;--sp:0;
   position:relative;overflow:hidden;isolation:isolate;min-height:860px;background:radial-gradient(120% 80% at 0% 100%,var(--mist-2),transparent 60%),radial-gradient(90% 70% at 100% 100%,var(--mist-2),transparent 55%),var(--mist)}
 .w2-bg,.w2-bg>*{position:absolute;pointer-events:none}
-.w2-bg{inset:0;z-index:-1}
+.w2-bg{inset:0;z-index:0}
+.w2-bg>.w2-leaves{z-index:3}
 /* 1 light rays */
 .w2-rays{inset:-20% 0 0 -10%;background:repeating-linear-gradient(120deg,rgba(255,255,255,0) 0 90px,rgba(255,255,255,.9) 90px 150px,rgba(255,255,255,0) 150px 300px);-webkit-mask-image:radial-gradient(70% 70% at 10% 0%,#000,transparent 75%);mask-image:radial-gradient(70% 70% at 10% 0%,#000,transparent 75%);opacity:0;transition:opacity 1.4s var(--e-out)}
-.w2-on .w2-rays{opacity:.14;animation:w2-rays 10s var(--e-io) 1.4s infinite alternate}
+.w2-on .w2-rays{opacity:.14}
 @keyframes w2-rays{from{opacity:.10;translate:-20px 0}to{opacity:.18;translate:20px 0}}
 /* 2 photo on the right */
 .w2-photo{top:0;right:0;bottom:0;width:38%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);
-  transform:translate3d(calc(var(--px)*10px),calc(var(--py)*10px + var(--sp)*0.15px),0)}
+}
 .w2-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 35%;opacity:0;filter:blur(12px) saturate(.92);scale:1.08;transition:opacity 1.6s var(--e-out),filter 1.6s var(--e-out),scale 1.6s var(--e-out)}
 .w2-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--mist) 0%,rgba(241,242,239,.55) 40%,rgba(255,255,255,.18) 100%),linear-gradient(0deg,rgba(241,242,239,.8),transparent 35%)}
-.w2-on .w2-photo img{opacity:1;filter:blur(3px) saturate(.92);scale:1;animation:w2-wind 12s var(--e-io) 1.6s infinite alternate}
+.w2-on .w2-photo img{opacity:1;filter:blur(3px) saturate(.92);scale:1}
 @keyframes w2-wind{to{scale:1.015}}
 /* 3 glass circles */
-.w2-circles{top:-300px;right:12%;width:650px;height:650px;transform:translate3d(calc(var(--px)*16px),calc(var(--py)*16px),0)}
+.w2-circles{top:-300px;right:12%;width:650px;height:650px;will-change:transform}
 .w2-circles span{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.85);background:radial-gradient(closest-side,rgba(255,255,255,0) 82%,rgba(255,255,255,.35));opacity:0;scale:.9;transition:opacity 1.4s var(--e-out),scale 1.4s var(--e-out)}
 .w2-circles span+span{inset:80px -40px -40px 80px;width:auto;height:auto}
-.w2-circles span::after{content:"";position:absolute;inset:-1px;border-radius:50%;padding:1.5px;background:conic-gradient(from var(--w2a),transparent 0 70%,rgba(255,255,255,.95) 82%,transparent 94%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:w2-spin 60s linear infinite}
+.w2-circles span::after{content:"";position:absolute;inset:-1px;border-radius:50%;padding:1.5px;background:conic-gradient(from var(--w2a),transparent 0 70%,rgba(255,255,255,.95) 82%,transparent 94%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);--w2a:200deg}
 .w2-on .w2-circles span{opacity:1;scale:1}
 @keyframes w2-spin{to{--w2a:360deg}}
 /* 4 foreground plant */
-.w2-plant{left:-70px;bottom:-60px;width:300px;filter:blur(7px);opacity:.55;transform:translate3d(calc(var(--px)*24px),calc(var(--py)*24px + var(--sp)*-0.15px),0)}
-.w2-plant svg{display:block;width:100%;transform-origin:0% 100%;animation:w2-sway 6s var(--e-io) infinite alternate}
+.w2-plant{left:-70px;bottom:-60px;width:300px;filter:blur(7px);opacity:.55}
+.w2-plant svg{display:block;width:100%}
 @keyframes w2-sway{from{rotate:-1.5deg}to{rotate:1.5deg}}
 /* 5 wave */
 .w2-wave{left:0;bottom:0;width:100%;height:160px;translate:10% 0;opacity:0;transition:translate 1.4s var(--e-out) .3s,opacity 1.4s var(--e-out) .3s}
 .w2-on .w2-wave{translate:0 0;opacity:1}
 /* 6 falling leaves */
-.w2-leaves{inset:0;transform:translate3d(calc(var(--px)*30px),calc(var(--py)*30px),0)}
-.w2-fall{position:absolute;top:-80px;width:var(--w,56px);opacity:0;animation:w2-fall var(--t,15s) linear var(--dl,0s) infinite;filter:blur(var(--b,0px))}
+.w2-leaves{inset:0;z-index:3;will-change:transform}
+.w2-fall{position:absolute;top:-80px;width:var(--w,56px);opacity:0;will-change:transform,opacity;animation:w2-fall var(--t,15s) linear var(--dl,0s) infinite}
 .w2-fall>span{display:block;animation:w2-flutter calc(var(--t,15s)/4) var(--e-io) infinite alternate}
-.w2-leafsvg{display:block;width:100%;filter:drop-shadow(0 6px 8px rgba(40,60,20,.18))}
+.w2-leafsvg{display:block;width:100%;opacity:var(--o,1)}
+.w2-fall.f2,.w2-fall.f3{--o:.45}.w2-fall.f4{--o:.6}.w2-fall.f3,.w2-fall.f4{display:none}
 .w2-fall.f1{left:72%;--w:64px;--t:14s;--dl:-2s}
 .w2-fall.f2{left:62%;--w:38px;--t:18s;--dl:-9s;--b:2.5px}
 .w2-fall.f3{left:85%;--w:30px;--t:17s;--dl:-5s;--b:4px}
@@ -486,7 +488,7 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
 @keyframes w2-fall{0%{opacity:0;transform:translate3d(0,0,0)}8%{opacity:.95}85%{opacity:.9}100%{opacity:0;transform:translate3d(-260px,980px,0)}}
 @keyframes w2-flutter{0%{transform:translateX(-30px) rotateZ(-20deg) rotateY(0)}50%{transform:translateX(0) rotateZ(10deg) rotateY(50deg)}100%{transform:translateX(30px) rotateZ(35deg) rotateY(0)}}
 /* content */
-.w2-in{position:relative;max-width:1440px;margin:0 auto;padding:76px clamp(20px,7vw,100px) 150px;display:flex;flex-direction:column;gap:44px}
+.w2-in{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:76px clamp(20px,7vw,100px) 150px;display:flex;flex-direction:column;gap:44px}
 .w2-eb{display:flex;align-items:center;gap:22px;margin:0;font:500 13px/1 'Montserrat',var(--font-en);text-transform:uppercase;color:var(--muted)}
 .w2-ebline{width:72px;height:2px;background:var(--leaf);transform-origin:0 50%;scale:0 1;transition:scale .7s var(--e-out)}
 .w2-eblabel{letter-spacing:.5em;opacity:0;transition:opacity .8s var(--e-out) .5s,letter-spacing 1s var(--e-out) .5s}
@@ -509,10 +511,10 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
   box-shadow:0 20px 40px -12px rgba(60,80,40,.18),inset 0 1px 0 rgba(255,255,255,.9),inset -1px -1px 0 var(--glass-rim);
   opacity:0;filter:blur(10px);transform:translateY(60px);
   transition:opacity 1.1s var(--e-out) var(--d),filter 1.1s var(--e-out) var(--d),transform 1.1s var(--e-out) var(--d),box-shadow .4s var(--e-out),background .4s var(--e-out)}
-.w2-on .w2-card{opacity:1;filter:none;transform:translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.w2-on .w2-card{opacity:1;filter:none;transform:translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));-webkit-backdrop-filter:blur(12px) saturate(130%);backdrop-filter:blur(12px) saturate(130%)}
 .w2-on .w2-card.w2-landed{transition:opacity .4s var(--e-out),filter .4s,transform .4s var(--e-out),box-shadow .4s var(--e-out),background .4s var(--e-out)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.w2-card{background:rgba(255,255,255,.82)}}
-.w2-rim{position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:-1;opacity:.4;background:conic-gradient(from var(--w2a),transparent 0 60%,var(--sage) 75%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:w2-spin 8s linear infinite}
+.w2-rim{position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:-1;opacity:.4;background:conic-gradient(from var(--w2a),transparent 0 60%,var(--sage) 75%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);--w2a:110deg}
 .w2-sheen{position:absolute;right:-22%;top:-38%;width:75%;height:75%;border-radius:50%;z-index:-1;border:10px solid rgba(255,255,255,.55);border-left-color:transparent;border-bottom-color:transparent;filter:blur(2px);background:radial-gradient(closest-side,rgba(169,189,139,.28),transparent)}
 .w2-spot{position:absolute;inset:0;z-index:-1;opacity:0;background:radial-gradient(240px circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 70%);transition:opacity .4s}
 .w2-corner{position:absolute;right:0;bottom:0;width:62%;aspect-ratio:1;z-index:-1;opacity:0;-webkit-mask-image:radial-gradient(circle at 100% 100%,#000 10%,transparent 70%);mask-image:radial-gradient(circle at 100% 100%,#000 10%,transparent 70%);transition:opacity .8s var(--e-out),scale .6s var(--e-out)}
