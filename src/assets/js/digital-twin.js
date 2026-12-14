@@ -1,5 +1,46 @@
 /* Digital Twin — interactive floor plan */
 (function () {
+  /* 3D model for A3–A4: loaded only when the visitor asks for it */
+  var room3d = (function () {
+    var box = document.getElementById('p-3d'), api = null, loading = false;
+    if (!box) return { show: function () {} };
+    var openBtn = document.getElementById('r3d-open'), tools = box.querySelector('.r3d-tools'), hint = box.querySelector('.r3d-hint');
+    function open() {
+      if (api || loading) return;
+      loading = true; openBtn.hidden = true;
+      import('./room3d.js').then(function (m) {
+        api = m.mountRoom3D(box, { src: '../models/a3a4.glb.js' });
+        tools.hidden = false; hint.hidden = false;
+      }).catch(function () {
+        loading = false; openBtn.hidden = false;
+        var st = box.querySelector('.r3d-status'); st.hidden = false; st.textContent = 'เปิดโมเดล 3D ไม่ได้ ตรวจการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่';
+      });
+    }
+    openBtn.addEventListener('click', open);
+    tools.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || !api) return;
+      var k = b.dataset.r3d;
+      if (k === 'roof') b.setAttribute('aria-pressed', api.toggleRoof() ? 'true' : 'false');
+      if (k === 'home') api.home();
+      if (k === 'full') {
+        var fs = document.fullscreenElement;
+        if (fs) document.exitFullscreen && document.exitFullscreen();
+        else if (box.requestFullscreen) box.requestFullscreen().catch(function () {});
+      }
+    });
+    document.addEventListener('fullscreenchange', function () {
+      var on = document.fullscreenElement === box;
+      box.classList.toggle('r3d-fs', on);
+      var fb = tools.querySelector('[data-r3d="full"]'); if (fb) fb.textContent = on ? 'ออกจากเต็มจอ' : 'เต็มจอ';
+    });
+    return {
+      show: function (on) {
+        box.hidden = !on;
+        if (api) { if (on) api.start(); else api.stop(); }
+      }
+    };
+  })();
+
   'use strict';
   var esc = IV.esc;
 
@@ -126,6 +167,9 @@
     var c = CAT[u[2]];
     var title = u[6] || (u[2] === 'tenant' ? 'ออฟฟิศให้เช่า' : u[2] === 'villager' ? '[ชื่อบริษัท]' : '[ฟังก์ชันของห้อง]');
     var photo = document.getElementById('p-photo');
+    var has3d = u[0] === 'A3A4';
+    photo.hidden = has3d;
+    room3d.show(has3d);
     photo.textContent = '[ภาพ: ' + u[1] + ']';
     photo.setAttribute('aria-label', 'ภาพ ' + u[1] + ' (รอภาพจริง)');
     document.getElementById('p-dot').style.background = c.dot;

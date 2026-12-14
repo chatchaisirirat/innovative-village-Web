@@ -557,3 +557,23 @@ main{overflow-x:clip}
   .header-cta,.btn-lime,.btn-dark,.btn-outline,.btn-ghost,.btn-ghost-lime{transition:none}
 }
 .btn[disabled],.btn[disabled]::before,.btn[disabled]::after{animation:none}
+
+/* ---------- Digital Twin: A3–A4 3D viewer ---------- */
+.r3d{position:relative;aspect-ratio:16/10;max-width:100%;background:var(--light);overflow:hidden}
+.r3d-stage{position:absolute;inset:0}
+.r3d-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.r3d-stage canvas:active{cursor:grabbing}
+.r3d-open{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:var(--font-th);color:var(--charcoal);
+  background:radial-gradient(circle at 50% 40%,#fff 0,var(--light) 70%);transition:background .3s}
+.r3d-open:hover{background:radial-gradient(circle at 50% 40%,#fff 0,#e3e2df 70%)}
+.r3d-open b{font-size:18px;font-weight:600}
+.r3d-open span:last-child{font-size:14px;color:var(--muted)}
+.r3d-badge{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--charcoal);color:var(--lime);font:700 20px/1 var(--font-en);letter-spacing:.04em;box-shadow:0 0 0 6px rgba(188,215,50,.35);transition:transform .3s}
+.r3d-open:hover .r3d-badge{transform:scale(1.08)}
+.r3d-status{position:absolute;left:50%;top:50%;translate:-50% -50%;margin:0;padding:8px 14px;background:rgba(53,54,58,.85);color:#fff;font:14px var(--font-th);border-radius:999px;white-space:nowrap}
+.r3d-tools{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.r3d-tools button{min-height:34px;padding:0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--charcoal);font:500 13px var(--font-th);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.r3d-tools button:hover,.r3d-tools button[aria-pressed="true"]{background:var(--lime)}
+.r3d-hint{position:absolute;left:10px;bottom:8px;margin:0;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.85);font:12px var(--font-th);color:var(--muted)}
+.r3d.r3d-fs{aspect-ratio:auto;width:100vw;height:100vh}
+@media (max-width:560px){.r3d-hint{display:none}.r3d-tools button{min-height:32px;padding:0 10px}}
