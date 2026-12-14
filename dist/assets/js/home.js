@@ -107,7 +107,6 @@
   add('.feature, .fac, .logo-tile, .cta-band .btns > *', 'hm-pop');
   add('.vp-label', 'hm-rv');
   add('.lg-card', 'hm-lg');
-  add('.why-card', 'hm-lg'); // own class: hm-pop's transform would block the card's hover lift
   $$('.feature svg, .fac svg, .review > svg').forEach(prepDraw);
   $$('.twin-img').forEach(function (el) { el.classList.add('hm-twin'); RV.push(el); });
   $$('.space-card .ph').forEach(function (el) { el.classList.add('hm-rv'); RV.push(el); });
@@ -359,4 +358,77 @@
     }, { threshold: .2 });
     io.observe(grid);
   } else grid.classList.add('tk-on');
+})();
+
+/* WHY section: mist reveal, card tilt + spotlight, mouse/scroll parallax, mobile carousel progress */
+(function () {
+  var sec = document.querySelector('.w2');
+  if (!sec) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 701px)');
+  var cards = Array.prototype.slice.call(sec.querySelectorAll('.w2-card'));
+  function on() {
+    if (sec.classList.contains('w2-on')) return;
+    sec.classList.add('w2-on');
+    cards.forEach(function (c, i) { setTimeout(function () { c.classList.add('w2-landed'); }, reduce ? 0 : 1700 + i * 150 + 1400); });
+  }
+  if (reduce || !('IntersectionObserver' in window)) on();
+  else new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { on(); io.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' }).observe(sec);
+
+  // pause the ambient loops while the section is off screen
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    sec.style.setProperty('--w2-play', es[0].isIntersecting ? 'running' : 'paused');
+    sec.classList.toggle('w2-off', !es[0].isIntersecting);
+  }).observe(sec);
+
+  // card hover: tilt (max 4deg) + spotlight + icon redraw
+  cards.forEach(function (c) {
+    c.addEventListener('pointerenter', function () {
+      c.classList.remove('w2-redraw'); void c.offsetWidth; c.classList.add('w2-redraw');
+    });
+    if (reduce) return;
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      if (!fine.matches) return;
+      c.style.setProperty('--ry', ((x - .5) * 8).toFixed(2) + 'deg');
+      c.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg');
+    });
+    c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+  });
+
+  // mouse + scroll parallax (smoothed)
+  if (!reduce) {
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    function tick() {
+      cx += (tx - cx) * .08; cy += (ty - cy) * .08;
+      sec.style.setProperty('--px', cx.toFixed(3)); sec.style.setProperty('--py', cy.toFixed(3));
+      raf = (Math.abs(tx - cx) > .001 || Math.abs(ty - cy) > .001) ? requestAnimationFrame(tick) : 0;
+    }
+    sec.addEventListener('pointermove', function (e) {
+      if (!fine.matches) return;
+      var r = sec.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2;
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    sec.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(tick); });
+    var sraf = 0;
+    window.addEventListener('scroll', function () {
+      if (sraf) return;
+      sraf = requestAnimationFrame(function () {
+        sraf = 0;
+        var r = sec.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        sec.style.setProperty('--sp', (-r.top).toFixed(0));
+      });
+    }, { passive: true });
+  }
+
+  // mobile carousel progress
+  var grid = sec.querySelector('.w2-grid'), bar = sec.querySelector('.w2-progress span');
+  if (grid && bar) grid.addEventListener('scroll', function () {
+    var max = grid.scrollWidth - grid.clientWidth;
+    bar.style.translate = (max > 0 ? grid.scrollLeft / max * 300 : 0) + '% 0';
+  }, { passive: true });
 })();
