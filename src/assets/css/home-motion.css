@@ -583,7 +583,8 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
   --lime:#8DC63F;--lime-b:#B8E05A;--lime-d:#6E9F2A;--lime-s:rgba(141,198,63,.15);
   --e-out:cubic-bezier(.22,1,.36,1);--e-io:cubic-bezier(.65,0,.35,1);--e-pop:cubic-bezier(.34,1.4,.64,1);
   font-family:'Noto Sans Thai',var(--font-th)}
-.vc{position:relative;overflow:hidden;isolation:isolate;min-height:0;background:linear-gradient(180deg,#f3f6f1,var(--mist))}
+.vc{position:relative;overflow:hidden;isolation:isolate;min-height:0;background:linear-gradient(180deg,#fff 0,#f6f7f4 90px,var(--mist) 220px)}
+.vc::after{content:"";position:absolute;left:0;right:0;top:0;height:170px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.88) 22%,rgba(255,255,255,.55) 48%,rgba(255,255,255,.2) 74%,rgba(255,255,255,0) 100%)}
 .vc>*{pointer-events:none}.vc .vc-in{pointer-events:auto}
 .vc-photo{position:absolute;inset:0 0 0 auto;width:62%;z-index:-2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
 .vc-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 45%;filter:blur(10px);scale:1.06;opacity:0;transition:filter 1.4s var(--e-out),scale 1.4s var(--e-out),opacity 1.2s var(--e-out)}
