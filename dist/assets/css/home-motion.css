@@ -441,8 +441,8 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
 
 /* ---------- WHY: A Green Place — glass cards in the morning mist ---------- */
 @property --w2a{syntax:"<angle>";initial-value:0deg;inherits:false}
-.w2{--mist:#F1F2EF;--mist-2:#E7EAE4;--ink:#2E3230;--body:#565B57;--muted:#8C918C;--leaf:#7C9A4B;--leaf-deep:#4E6A32;--sage:#A9BD8B;--sage-soft:#DCE6CF;
-  --glass-bg:rgba(255,255,255,.42);--glass-border:rgba(255,255,255,.75);--glass-rim:#C9D9AE;
+.w2{--mist:#F1F2EF;--mist-2:#E7EAE4;--ink:#2E3230;--body:#565B57;--muted:#8C918C;--leaf:#9AB51E;--leaf-deep:#6F8A0E;--sage:#CDE356;--sage-soft:#EEF5C8;
+  --glass-bg:rgba(255,255,255,.42);--glass-border:rgba(255,255,255,.75);--glass-rim:#DCEB8E;
   --e-soft:cubic-bezier(.25,.1,.25,1);--e-out:cubic-bezier(.22,1,.36,1);--e-io:cubic-bezier(.65,0,.35,1);
   --px:0;--py:0;--sp:0;
   position:relative;overflow:hidden;isolation:isolate;min-height:0;background:#fff}
@@ -515,7 +515,7 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
 .w2-on .w2-card.w2-landed{transition:opacity .4s var(--e-out),filter .4s,transform .4s var(--e-out),box-shadow .4s var(--e-out),background .4s var(--e-out)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.w2-card{background:rgba(255,255,255,.82)}}
 .w2-rim{position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:-1;opacity:.4;background:conic-gradient(from var(--w2a),transparent 0 60%,var(--sage) 75%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);--w2a:110deg}
-.w2-sheen{position:absolute;right:-22%;top:-38%;width:75%;height:75%;border-radius:50%;z-index:-1;border:10px solid rgba(255,255,255,.55);border-left-color:transparent;border-bottom-color:transparent;filter:blur(2px);background:radial-gradient(closest-side,rgba(169,189,139,.28),transparent)}
+.w2-sheen{position:absolute;right:-22%;top:-38%;width:75%;height:75%;border-radius:50%;z-index:-1;border:10px solid rgba(255,255,255,.55);border-left-color:transparent;border-bottom-color:transparent;filter:blur(2px);background:radial-gradient(closest-side,rgba(205,227,86,.3),transparent)}
 .w2-spot{position:absolute;inset:0;z-index:-1;opacity:0;background:radial-gradient(240px circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 70%);transition:opacity .4s}
 .w2-corner{position:absolute;right:0;bottom:0;width:62%;aspect-ratio:1;z-index:-1;opacity:0;-webkit-mask-image:radial-gradient(circle at 100% 100%,#000 10%,transparent 70%);mask-image:radial-gradient(circle at 100% 100%,#000 10%,transparent 70%);transition:opacity .8s var(--e-out),scale .6s var(--e-out)}
 .w2-corner img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
@@ -566,7 +566,7 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
   .w2-grid::-webkit-scrollbar{display:none}
   .w2-card{flex:0 0 85%;scroll-snap-align:center;min-height:320px;padding:22px 22px 20px}
   .w2-on .w2-card{-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
-  .w2-progress{display:block;height:3px;border-radius:3px;background:rgba(124,154,75,.18);overflow:hidden}
+  .w2-progress{display:block;height:3px;border-radius:3px;background:rgba(188,215,50,.22);overflow:hidden}
   .w2-progress span{display:block;height:100%;width:25%;background:var(--leaf);border-radius:3px;transition:translate .2s linear}
   .w2-grid:has(.w2-card:hover) .w2-card:not(:hover){opacity:1}
 }
