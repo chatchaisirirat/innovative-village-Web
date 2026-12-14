@@ -805,11 +805,11 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
 .hx-waves{left:0;bottom:-1px;width:100%;height:clamp(90px,12vw,170px);z-index:2;overflow:visible}
 .hx::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.7) 75%,#fff)}
 .hx-w{transform-box:fill-box;transform-origin:50% 100%;translate:0 60px;opacity:0;transition:translate 1.1s var(--e-out),opacity .9s var(--e-out)}
-.hx-w.w1{transition-delay:.9s}.hx-w.w2{transition-delay:1s}.hx-w.w3{transition-delay:1.1s}
+.hx-w.wv1{transition-delay:.9s}.hx-w.wv2{transition-delay:1s}.hx-w.wv3{transition-delay:1.1s}
 .hx-go .hx-w{translate:0 0;opacity:1}
-.hx-on .hx-w.w1{animation:hx-grass 10s var(--e-io) infinite alternate}
-.hx-on .hx-w.w2{animation:hx-grass 12s var(--e-io) -4s infinite alternate}
-.hx-on .hx-w.w3{animation:hx-grass 9s var(--e-io) -2s infinite alternate}
+.hx-on .hx-w.wv1{animation:hx-grass 10s var(--e-io) infinite alternate}
+.hx-on .hx-w.wv2{animation:hx-grass 12s var(--e-io) -4s infinite alternate}
+.hx-on .hx-w.wv3{animation:hx-grass 9s var(--e-io) -2s infinite alternate}
 @keyframes hx-grass{0%{transform:scaleY(1) skewX(0)}100%{transform:scaleY(1.06) skewX(-1.2deg)}}
 .hx-leafblur{z-index:3;filter:blur(7px);opacity:.75}
 .lb-tl{left:-70px;top:-60px;width:220px;rotate:150deg;animation:hx-sway 7s var(--e-io) infinite alternate}
