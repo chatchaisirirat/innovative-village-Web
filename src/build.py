@@ -113,6 +113,11 @@ def page(meta, body):
         extra_head += f'\n<link rel="stylesheet" href="assets/css/{meta["css"]}">'
     if meta.get('script'):
         scripts += f'\n<script src="assets/js/{meta["script"]}"></script>'
+    # a page may bring its own footer: everything after <!--/main--> replaces the shared one
+    main_part, footer = body, FOOTER
+    if '<!--/main-->' in body:
+        main_part, footer = body.split('<!--/main-->', 1)
+        footer = footer.strip()
     return f'''<!doctype html>
 <html lang="th">
 <head>
@@ -131,9 +136,9 @@ def page(meta, body):
 <body>
 {header(meta['active'])}
 <main id="main">
-{body.strip()}
+{main_part.strip()}
 </main>
-{FOOTER}
+{footer}
 {scripts}
 </body>
 </html>
