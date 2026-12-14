@@ -9,8 +9,13 @@ export function mountRoom3D(host, opts) {
   opts = opts || {};
   const stage = host.querySelector('.r3d-stage');
   const status = host.querySelector('.r3d-status');
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const DPR = window.devicePixelRatio || 1;
+  // MSAA only on low-density screens; dense screens are sharp enough without it
+  const renderer = new THREE.WebGLRenderer({ antialias: DPR < 1.5, alpha: false, powerPreference: 'high-performance' });
+  // full quality when still, lighter while the visitor drags (adaptive, see below)
+  const STILL_PR = Math.min(DPR, 1.5);
+  let movePR = Math.min(DPR, 1);
+  renderer.setPixelRatio(STILL_PR);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -32,25 +37,52 @@ export function mountRoom3D(host, opts) {
   function home() { camera.position.copy(HOME.pos); controls.target.copy(HOME.target); controls.update(); }
   home();
 
-  let roof = null, running = false, raf = 0;
-  function draw() { renderer.render(scene, camera); }
+  let roof = null, running = false, raf = 0, moving = false, idleT = 0, slow = 0, last = 0;
+  // render on demand: nothing is drawn while the view is still
+  function frame(t) {
+    raf = 0;
+    if (!running) return;
+    const changed = controls.update();       // damping keeps returning true until it settles
+    renderer.render(scene, camera);
+    if (moving && last) {                    // drop resolution further if frames are slow
+      const dt = t - last;
+      slow = dt > 34 ? slow + 1 : Math.max(0, slow - 1);
+      if (slow > 8 && movePR > 0.6) { movePR = Math.max(0.6, movePR - 0.2); renderer.setPixelRatio(movePR); slow = 0; }
+    }
+    last = t;
+    if (changed || moving) raf = requestAnimationFrame(frame);
+  }
+  function draw() { if (running && !raf) raf = requestAnimationFrame(frame); }
+  controls.addEventListener('start', () => {
+    clearTimeout(idleT); moving = true; last = 0;
+    if (renderer.getPixelRatio() !== movePR) renderer.setPixelRatio(movePR);
+    draw();
+  });
+  controls.addEventListener('end', () => {
+    moving = false;
+    clearTimeout(idleT);
+    idleT = setTimeout(() => { renderer.setPixelRatio(STILL_PR); draw(); }, 250);   // sharp again once settled
+  });
   controls.addEventListener('change', draw);
   function size() {
     const w = stage.clientWidth || 1, h = stage.clientHeight || 1;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
     draw();
   }
-  const ro = new ResizeObserver(size); ro.observe(stage); size();
-  function loop() { raf = requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); }
-  function start() { if (!running) { running = true; size(); loop(); } }
-  function stop() { running = false; cancelAnimationFrame(raf); }
+  const ro = new ResizeObserver(size); ro.observe(stage);
+  function start() { if (!running) { running = true; size(); draw(); } }
+  function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
 
   status.hidden = false; status.textContent = 'กำลังโหลดโมเดล 3D…';
   function onLoad(gltf) {
     const root = gltf.scene; scene.add(root);
     roof = root.getObjectByName('roof');
     if (roof) roof.visible = false;
-    root.traverse((o) => { if (o.isMesh && o.material && o.material.transparent) o.renderOrder = 2; });
+    root.traverse((o) => {
+      if (o.isMesh && o.material && o.material.transparent) o.renderOrder = 2;
+      o.matrixAutoUpdate = false; o.updateMatrix();   // the room never moves
+    });
+    root.updateMatrixWorld(true);
     status.hidden = true;
     host.classList.add('r3d-ready');
     let meshes = 0, tris = 0;
@@ -70,6 +102,6 @@ export function mountRoom3D(host, opts) {
   start();
   return {
     start, stop, home() { home(); draw(); },
-    toggleRoof() { if (roof) roof.visible = !roof.visible; draw(); return roof ? roof.visible : false; },
+    toggleRoof() { if (roof) { roof.visible = !roof.visible; roof.updateMatrixWorld(true); } draw(); return roof ? roof.visible : false; },
   };
 }
