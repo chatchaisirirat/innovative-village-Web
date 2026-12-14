@@ -105,6 +105,8 @@
   function add(sel, cls) { $$(sel).forEach(function (el) { el.classList.add(cls); RV.push(el); }); }
   add('.head-row > .link, .twin-teaser > div > .twin-list li, .twin-teaser > div > .btn, .partner-strip, .cta-band .btns, .news, .review, .space-card .in', 'hm-rv');
   add('.feature, .fac, .logo-tile, .cta-band .btns > *', 'hm-pop');
+  add('.vp-label', 'hm-rv');
+  add('.lg-card', 'hm-lg'); // own class: hm-pop's transform would block the card's hover lift
   $$('.feature svg, .fac svg, .review > svg').forEach(prepDraw);
   $$('.twin-img').forEach(function (el) { el.classList.add('hm-twin'); RV.push(el); });
   $$('.space-card .ph').forEach(function (el) { el.classList.add('hm-rv'); RV.push(el); });
