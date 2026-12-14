@@ -445,9 +445,9 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
   --glass-bg:rgba(255,255,255,.42);--glass-border:rgba(255,255,255,.75);--glass-rim:#C9D9AE;
   --e-soft:cubic-bezier(.25,.1,.25,1);--e-out:cubic-bezier(.22,1,.36,1);--e-io:cubic-bezier(.65,0,.35,1);
   --px:0;--py:0;--sp:0;
-  position:relative;overflow:hidden;isolation:isolate;min-height:0;background:radial-gradient(120% 80% at 0% 100%,var(--mist-2),transparent 60%),radial-gradient(90% 70% at 100% 100%,var(--mist-2),transparent 55%),var(--mist)}
+  position:relative;overflow:hidden;isolation:isolate;min-height:0;background:#fff}
 .w2-bg,.w2-bg>*{position:absolute;pointer-events:none}
-.w2-bg{inset:0;z-index:0}
+.w2-bg{inset:0;z-index:0;background:radial-gradient(120% 80% at 0% 100%,var(--mist-2),transparent 60%),radial-gradient(90% 70% at 100% 100%,var(--mist-2),transparent 55%),var(--mist);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 130px,#000 calc(100% - 150px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 130px,#000 calc(100% - 150px),transparent 100%)}
 .w2-bg>.w2-leaves{z-index:3}
 /* 1 light rays */
 .w2-rays{inset:-20% 0 0 -10%;background:repeating-linear-gradient(120deg,rgba(255,255,255,0) 0 90px,rgba(255,255,255,.9) 90px 150px,rgba(255,255,255,0) 150px 300px);-webkit-mask-image:radial-gradient(70% 70% at 10% 0%,#000,transparent 75%);mask-image:radial-gradient(70% 70% at 10% 0%,#000,transparent 75%);opacity:0;transition:opacity 1.4s var(--e-out)}
