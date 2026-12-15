@@ -634,6 +634,38 @@
     else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, true); }
   });
 
+  /* mouse drag to slide sideways, with inertia, then snap to the nearest card */
+  (function () {
+    var down = false, moved = false, sx = 0, sl = 0, lx = 0, lt = 0, v = 0, raf = 0;
+    function nearest() { var x = track.scrollLeft, best = 0, bd = 1e9; for (var i = 0; i < n; i++) { var d = Math.abs(left(i) - x); if (d < bd) { bd = d; best = i; } } return best; }
+    function settle() { track.classList.remove('sp-drag'); var i = nearest(); if (v < -0.4 && left(i) < track.scrollLeft - 4) i = Math.min(i + 1, n - 1); else if (v > 0.4 && left(i) > track.scrollLeft + 4) i = Math.max(i - 1, 0); go(i, true); }
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      cancelAnimationFrame(raf); down = true; moved = false; sx = lx = e.clientX; sl = track.scrollLeft; lt = performance.now(); v = 0;
+    });
+    addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add('sp-drag'); held = true; schedule(); }
+      if (!moved) return;
+      e.preventDefault();
+      track.scrollLeft = sl - dx;
+      var t = performance.now(); v = (e.clientX - lx) / Math.max(1, t - lt); lx = e.clientX; lt = t;
+    });
+    addEventListener('pointerup', function () {
+      if (!down) return; down = false;
+      if (!moved) return;
+      setTimeout(function () { moved = false; }, 60);
+      var vel = -v * 16, f = 0;
+      (function glide() {
+        if (Math.abs(vel) < 0.5 || f++ > 60) { settle(); return; }
+        track.scrollLeft += vel; vel *= 0.92; raf = requestAnimationFrame(glide);
+      })();
+    });
+    track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  })();
+
   /* autoplay every 6 s; paused on hover, focus, touch/drag, off-screen, or by the pause button */
   var desktop = function () { return innerWidth > 700 && !reduce; };
   function schedule() {

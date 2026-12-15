@@ -1149,3 +1149,10 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
   .sp-ph{clip-path:none}.sp-badge{transform:none}.sp-div,.sp-more::after,.sp-ebline{scale:1 1}.sp-arr{scale:1}.sp-arcs path{stroke-dashoffset:0}.sp-acc{background-position:0 0}
   .sp-fall{display:none}
 }
+
+/* SPACES: mouse drag */
+@media (hover:hover) and (pointer:fine){.sp-track{cursor:grab}.sp-track .sp-hit{cursor:pointer}}
+.sp-track.sp-drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+.sp-track.sp-drag .sp-hit{cursor:grabbing;pointer-events:none}
+.sp-track.sp-drag .sp-card{transition:none;translate:0 0!important}
+.sp-track img{-webkit-user-drag:none;user-select:none}
