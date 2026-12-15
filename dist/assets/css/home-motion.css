@@ -1156,3 +1156,157 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
 .sp-track.sp-drag .sp-hit{cursor:grabbing;pointer-events:none}
 .sp-track.sp-drag .sp-card{transition:none;translate:0 0!important}
 .sp-track img{-webkit-user-drag:none;user-select:none}
+
+/* ---------- DIGITAL TWIN: dark stage, neon-framed map, scan reveal ---------- */
+@property --dt-a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@property --dt-draw{syntax:"<angle>";initial-value:0deg;inherits:false}
+.dt{--night:#141816;--night2:#1C221E;--glass:rgba(28,34,30,.62);--gb:rgba(255,255,255,.10);--hi:#F3F5F2;--mid:#C9CEC9;--lo:#9AA19B;--lime:#BCD732;--lime-b:#D4E86A;--neon:#C8E85A;
+  --e-out:cubic-bezier(.22,1,.36,1);--e-io:cubic-bezier(.65,0,.35,1);--e-pop:cubic-bezier(.34,1.5,.64,1);
+  position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(60% 70% at 72% 50%,var(--night2),var(--night) 70%);color:var(--hi)}
+.dt-bg,.dt-bg>*{position:absolute;pointer-events:none}
+.dt-bg{inset:0;z-index:0}
+.dt-photo{right:0;top:0;width:60%;height:70%;opacity:.38;-webkit-mask-image:radial-gradient(120% 100% at 100% 0,#000 30%,transparent 75%);mask-image:radial-gradient(120% 100% at 100% 0,#000 30%,transparent 75%)}
+.dt-photo img{width:100%;height:100%;object-fit:cover;filter:blur(14px) saturate(.8) brightness(.7)}
+.dt-curves{inset:0;width:100%;height:100%;stroke:rgba(200,232,90,.22);stroke-width:1.3;filter:drop-shadow(0 0 4px rgba(200,232,90,.35))}
+.dt-curves path{stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+.dt-on .dt-curves path{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s var(--e-out)}
+.dt-on .dt-curves path:nth-child(2){transition-delay:.25s}.dt-on .dt-curves path:nth-child(3){transition-delay:.5s}
+.dt-sketch{left:2%;bottom:0;width:min(44vw,620px);stroke:rgba(201,206,201,.22);stroke-width:1.2}
+.dt-leaf{filter:blur(8px);opacity:.6}
+.dl-tl{left:-70px;top:-60px;width:240px;rotate:150deg}
+.dl-l{left:-90px;top:58%;width:170px;rotate:40deg;opacity:.45}
+.dl-br{right:-60px;bottom:-70px;width:260px;rotate:-70deg}
+.dt-on .dt-leaf{animation:sp-sway 8s var(--e-io) infinite alternate}
+.dt-on .dl-l{animation-duration:9s}.dt-on .dl-br{animation-duration:7s}
+
+.dt-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:clamp(28px,3.6vw,60px);align-items:center;padding:96px max(24px,min(6.5vw,94px),calc((100% - 1332px)/2)) 104px}
+.dt-copy{min-width:0}
+.dt-eb{display:inline-flex;flex-direction:column;gap:14px;margin:0 0 26px;font:500 clamp(13px,1.1vw,17px)/1 'Montserrat',var(--font-en);letter-spacing:.3em;text-transform:uppercase;color:var(--hi)}
+.dt-ebtx{opacity:0;letter-spacing:.5em;transition:opacity .8s var(--e-out),letter-spacing 1s var(--e-out)}
+.dt-ebline{width:60px;height:2px;background:var(--lime);transform-origin:0 50%;scale:0 1;transition:scale .6s var(--e-out) .3s}
+.dt-on .dt-ebtx{opacity:1;letter-spacing:.3em}.dt-on .dt-ebline{scale:1 1}
+.dt-h{margin:0;font:500 clamp(30px,3.3vw,58px)/1.08 'Montserrat',var(--font-en);text-transform:uppercase;color:var(--hi)}
+.dt-line{display:block;overflow:hidden;padding-bottom:.03em}
+.dt-line>span{display:block;white-space:nowrap;translate:0 105%;transition:translate 1s var(--e-out)}
+.dt-line:nth-child(2)>span{transition-delay:.12s}.dt-line:nth-child(3)>span{transition-delay:.24s}
+.dt-on .dt-line>span{translate:0 0}
+.dt-acc{font-weight:700;background:linear-gradient(90deg,var(--lime-b),var(--lime) 50%,var(--hi) 50.1%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position .9s var(--e-out) .5s}
+.dt-on .dt-acc{background-position:0 0;animation:dt-neon 1.6s ease-out 1s both}
+@keyframes dt-neon{0%{text-shadow:none}40%{text-shadow:0 0 24px rgba(200,232,90,.55)}100%{text-shadow:0 0 10px rgba(200,232,90,.18)}}
+.dt-th{display:flex;align-items:center;gap:.35em;margin:18px 0 0;font:300 clamp(18px,1.75vw,27px)/1.3 'Noto Sans Thai',var(--font-th);color:var(--lo)}
+.dt-br{display:inline-block;opacity:0;transition:translate .8s var(--e-out) .5s,opacity .8s var(--e-out) .5s}
+.dt-br.l{translate:-16px 0}.dt-br.r{translate:16px 0}
+.dt-thtx{opacity:0;translate:0 12px;transition:translate .8s var(--e-out) .6s,opacity .8s var(--e-out) .6s}
+.dt-on .dt-br.l,.dt-on .dt-br.r,.dt-on .dt-thtx{opacity:1;translate:0 0}
+.dt-rows{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.dt-row{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;margin-left:30px;padding:0 24px 0 50px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--gb);
+  font:400 clamp(14.5px,1.2vw,18px)/1.35 'Noto Sans Thai',var(--font-th);color:var(--mid);cursor:default;opacity:0;translate:-40px 0;transition:opacity .8s var(--e-out),translate .8s var(--e-out),border-color .3s}
+.dt-on .dt-row{opacity:1;translate:0 0;transition-delay:calc(.7s + var(--k)*.12s),calc(.7s + var(--k)*.12s),0s}
+.dt-badge{position:absolute;left:-30px;top:50%;display:grid;place-items:center;width:64px;height:64px;margin-top:-32px;border-radius:50%;background:#232A25;border:1px solid var(--gb);color:var(--lime);scale:0;transition:scale .5s var(--e-pop),background .3s,color .3s}
+.dt-on .dt-badge{scale:1;transition-delay:calc(.9s + var(--k)*.12s),0s,0s}
+.dt-badge svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dt-badge svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s var(--e-out)}
+.dt-on .dt-badge svg *{stroke-dashoffset:0;transition-delay:calc(1.1s + var(--k)*.12s)}
+.dt-no{flex:none;font:600 clamp(16px,1.3vw,20px)/1 'Montserrat',var(--font-en);color:var(--lime);font-variant-numeric:tabular-nums}
+.dt-row:hover,.dt-row.hot{border-color:rgba(200,232,90,.6)}
+.dt-row:hover .dt-badge,.dt-row.hot .dt-badge{background:var(--lime);color:#141816}
+.dt-acts{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;margin-top:30px;opacity:0;translate:0 16px;transition:opacity .8s var(--e-out) 1.2s,translate .8s var(--e-out) 1.2s}
+.dt-on .dt-acts{opacity:1;translate:0 0}
+.dt-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:12px;min-height:62px;padding:0 26px;border-radius:999px;background:linear-gradient(90deg,#DDEC8A 0%,#C8E040 55%,#BCD732 100%);color:#141816;font:600 clamp(16px,1.3vw,19px)/1 'Noto Sans Thai',var(--font-th);text-decoration:none;white-space:nowrap;
+  box-shadow:0 0 0 1px rgba(200,232,90,.4),0 10px 30px -8px rgba(188,215,50,.55);transition:translate .3s var(--e-out),box-shadow .3s,scale .15s}
+.dt-btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);rotate:15deg;translate:-100% 0;z-index:-1}
+.dt-on .dt-btn::after{animation:sp-streak 1.1s var(--e-out) 1.8s}
+.dt-btn:is(:hover,:focus-visible){color:#141816;translate:0 -3px;box-shadow:0 0 0 1px rgba(200,232,90,.6),0 16px 40px -8px rgba(188,215,50,.75)}
+.dt-btn:active{scale:.97}
+.dt-btn.pulse{animation:dt-pulse 1.2s var(--e-out) 2}
+@keyframes dt-pulse{50%{box-shadow:0 0 0 6px rgba(200,232,90,.25),0 16px 40px -8px rgba(188,215,50,.75)}}
+.dt-book{width:22px;height:22px}.dt-book path{transform-box:fill-box;transition:transform .4s var(--e-out)}
+.dt-btn:hover .pg-l{transform:skewY(-6deg) translateX(-1px)}.dt-btn:hover .pg-r{transform:skewY(6deg) translateX(1px)}
+.dt-arr{width:17px;height:14px;transition:translate .3s var(--e-out)}.dt-btn:hover .dt-arr{translate:4px 0}
+.dt-play{display:inline-flex;align-items:center;gap:14px;padding:0;border:0;background:none;color:var(--hi);font:500 clamp(14.5px,1.15vw,17px)/1.3 'Noto Sans Thai',var(--font-th);cursor:pointer}
+.dt-playc{display:grid;place-items:center;width:52px;height:52px;color:var(--lime);transition:scale .3s var(--e-pop)}
+.dt-playc svg{width:52px;height:52px;overflow:visible}
+.dt-ring{fill:none;stroke:var(--lime);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;transform-origin:center;rotate:-90deg}
+.dt-on .dt-ring{stroke-dashoffset:0;transition:stroke-dashoffset 1s var(--e-out) 1.5s}
+.dt-play:hover .dt-playc{scale:1.08}
+.dt-play:hover .dt-ring{animation:dt-ringp 1.2s ease-out infinite}
+@keyframes dt-ringp{50%{stroke-width:3;filter:drop-shadow(0 0 6px rgba(200,232,90,.7))}}
+.dt-btn:focus-visible,.dt-play:focus-visible,.dt-ctl:focus-visible,.dt-full:focus-visible,.dt-view:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+
+/* map panel */
+.dt-panel{min-width:0;perspective:1400px}
+.dt-frame{position:relative;padding:10px;border-radius:32px;background:rgba(28,34,30,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;scale:.94;transition:opacity .9s var(--e-out),scale .9s var(--e-out),transform .5s var(--e-out);transform:rotateX(var(--tilt,0deg))}
+.dt-frame::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from -90deg,rgba(200,232,90,.6) var(--dt-draw),transparent 0);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);transition:--dt-draw 1s var(--e-out) .5s}
+.dt-ready .dt-frame::before{background:conic-gradient(from var(--dt-a),rgba(200,232,90,.6) 0deg,#F2FFC4 24deg,rgba(200,232,90,.6) 60deg,rgba(200,232,90,.6) 360deg);animation:dt-orbit 8s linear infinite}
+.dt-frame::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 30px rgba(200,232,90,.35),0 0 80px rgba(200,232,90,.15);opacity:0;transition:opacity 1s var(--e-out) 1.2s}
+.dt-on .dt-frame{opacity:1;scale:1}
+.dt-on .dt-frame::before{--dt-draw:360deg}
+.dt-on .dt-frame::after{opacity:.32;animation:dt-breathe 4s ease-in-out 2.2s infinite alternate}
+@keyframes dt-orbit{to{--dt-a:360deg}}
+@keyframes dt-breathe{from{opacity:.25}to{opacity:.42}}
+.dt-frame.grow{scale:1.02}
+.dt-view{position:relative;overflow:hidden;border-radius:24px;aspect-ratio:1606/933;background:#0f1310;cursor:grab;touch-action:pan-y}
+.dt-view.dragging{cursor:grabbing}
+.dt-map{position:absolute;inset:0;transform-origin:0 0;transition:transform .7s var(--e-io)}
+.dt-view.dragging .dt-map,.dt-map.instant{transition:none}
+.dt-img,.dt-wire{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.dt-img{clip-path:inset(0 0 100% 0)}
+.dt-wire{filter:grayscale(1) contrast(1.6) brightness(.45) sepia(1) hue-rotate(35deg) saturate(3);opacity:.9;transition:opacity .8s ease 1.9s}
+.dt-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,232,90,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(200,232,90,.16) 1px,transparent 1px);background-size:40px 40px;transition:opacity .8s ease 1.9s}
+.dt-on .dt-img{clip-path:inset(0 0 0 0);transition:clip-path 1.4s var(--e-io) .9s}
+.dt-on .dt-wire,.dt-on .dt-grid{opacity:0}
+.dt-scan{position:absolute;left:0;right:0;top:0;height:2px;background:var(--neon);box-shadow:0 0 12px 2px rgba(200,232,90,.8);opacity:0;pointer-events:none}
+.dt-scan::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:60px;background:linear-gradient(0deg,rgba(200,232,90,.28),transparent)}
+.dt-on .dt-scan{animation:dt-scan 1.4s var(--e-io) .9s both}
+@keyframes dt-scan{0%{opacity:1;top:0}92%{opacity:1}100%{opacity:0;top:100%}}
+.dt-cloud{position:absolute;width:55%;height:70%;left:-20%;top:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.09),transparent);pointer-events:none}
+.dt-on .dt-cloud{animation:dt-cloud 30s linear infinite}
+@keyframes dt-cloud{from{translate:0 0}to{translate:200% 10%}}
+.dt-ping{position:absolute;z-index:2;left:var(--px,63.6%);top:var(--py,45.1%);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid #fff;opacity:0;pointer-events:none}
+.dt-ping.go{animation:dt-ping 1.4s var(--e-out) 2}
+@keyframes dt-ping{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2)}}
+.dt-ghost{position:absolute;z-index:2;left:30%;top:80%;width:26px;height:26px;opacity:0;pointer-events:none;transition:left 1s var(--e-io),top 1s var(--e-io),opacity .3s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.dt-ghost svg{display:block;width:100%}
+.dt-ghost.on{opacity:1}
+.dt-tip{position:absolute;z-index:2;left:var(--px,63.6%);top:var(--py,45.1%);translate:-50% calc(-100% - 34px);display:flex;flex-direction:column;gap:2px;min-width:180px;padding:10px 14px;border-radius:14px;background:rgba(20,24,22,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(200,232,90,.4);color:var(--hi);font:400 13px/1.35 'Noto Sans Thai',var(--font-th);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s var(--e-out);pointer-events:none}
+.dt-tip b{font:700 15px/1 'Montserrat',var(--font-en);color:var(--lime)}
+.dt-tip.on{opacity:1;transform:none}
+.dt-compass{position:absolute;left:28px;top:28px;z-index:3;display:grid;place-items:center;gap:0;width:52px;height:52px;border-radius:50%;background:rgba(20,24,22,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--gb);rotate:-90deg;opacity:0;transition:rotate 1s var(--e-pop) 2.3s,opacity .5s 2.3s}
+.dt-compass b{position:absolute;top:5px;font:700 11px/1 'Montserrat',var(--font-en);color:#fff}
+.dt-compass svg{width:18px;height:18px;margin-top:10px}
+.dt-on .dt-compass{rotate:0deg;opacity:1}
+.dt-bar{position:absolute;left:24px;right:24px;bottom:24px;z-index:3;display:flex;align-items:center;gap:10px;padding:8px;border-radius:999px;background:rgba(20,24,22,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--gb);opacity:0;translate:0 20px;transition:opacity .6s var(--e-out) 2.5s,translate .6s var(--e-out) 2.5s}
+.dt-on .dt-bar{opacity:1;translate:0 0}
+.dt-ctl{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--gb);border-radius:50%;background:rgba(255,255,255,.04);color:var(--mid);cursor:pointer;transition:background .2s,color .2s,scale .12s}
+.dt-ctl svg{width:18px;height:18px}
+.dt-ctl:hover{background:rgba(255,255,255,.1);color:#fff}.dt-ctl:active{scale:.94}
+.dt-zl{min-width:52px;text-align:center;font:600 14px/1 'Montserrat',var(--font-en);color:var(--lo);font-variant-numeric:tabular-nums}
+.dt-full{margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;border-radius:999px;background:rgba(188,215,50,.14);border:1px solid rgba(200,232,90,.6);color:#fff;font:600 15px/1 'Noto Sans Thai',var(--font-th);text-decoration:none;white-space:nowrap;transition:background .2s}
+.dt-full svg{width:18px;height:18px;color:var(--lime)}
+.dt-full:hover{background:rgba(188,215,50,.26);color:#fff}
+.dt-tap{display:none}
+@media (max-width:1100px){
+  .dt-in{grid-template-columns:minmax(0,1fr);padding-top:72px;padding-bottom:80px}
+  .dt-photo{width:100%;height:45%}
+}
+@media (max-width:700px){
+  .dt-in{padding:60px 20px 64px;gap:34px}
+  .dt-h{font-size:clamp(26px,8vw,40px)}
+  .dt-th{font-size:18px}
+  .dt-row{min-height:54px;margin-left:24px;padding:10px 16px 10px 40px}
+  .dt-badge{left:-24px;width:52px;height:52px;margin-top:-26px}.dt-badge svg{width:24px;height:24px}
+  .dt-btn{width:100%;justify-content:center}
+  .dt-frame{padding:6px;border-radius:22px}.dt-view{border-radius:17px}
+  .dt-bar,.dt-compass,.dt-cloud{display:none}
+  .dt-tap{position:absolute;inset:6px;z-index:4;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;border-radius:17px;background:linear-gradient(0deg,rgba(20,24,22,.55),transparent 55%);color:#fff;text-decoration:none;font:600 15px/1 'Noto Sans Thai',var(--font-th)}
+  .dt-tap span{padding:10px 18px;border-radius:999px;background:rgba(20,24,22,.7);border:1px solid rgba(200,232,90,.6)}
+  .dl-l{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .dt *,.dt *::before,.dt *::after{animation:none!important;transition:none!important}
+  .dt-line>span,.dt-row,.dt-acts,.dt-br,.dt-thtx,.dt-frame,.dt-bar,.dt-compass,.dt-ebtx{opacity:1!important;translate:0 0!important;scale:1!important;rotate:0deg!important}
+  .dt-img{clip-path:none}.dt-wire,.dt-grid,.dt-scan{display:none}.dt-badge{scale:1}.dt-badge svg *,.dt-curves path,.dt-ring{stroke-dashoffset:0}.dt-ebline{scale:1 1}.dt-acc{background-position:0 0}
+  .dt-frame::before{--dt-draw:360deg}.dt-frame::after{opacity:.3}
+}

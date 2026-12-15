@@ -272,22 +272,57 @@
 </section>
 
 <!-- DIGITAL TWIN TEASER -->
-<section class="section bg-dark">
-  <div class="container twin-teaser">
-    <div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:20px">
-      <p class="eyebrow lime">DIGITAL TWIN</p>
-      <h2 class="h2">SEE THE WHOLE VILLAGE ON ONE SCREEN</h2>
-      <p class="sub">{ เห็นพื้นที่ IV ทั้งหมดในหน้าเดียว }</p>
-      <ul class="twin-list">
-        <li><span aria-hidden="true">01</span>กดที่ห้อง เพื่อดูรูป รายละเอียด และราคา</li>
-        <li><span aria-hidden="true">02</span>จองห้องหรือนัดดูได้ทันทีจากแต่ละห้อง</li>
-        <li><span aria-hidden="true">03</span>ใช้แทนแผนที่ธรรมดา เดินหาห้องได้ง่าย</li>
+<section class="dt" id="twin" aria-labelledby="dt-h">
+  <div class="dt-bg" aria-hidden="true">
+    <div class="dt-photo"><img src="assets/img/hero-aerial.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>
+    <svg class="dt-curves" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none"><path pathLength="1" d="M-60 640C300 420 520 180 820 -40"/><path pathLength="1" d="M300 980C640 720 1080 640 1500 700"/><path pathLength="1" d="M900 -40C1060 160 1260 260 1500 280"/></svg>
+    <svg class="dt-sketch" viewBox="0 0 700 170" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 166H700"/><path d="M40 166V90h60v76M48 102h44M48 118h44M48 134h44M48 150h44M70 90v76"/><path d="M118 166V60l70 14v92M128 82h50M128 98h50M128 114h50M128 130h50M128 146h50"/><path d="M206 166v-60l80-34 112 34v60M220 108l66-26 100 30M232 120h36v46M300 120h80v36h-80z"/><path d="M420 166V100h56v66M428 112h40M428 128h40M428 144h40"/><path d="M500 166V80h44v86M508 94h28M508 110h28M508 126h28M508 142h28"/><path d="M20 166v-26M20 140c-12 2-18-12-8-20-4-12 10-20 18-12 10-6 22 6 14 16 8 8 0 20-10 16-4 4-10 4-14 0z"/><path d="M402 166v-30M402 136c-14 2-20-14-10-22-6-14 12-22 20-12 12-6 24 8 16 18 10 10 0 22-12 18-4 4-10 4-14-2z"/><path d="M600 166v-28M600 138c-12 2-18-12-8-20-4-12 10-20 18-12 10-6 22 6 14 16 8 8 0 20-10 16-4 4-10 4-14 0z"/></svg>
+    <svg class="dt-leaf dl-tl" viewBox="0 0 200 200"><path d="M10 190C20 90 90 20 190 10 170 110 110 180 10 190z" fill="#4E6B1C"/><path d="M60 170C40 100 70 50 120 30 130 90 110 140 60 170z" fill="#6F8A0E"/></svg>
+    <svg class="dt-leaf dl-l" viewBox="0 0 200 200"><path d="M10 190C20 90 90 20 190 10 170 110 110 180 10 190z" fill="#5E7A16"/></svg>
+    <svg class="dt-leaf dl-br" viewBox="0 0 200 200"><path d="M10 190C20 90 90 20 190 10 170 110 110 180 10 190z" fill="#6F8A0E"/><path d="M40 120C60 70 110 40 170 40 150 100 100 130 40 120z" fill="#8CA622"/></svg>
+  </div>
+
+  <div class="dt-in">
+    <div class="dt-copy">
+      <p class="dt-eb"><span class="dt-ebtx">DIGITAL TWIN</span><span class="dt-ebline"></span></p>
+      <h2 class="dt-h" id="dt-h"><span class="dt-line"><span>SEE THE WHOLE</span></span> <span class="dt-line"><span><b class="dt-acc">VILLAGE</b> ON ONE</span></span> <span class="dt-line"><span>SCREEN</span></span></h2>
+      <p class="dt-th"><span class="dt-br l">{</span><span class="dt-thtx">เห็นพื้นที่ IV ทั้งหมดในหน้าเดียว</span><span class="dt-br r">}</span></p>
+      <ul class="dt-rows">
+        <li class="dt-row" data-link="1" style="--k:0"><span class="dt-badge" aria-hidden="true"><svg viewBox="0 0 32 32"><path pathLength="1" d="M16 29s9-8.2 9-15.4a9 9 0 1 0-18 0C7 20.8 16 29 16 29z"/><circle pathLength="1" cx="16" cy="13.5" r="3.4"/></svg></span><b class="dt-no" data-no="01">00</b><span>กดที่ห้อง เพื่อดูรูป รายละเอียด และราคา</span></li>
+        <li class="dt-row" data-link="2" style="--k:1"><span class="dt-badge" aria-hidden="true"><svg viewBox="0 0 32 32"><circle pathLength="1" cx="16" cy="16" r="3.5"/><circle pathLength="1" cx="6" cy="7" r="2.6"/><circle pathLength="1" cx="26" cy="7" r="2.6"/><circle pathLength="1" cx="6" cy="25" r="2.6"/><circle pathLength="1" cx="26" cy="25" r="2.6"/><path pathLength="1" d="M8 9l5.4 4.6M24 9l-5.4 4.6M8 23l5.4-4.6M24 23l-5.4-4.6"/></svg></span><b class="dt-no" data-no="02">00</b><span>จองห้องหรือนัดดูได้ทันทีจากแต่ละห้อง</span></li>
+        <li class="dt-row" data-link="3" style="--k:2"><span class="dt-badge" aria-hidden="true"><svg viewBox="0 0 32 32"><path pathLength="1" d="M6 27V17M13 27V9M20 27V14M27 27V5M3 28h26"/></svg></span><b class="dt-no" data-no="03">00</b><span>ใช้แทนแผนที่ธรรมดา เดินหาห้องได้ง่าย</span></li>
       </ul>
-      <a class="btn btn-lime" href="digital-twin.html" style="align-self:flex-start;margin-top:8px">เปิด Digital Twin</a>
+      <div class="dt-acts">
+        <a class="dt-btn" href="digital-twin.html"><svg class="dt-book" viewBox="0 0 24 24" aria-hidden="true"><path class="pg-l" d="M12 6C9.6 4.6 6.4 4 3 4.4V19c3.4-.4 6.6.2 9 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="pg-r" d="M12 6c2.4-1.4 5.6-2 9-1.6V19c-3.4-.4-6.6.2-9 1.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>เปิด Digital Twin</span><svg class="dt-arr" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button type="button" class="dt-play"><span class="dt-playc" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="dt-ring" pathLength="1" cx="26" cy="26" r="24.5"/><path d="M21 17l14 9-14 9z" fill="currentColor"/></svg></span><span>ดูตัวอย่างการใช้งาน</span></button>
+      </div>
     </div>
-    <a class="twin-img" href="digital-twin.html">
-      <img src="assets/img/floorplan.jpg" alt="ผังออฟฟิศ Innovative Village — กดเพื่อเปิด Digital Twin" width="1606" height="933" loading="lazy">
-    </a>
+
+    <div class="dt-panel">
+      <div class="dt-frame">
+        <div class="dt-view" tabindex="0" aria-label="ผังออฟฟิศ Innovative Village — ลากเพื่อเลื่อน ใช้ปุ่ม + − เพื่อซูม">
+          <div class="dt-map">
+            <img class="dt-img" src="assets/img/floorplan.jpg" alt="ผังออฟฟิศ Innovative Village แสดงอาคาร A–D บ่อน้ำ ทางเดิน และลานจอดรถหลังคาโซลาร์" width="1606" height="933" loading="lazy" draggable="false">
+            <img class="dt-wire" src="assets/img/floorplan.jpg" alt="" width="1606" height="933" loading="lazy" draggable="false" aria-hidden="true">
+            <span class="dt-grid" aria-hidden="true"></span>
+          </div>
+          <span class="dt-scan" aria-hidden="true"></span>
+          <span class="dt-ping" aria-hidden="true"></span>
+          <span class="dt-ghost" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#141816" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+          <span class="dt-tip" aria-hidden="true"><b>D1</b><span>กดห้องเพื่อดูรูป รายละเอียด และราคา</span></span>
+          <span class="dt-cloud" aria-hidden="true"></span>
+        </div>
+        <span class="dt-compass" aria-hidden="true"><b>N</b><svg viewBox="0 0 20 20"><path d="M10 2l6 15-6-3.4L4 17z" fill="#fff"/></svg></span>
+        <div class="dt-bar">
+          <button type="button" class="dt-ctl" data-z="-1" aria-label="ซูมออก"><svg viewBox="0 0 20 20"><path d="M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <button type="button" class="dt-ctl" data-z="1" aria-label="ซูมเข้า"><svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <button type="button" class="dt-ctl" data-z="0" aria-label="กลับมุมมองเริ่มต้น"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/><path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <span class="dt-zl" aria-live="polite">100%</span>
+          <a class="dt-full" href="digital-twin.html"><span>เปิดแผนที่เต็ม</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <a class="dt-tap" href="digital-twin.html"><span>แตะเพื่อเปิดแผนที่</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
