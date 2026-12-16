@@ -887,3 +887,62 @@
     });
   }
 })();
+
+/* ---------- GROWING TOGETHER: sprout ripple, popovers, tilt, glints ---------- */
+(function () {
+  'use strict';
+  var sec = document.getElementById('villagers'); if (!sec || !sec.classList.contains('gt')) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var groups = [].slice.call(sec.querySelectorAll('.gt-group')), tiles = [].slice.call(sec.querySelectorAll('.gt-tile'));
+  var step = innerWidth <= 700 ? .04 : .06;
+  /* ripple order: distance from the group's centre */
+  function order(g) {
+    var ts = [].slice.call(g.querySelectorAll('.gt-tile')), gr = g.querySelector('.gt-grid').getBoundingClientRect(), cx = gr.left + gr.width / 2, cy = gr.top + gr.height / 2;
+    ts.map(function (t) { var r = t.getBoundingClientRect(); return { t: t, d: Math.hypot(r.left + r.width / 2 - cx, (r.top + r.height / 2 - cy) * 1.4) }; })
+      .sort(function (a, b) { return a.d - b.d; })
+      .forEach(function (o, i) { o.t.style.setProperty('--d', (.35 + i * step).toFixed(2) + 's'); });
+  }
+  function show(el, cls) { el.classList.add(cls); }
+  if (reduce || !('IntersectionObserver' in window)) { sec.classList.add('gt-on', 'gt-fon', 'gt-ready'); groups.forEach(function (g) { g.classList.add('gt-gon'); }); }
+  else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        if (e.target === sec) show(sec, 'gt-on');
+        else if (e.target.classList.contains('gt-group')) { order(e.target); show(e.target, 'gt-gon'); }
+        else show(sec, 'gt-fon');
+      });
+    }, { rootMargin: '0px 0px -22% 0px' });
+    io.observe(sec); groups.forEach(function (g) { io.observe(g); }); io.observe(sec.querySelector('.gt-foot'));
+    setTimeout(function wait() { if (groups.every(function (g) { return g.classList.contains('gt-gon'); })) setTimeout(function () { sec.classList.add('gt-ready'); }, 1800); else setTimeout(wait, 500); }, 500);
+  }
+  /* popovers after 400 ms hover, or at once on keyboard focus */
+  tiles.forEach(function (t) {
+    var cell = t.closest('.gt-cell'), tm = null;
+    t.addEventListener('mouseenter', function () { clearTimeout(tm); tm = setTimeout(function () { cell.classList.add('pop'); }, 400); });
+    t.addEventListener('mouseleave', function () { clearTimeout(tm); cell.classList.remove('pop'); });
+    t.addEventListener('focus', function () { if (t.matches(':focus-visible')) cell.classList.add('pop'); });
+    t.addEventListener('blur', function () { cell.classList.remove('pop'); });
+    if (fine && !reduce) {
+      t.addEventListener('pointermove', function (e) {
+        var r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        t.style.setProperty('--ry', ((x - .5) * 10).toFixed(2) + 'deg'); t.style.setProperty('--rx', ((.5 - y) * 10).toFixed(2) + 'deg');
+        t.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); t.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      });
+      t.addEventListener('pointerleave', function () { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
+    }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') [].forEach.call(sec.querySelectorAll('.gt-cell.pop'), function (c) { c.classList.remove('pop'); }); });
+  /* a soft glint passes over one random tile every 3–4 s while the section is on screen */
+  if (!reduce) {
+    var vis = false;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: .2 }).observe(sec);
+    (function glint() {
+      setTimeout(function () {
+        if (vis && !document.hidden && sec.classList.contains('gt-ready')) { var t = tiles[Math.floor(Math.random() * tiles.length)]; t.classList.remove('glint'); void t.offsetWidth; t.classList.add('glint'); }
+        glint();
+      }, 3000 + Math.random() * 1000);
+    })();
+  }
+})();
