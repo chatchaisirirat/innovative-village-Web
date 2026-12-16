@@ -1316,6 +1316,7 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
   --e-out:cubic-bezier(.22,1,.36,1);--e-io:cubic-bezier(.65,0,.35,1);--e-pop:cubic-bezier(.34,1.4,.64,1);
   position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#eef1ec 0,var(--mist) 30%,#f4f6f2 100%)}
 .fc::before{content:"";position:absolute;left:0;right:0;top:0;height:220px;z-index:1;pointer-events:none;background:linear-gradient(180deg,#141816 0%,rgba(20,24,22,.86) 14%,rgba(60,70,62,.45) 42%,rgba(241,243,239,0) 100%)}
+.fc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:170px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(244,246,242,0),rgba(244,246,242,.8) 60%,#f4f6f2)}
 .fc-bg,.fc-bg>*{position:absolute;pointer-events:none}
 .fc-bg{inset:0;z-index:0}
 .fc-photo{right:0;top:0;width:58%;height:78%;opacity:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(0deg,transparent,#000 40%,#000 75%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(0deg,transparent,#000 40%,#000 75%,transparent);mask-composite:intersect;transition:opacity 1.2s var(--e-out)}
@@ -1454,10 +1455,12 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
 /* ---------- GROWING TOGETHER: villagers & partners logo wall ---------- */
 .gt{--mist:#F1F3EF;--ink:#3A3F3C;--body:#555B56;--muted:#8A908A;--lime:#BCD732;--lime-b:#D4E86A;--olive:#7E9A12;--lime-soft:rgba(188,215,50,.16);
   --e-out:cubic-bezier(.22,1,.36,1);--e-io:cubic-bezier(.65,0,.35,1);--e-pop:cubic-bezier(.34,1.4,.64,1);
-  position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#f4f6f2 0,var(--mist) 40%,#f6f8f4 85%,#fff 100%)}
+  position:relative;z-index:2;isolation:isolate;overflow-x:clip;overflow-y:visible;background:linear-gradient(180deg,#f4f6f2 0,var(--mist) 40%,#f6f8f4 85%,#fff 100%)}
 .gt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.75) 65%,#fff)}
 .gt-bg,.gt-bg>*{position:absolute;pointer-events:none}
-.gt-bg{inset:0;z-index:0}
+.gt-bg{inset:0;z-index:0;overflow:hidden}
+.gt-edgeleaf{position:absolute;left:-80px;top:-170px;z-index:4;width:250px;rotate:150deg;filter:blur(8px);opacity:.6;pointer-events:none}
+.gt-on .gt-edgeleaf{animation:sp-sway 8s var(--e-io) infinite alternate}
 .gt-photo{right:0;top:0;width:44%;height:70%;opacity:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 50%),linear-gradient(0deg,transparent,#000 45%,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 50%),linear-gradient(0deg,transparent,#000 45%,#000 80%,transparent);mask-composite:intersect;transition:opacity 1.2s var(--e-out)}
 .gt-photo img{width:100%;height:100%;object-fit:cover;object-position:70% 40%;filter:blur(12px) brightness(1.15) saturate(.85);transition:filter 1.4s var(--e-out)}
 .gt-on .gt-photo{opacity:.5}.gt-on .gt-photo img{filter:blur(4px) brightness(1.15) saturate(.85)}
@@ -1561,11 +1564,12 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
   .gt-tile{height:96px;border-radius:18px}
   .gt-logo img{max-height:48px}.gt-sq .gt-logo img,.gt-pt .gt-logo img{max-height:44px}
   .gt-pop{display:none}
-  .gl-tl,.gt-cdot{display:none}
+  .gt-edgeleaf{width:170px;left:-70px;top:-110px}.gt-cdot{display:none}
   .gt-foot{flex-wrap:wrap;letter-spacing:.18em;line-height:1.6}.gt-fline{flex-basis:100%}
 }
 @media (prefers-reduced-motion:reduce){
   .gt *,.gt *::before,.gt *::after{animation:none!important;transition:none!important}
+  .gt-edgeleaf{animation:none}
   .gt-tile,.gt-logo,.gt-line>span,.gt-ebtx,.gt-thtx,.gt-br,.gt-ltx,.gt-foot,.gt-all{opacity:1!important;scale:1!important;translate:0 0!important;filter:none!important}
   .gt-corner{scale:1}.gt-ebl,.gt-lline,.gt-fline{scale:1 1}.gt-acc{background-position:0 0}.gt-curve path{stroke-dashoffset:0}.gt-photo{opacity:.5}
 }
