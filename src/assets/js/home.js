@@ -694,9 +694,10 @@
   }
   var started = false;
   function start() { if (started) return; started = true; sec.classList.add('sp-on'); setDot(0); peek(); countUp(); setTimeout(function () { sec.classList.add('sp-ready'); }, 2200); }
-  if (reduce || !('IntersectionObserver' in window)) { start(); inView = true; }
+  if (reduce || !('IntersectionObserver' in window)) { start(); sec.classList.add('sp-hon'); inView = true; }
   else {
     new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) start(); }); }, { rootMargin: '0px 0px -25% 0px' }).observe(sec);
+    var spHead = sec.querySelector('.sp-head'), hio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { sec.classList.add('sp-hon'); hio.disconnect(); } }); }, { rootMargin: '0px 0px -30% 0px' }); if (spHead) hio.observe(spHead);
     new IntersectionObserver(function (es) { es.forEach(function (e) { inView = e.isIntersecting; schedule(); }); }, { threshold: .35 }).observe(car);
   }
 

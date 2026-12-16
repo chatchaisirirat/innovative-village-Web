@@ -1018,25 +1018,25 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
 .sp-eb{display:flex;align-items:center;gap:20px;margin:0 0 18px;font:500 clamp(12px,1vw,15px)/1 'Montserrat',var(--font-en);letter-spacing:.35em;text-transform:uppercase;color:var(--muted)}
 .sp-ebline{width:clamp(44px,4.4vw,64px);height:3px;border-radius:2px;background:var(--lime);transform-origin:0 50%;scale:0 1;transition:scale .6s var(--e-out)}
 .sp-ebtx{opacity:0;letter-spacing:.5em;transition:opacity .8s var(--e-out) .2s,letter-spacing 1s var(--e-out) .2s}
-.sp-on .sp-ebline{scale:1 1}.sp-on .sp-ebtx{opacity:1;letter-spacing:.35em}
+.sp-hon .sp-ebline{scale:1 1}.sp-hon .sp-ebtx{opacity:1;letter-spacing:.35em}
 .sp-h{margin:0;font:500 clamp(32px,4.2vw,64px)/1.02 'Montserrat',var(--font-en);text-transform:uppercase;color:var(--ink);letter-spacing:-.005em}
 .sp-line{display:block;overflow:hidden;padding-bottom:.04em}
-.sp-line>span{display:block;translate:0 105%;transition:translate 1s var(--e-out)}
-.sp-line+.sp-line>span{transition-delay:.12s}
-.sp-on .sp-line>span{translate:0 0}
+.sp-line>span{display:block;translate:0 105%;opacity:0;filter:blur(6px);transition:translate 1.1s var(--e-out) .1s,opacity .9s var(--e-out) .1s,filter 1s var(--e-out) .1s}
+.sp-line+.sp-line>span{transition-delay:.28s}
+.sp-hon .sp-line>span{translate:0 0;opacity:1;filter:blur(0)}
 .sp-acc{font-weight:700;background:linear-gradient(90deg,#A3BF1E 0%,var(--olive) 50%,var(--ink) 50.1%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position .8s var(--e-out) .4s}
-.sp-on .sp-acc{background-position:0 0}
+.sp-hon .sp-acc{background-position:0 0}
 .sp-th{display:flex;align-items:center;gap:.35em;margin:16px 0 0;font:400 clamp(18px,1.8vw,26px)/1.3 'Noto Sans Thai',var(--font-th);color:rgba(58,63,60,.82)}
 .sp-br{display:inline-block;opacity:0;transition:translate .8s var(--e-out) .45s,opacity .8s var(--e-out) .45s}
 .sp-br.l{translate:-16px 0}.sp-br.r{translate:16px 0}
 .sp-thtx{opacity:0;translate:0 12px;transition:translate .8s var(--e-out) .55s,opacity .8s var(--e-out) .55s}
-.sp-on .sp-br.l,.sp-on .sp-br.r,.sp-on .sp-thtx{opacity:1;translate:0 0}
+.sp-hon .sp-br.l,.sp-hon .sp-br.r,.sp-hon .sp-thtx{opacity:1;translate:0 0}
 @property --sp-ba{syntax:"<angle>";initial-value:0deg;inherits:false}
 .sp-all{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:16px;min-height:64px;padding:0 30px;border-radius:999px;border:2px solid transparent;
   background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.7)) padding-box,linear-gradient(var(--lime-soft),var(--lime-soft)) padding-box,conic-gradient(from -90deg,#D9EA8C var(--sp-ba),transparent 0) border-box;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font:600 clamp(16px,1.3vw,19px)/1 'Noto Sans Thai',var(--font-th);text-decoration:none;white-space:nowrap;
   box-shadow:0 8px 24px -8px rgba(188,215,50,.45);opacity:0;translate:40px 0;transition:opacity .8s var(--e-out) .5s,translate .9s var(--e-out) .5s,--sp-ba .7s var(--e-out) 1s,box-shadow .3s}
-.sp-on .sp-all{opacity:1;translate:0 0;--sp-ba:360deg}
+.sp-hon .sp-all{opacity:1;translate:0 0;--sp-ba:360deg}
 .sp-on .sp-all{animation:sp-glow 3s ease-in-out 2s infinite alternate}
 @keyframes sp-glow{to{box-shadow:0 10px 30px -6px rgba(188,215,50,.65)}}
 .sp-all::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);translate:-100% 0;z-index:-1}
@@ -1132,7 +1132,7 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
 @media (max-width:700px){
   .sp-in{padding:64px 20px 96px}
   .sp-h{font-size:clamp(28px,8.6vw,40px)}
-  .sp-line{display:inline;overflow:visible}.sp-line>span{display:inline;translate:none;opacity:0;transition:opacity .9s var(--e-out)}.sp-on .sp-line>span{opacity:1}
+  .sp-line{display:inline;overflow:visible}.sp-line>span{display:inline;translate:none;opacity:0;filter:blur(6px);transition:opacity .9s var(--e-out),filter .9s var(--e-out)}.sp-hon .sp-line>span{opacity:1}
   .sp-th{font-size:18px}
   .sp-head{margin-bottom:26px}
   .sp-all{min-height:54px;padding:0 24px}
