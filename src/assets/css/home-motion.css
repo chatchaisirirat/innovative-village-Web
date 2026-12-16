@@ -1573,3 +1573,26 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
   .gt-tile,.gt-logo,.gt-line>span,.gt-ebtx,.gt-thtx,.gt-br,.gt-ltx,.gt-foot,.gt-all{opacity:1!important;scale:1!important;translate:0 0!important;filter:none!important}
   .gt-corner{scale:1}.gt-ebl,.gt-lline,.gt-fline{scale:1 1}.gt-acc{background-position:0 0}.gt-curve path{stroke-dashoffset:0}.gt-photo{opacity:.5}
 }
+
+/* ===== unified lime pill buttons (.ivb) — same look & motion as the footer "จองห้อง / นัดดูออฟฟิศ" ===== */
+a.ivb.ivb{gap:12px;min-height:54px;padding:0 22px;border:0;border-radius:999px;color:#1D201F;font:600 15px/1 'Noto Sans Thai',var(--font-th);
+  background:linear-gradient(90deg,#C9E98A 0%,#A5D452 55%,#8DC63F 100%,#C9E98A 140%) 0 0/170% 100%;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 12px 30px -10px rgba(141,198,63,.55);overflow:hidden;
+  animation:vx-grad 6s var(--e-io) infinite alternate}
+a.ivb.ivb::before{content:none}
+a.ivb.ivb::after{content:"";position:absolute;inset:-20% auto -20% -40%;width:30%;border-radius:0;box-shadow:none;opacity:1;z-index:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.25),transparent);rotate:15deg;translate:0 0;animation:vx-shine 5s var(--e-io) 2s infinite}
+a.ivb.ivb>*{position:relative;z-index:1}
+a.ivb.ivb:is(:hover,:focus-visible){color:#1D201F;translate:0 -3px;background-size:170% 100%;box-shadow:0 14px 36px -8px rgba(141,198,63,.65);
+  transition:opacity .6s,translate .3s var(--e-out),box-shadow .3s,scale .12s,transform .2s var(--e-out)}
+a.ivb.ivb:active{scale:.97}
+a.ivb.ivb:focus-visible{outline:2px solid #8DC63F;outline-offset:3px}
+a.ivb .vx-ic{width:22px;height:22px;flex:none}
+a.ivb .vx-chev{width:9px;height:15px;flex:none;animation:none;translate:0}
+a.ivb:hover .vx-chev{animation:vx-chev .6s var(--e-out) forwards}
+.ivb-ic{transform-origin:50% 60%}
+a.ivb:hover .ivb-ic{animation:ivb-ic .5s var(--e-io)}
+@keyframes ivb-ic{30%{rotate:-10deg;scale:1.12}60%{rotate:6deg}100%{rotate:0;scale:1}}
+.sp-off a.ivb,.fc-off a.ivb,.gt-off a.ivb,.vc-off a.ivb,.dt-off a.ivb{animation-play-state:paused}
+@media (max-width:640px){a.ivb.ivb{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){a.ivb.ivb,a.ivb.ivb::after,a.ivb .vx-chev,a.ivb .ivb-ic{animation:none!important}}

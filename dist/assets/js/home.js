@@ -560,7 +560,7 @@
     stack.style.transform = 'perspective(1000px) rotateX(' + (-y * 6).toFixed(2) + 'deg) rotateY(' + (x * 6).toFixed(2) + 'deg)';
   });
   /* magnetic pull on the two lime pills */
-  [].forEach.call(document.querySelectorAll('.hx-primary, .header-cta'), function (el) {
+  [].forEach.call(document.querySelectorAll('.header-cta'), function (el) {
     el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); el.style.transform = 'translate(' + Math.max(-8, Math.min(8, dx * .15)).toFixed(1) + 'px,' + Math.max(-8, Math.min(8, dy * .25)).toFixed(1) + 'px)'; });
     el.addEventListener('pointerleave', function () { el.style.transform = ''; });
   });
@@ -945,4 +945,23 @@
       }, 3000 + Math.random() * 1000);
     })();
   }
+})();
+
+/* ---------- unified lime pill buttons (.ivb): magnetic pull like the footer booking button ---------- */
+(function () {
+  'use strict';
+  var bs = [].slice.call(document.querySelectorAll('.ivb')); if (!bs.length || !window.matchMedia) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var fine = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 641px)'), x = 0, y = 0, tk = false;
+  function run() {
+    tk = false;
+    bs.forEach(function (b) {
+      var r = b.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > innerHeight + 100) { if (b.style.transform) b.style.transform = ''; return; }
+      var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2), reach = r.width / 2 + 80;
+      b.style.transform = Math.hypot(dx, dy) < reach ? 'translate(' + (dx / reach * 8).toFixed(1) + 'px,' + (dy / reach * 8).toFixed(1) + 'px)' : '';
+    });
+  }
+  document.addEventListener('pointermove', function (e) { if (!fine.matches) return; x = e.clientX; y = e.clientY; if (!tk) { tk = true; requestAnimationFrame(run); } }, { passive: true });
+  document.addEventListener('pointerleave', function () { bs.forEach(function (b) { b.style.transform = ''; }); });
 })();
