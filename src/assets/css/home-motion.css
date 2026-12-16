@@ -722,10 +722,10 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
 .vf-sq svg{width:22px;height:22px}
 .vf-sq.fb{background:#fff}.vf-sq.line{background:#06C755}
 .vf-brandrow:hover .vf-sq{rotate:6deg}
-.vx-primary{align-self:flex-start;min-height:54px;margin-top:14px;padding:0 22px;color:var(--night);font-size:15px;background:linear-gradient(90deg,#C9E98A 0%,#A5D452 55%,#8DC63F 100%,#C9E98A 140%) 0 0/170% 100%;box-shadow:0 12px 30px -10px rgba(141,198,63,.55);overflow:hidden;opacity:0;translate:0 20px;
+.vx-primary{align-self:flex-start;min-height:54px;margin-top:14px;padding:0 22px;color:var(--night);font-size:15px;background:linear-gradient(90deg,#D4E86A 0%,#BCD732 55%,#A3BF1E 100%,#D4E86A 140%) 0 0/170% 100%;box-shadow:0 12px 30px -10px rgba(188,215,50,.6);overflow:hidden;opacity:0;translate:0 20px;
   animation:vx-grad 6s var(--e-io) infinite alternate;transition:opacity .8s var(--e-out) 1.2s,translate .8s var(--e-out) 1.2s,box-shadow .3s,scale .12s}
 .vf-on .vx-primary{opacity:1;translate:0 0}
-.vf-on .vx-primary:hover{translate:0 -3px;transition-delay:0s;box-shadow:0 14px 36px -8px rgba(141,198,63,.65)}
+.vf-on .vx-primary:hover{translate:0 -3px;transition-delay:0s;box-shadow:0 14px 36px -8px rgba(188,215,50,.8)}
 @keyframes vx-grad{to{background-position:100% 0}}
 .vx-primary::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.25),transparent);rotate:15deg;animation:vx-shine 5s var(--e-io) 2s infinite}
 @keyframes vx-shine{0%,70%{translate:0}100%{translate:600%}}
@@ -1576,17 +1576,17 @@ a.lg-card:focus-visible{outline:2px solid var(--charcoal,#35363a);outline-offset
 
 /* ===== unified lime pill buttons (.ivb) — same look & motion as the footer "จองห้อง / นัดดูออฟฟิศ" ===== */
 a.ivb.ivb{gap:12px;min-height:54px;padding:0 22px;border:0;border-radius:999px;color:#1D201F;font:600 15px/1 'Noto Sans Thai',var(--font-th);
-  background:linear-gradient(90deg,#C9E98A 0%,#A5D452 55%,#8DC63F 100%,#C9E98A 140%) 0 0/170% 100%;
-  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 12px 30px -10px rgba(141,198,63,.55);overflow:hidden;
+  background:linear-gradient(90deg,#D4E86A 0%,#BCD732 55%,#A3BF1E 100%,#D4E86A 140%) 0 0/170% 100%;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 12px 30px -10px rgba(188,215,50,.6);overflow:hidden;
   animation:vx-grad 6s var(--e-io) infinite alternate}
 a.ivb.ivb::before{content:none}
 a.ivb.ivb::after{content:"";position:absolute;inset:-20% auto -20% -40%;width:30%;border-radius:0;box-shadow:none;opacity:1;z-index:0;pointer-events:none;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.25),transparent);rotate:15deg;translate:0 0;animation:vx-shine 5s var(--e-io) 2s infinite}
 a.ivb.ivb>*{position:relative;z-index:1}
-a.ivb.ivb:is(:hover,:focus-visible){color:#1D201F;translate:0 -3px;background-size:170% 100%;box-shadow:0 14px 36px -8px rgba(141,198,63,.65);
+a.ivb.ivb:is(:hover,:focus-visible){color:#1D201F;translate:0 -3px;background-size:170% 100%;box-shadow:0 14px 36px -8px rgba(188,215,50,.8);
   transition:opacity .6s,translate .3s var(--e-out),box-shadow .3s,scale .12s,transform .2s var(--e-out)}
 a.ivb.ivb:active{scale:.97}
-a.ivb.ivb:focus-visible{outline:2px solid #8DC63F;outline-offset:3px}
+a.ivb.ivb:focus-visible{outline:2px solid #BCD732;outline-offset:3px}
 a.ivb .vx-ic{width:22px;height:22px;flex:none}
 a.ivb .vx-chev{width:9px;height:15px;flex:none;animation:none;translate:0}
 a.ivb:hover .vx-chev{animation:vx-chev .6s var(--e-out) forwards}
