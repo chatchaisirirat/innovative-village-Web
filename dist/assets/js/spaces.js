@@ -60,3 +60,49 @@
     }, { passive: true });
   }
 })();
+
+/* Office for rent: reveal on scroll, price count-up, save toggle, mobile carousel controls */
+(function () {
+  'use strict';
+  var sec = document.querySelector('.so'); if (!sec) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nums = [].slice.call(sec.querySelectorAll('.so-num'));
+  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+  function count() {
+    nums.forEach(function (el, i) {
+      var to = +el.dataset.to, t0 = null, dur = 1100, delay = 1300 + i * 120;
+      el.textContent = '0';
+      setTimeout(function () {
+        requestAnimationFrame(function step(t) {
+          if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step);
+        });
+      }, delay);
+    });
+  }
+  function on() { if (sec.classList.contains('so-on')) return; sec.classList.add('so-on'); if (!reduce) count(); }
+  if (reduce || !('IntersectionObserver' in window)) on();
+  else { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { on(); io.disconnect(); } }, { rootMargin: '0px 0px -20% 0px' }); io.observe(sec); }
+
+  sec.querySelectorAll('.so-fav').forEach(function (b) {
+    b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+  });
+
+  var track = sec.querySelector('.so-track'), ctrl = sec.querySelector('.so-ctrl'),
+      prev = sec.querySelector('.so-prev'), next = sec.querySelector('.so-next'),
+      dots = [].slice.call(sec.querySelectorAll('.so-dots span'));
+  if (!track || !ctrl) return;
+  function step() { var c = track.querySelector('.so-card'); return c ? c.getBoundingClientRect().width + 14 : track.clientWidth; }
+  function sync() {
+    var max = track.scrollWidth - track.clientWidth;
+    ctrl.hidden = max < 4;
+    if (max < 4) return;
+    prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft > max - 4;
+    var n = Math.round(track.scrollLeft / max * (dots.length - 1));
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === n); });
+  }
+  prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }); });
+  next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }); });
+  track.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
+  window.addEventListener('resize', sync); sync();
+})();

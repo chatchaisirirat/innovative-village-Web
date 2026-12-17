@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&amp;family=Raleway:wght@300;400;600;700&amp;display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Caveat:wght@600&display=swap">
 <link rel="stylesheet" href="assets/css/home-motion.css">
 <link rel="stylesheet" href="assets/css/spaces.css">
 </head>
@@ -123,56 +123,83 @@
 </nav>
 
 <!-- OFFICE -->
-<section id="office" class="s2-sec">
-  <div class="s2-wrap">
-    <div class="s2-sh">
-      <div>
-        <p class="s2-eb"><span class="s2-ebl"></span>OFFICE FOR RENT</p>
-        <h2 class="s2-h2">ออฟฟิศให้เช่า</h2>
-        <p class="s2-lead">ออฟฟิศหลายขนาดในบรรยากาศเงียบสงบและร่มรื่น เริ่มต้น <b>3,500 บาท / เดือน</b></p>
+<section id="office" class="so" aria-labelledby="so-h">
+  <div class="so-bg" aria-hidden="true">
+    <img class="so-photo" src="assets/img/hero-pond.jpg" alt="">
+    <svg class="so-leaf so-lf1" viewBox="0 0 200 200"><path d="M10 190C20 90 90 20 190 10 170 110 110 180 10 190z" fill="#BCD732"/><path d="M14 186C70 130 120 70 186 14" stroke="#7E9A12" stroke-width="3" fill="none"/></svg>
+    <svg class="so-leaf so-lf2" viewBox="0 0 200 200"><path d="M10 190C20 90 90 20 190 10 170 110 110 180 10 190z" fill="#A9C43A"/><path d="M14 186C70 130 120 70 186 14" stroke="#6F8A0E" stroke-width="3" fill="none"/></svg>
+    <svg class="so-leaf so-lf3" viewBox="0 0 200 200"><path d="M10 190C20 90 90 20 190 10 170 110 110 180 10 190z" fill="#C8E040"/><path d="M14 186C70 130 120 70 186 14" stroke="#8CA622" stroke-width="3" fill="none"/></svg>
+    <svg class="so-wave" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0 110C220 60 420 80 600 130S900 160 1040 160H0z" fill="rgba(212,232,106,.28)"/><path d="M1440 60C1280 50 1150 100 1040 150L1020 160H1440z" fill="rgba(188,215,50,.26)"/></svg>
+  </div>
+
+  <div class="so-in">
+    <div class="so-head">
+      <p class="so-eb"><span class="so-ebl"></span>OFFICE FOR RENT</p>
+      <h2 class="so-h" id="so-h"><span class="so-mask"><span><span class="so-g">ออฟฟิศ</span>ให้เช่า</span></span></h2>
+      <p class="so-sub">ออฟฟิศหลายขนาดในบรรยากาศเงียบสงบและร่มรื่น เริ่มต้น <b>3,500 บาท / เดือน</b></p>
+      <ul class="so-feats">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15z"/><path d="M5 19c3-4 6-7 10-9"/></svg>บรรยากาศร่มรื่น</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M4 13l2-5h12l2 5v5H4z"/><path d="M4 13h16M6 18v2M18 18v2"/><circle cx="8" cy="15.5" r="1"/><circle cx="16" cy="15.5" r="1"/></svg>มีที่จอดรถ</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3"/></svg>ใกล้ Café &amp; Canteen</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="fl" x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3"/></svg>ห้องประชุมในวิลเลจ</li>
+      </ul>
+    </div>
+    <p class="so-script" aria-hidden="true"><span>Work Better</span><span>Grow Together</span><svg viewBox="0 0 240 30"><path pathLength="1" d="M6 24C70 18 150 10 234 4"/></svg></p>
+
+    <div class="so-body">
+      <div class="so-viewport">
+        <ul class="so-track">
+          <li class="so-card" style="--i: 0">
+            <div class="so-ph"><img src="assets/img/office-size/s-1.jpg" alt="ออฟฟิศขนาด S"><span class="so-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg>เริ่มต้น</span><button class="so-fav" type="button" aria-pressed="false" aria-label="บันทึก Office S"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+            <div class="so-cb"><h3>OFFICE S</h3>
+              <dl class="so-spec"><div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/></svg>ขนาด</dt><dd>2.5 × 3.7 ม.</dd></div><div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/></svg>รองรับ</dt><dd>2–4 คน</dd></div></dl>
+              <p class="so-price"><b class="so-num" data-to="3500">3,500</b> บาท / เดือน</p>
+              <a class="so-btn" href="booking.html">นัดดูห้องนี้<svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6"/></svg></a></div>
+          </li>
+          <li class="so-card" style="--i: 1">
+            <div class="so-ph"><img src="assets/img/office-size/m-1.jpg" alt="ออฟฟิศขนาด M"><button class="so-fav" type="button" aria-pressed="false" aria-label="บันทึก Office M"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+            <div class="so-cb"><h3>OFFICE M</h3>
+              <dl class="so-spec"><div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/></svg>ขนาด</dt><dd>3.7 × 3.7 ม.</dd></div><div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/></svg>รองรับ</dt><dd>4–6 คน</dd></div></dl>
+              <p class="so-price"><b class="so-num" data-to="5000">5,000</b> บาท / เดือน</p>
+              <a class="so-btn" href="booking.html">นัดดูห้องนี้<svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6"/></svg></a></div>
+          </li>
+          <li class="so-card" style="--i: 2">
+            <div class="so-ph"><img src="assets/img/office-size/l-1.jpg" alt="ออฟฟิศขนาด L"><button class="so-fav" type="button" aria-pressed="false" aria-label="บันทึก Office L"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+            <div class="so-cb"><h3>OFFICE L</h3>
+              <dl class="so-spec"><div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/></svg>ขนาด</dt><dd>5 × 3.7 ม.</dd></div><div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/></svg>รองรับ</dt><dd>6–8 คน</dd></div></dl>
+              <p class="so-price"><b class="so-num" data-to="7000">7,000</b> บาท / เดือน</p>
+              <a class="so-btn" href="booking.html">นัดดูห้องนี้<svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6"/></svg></a></div>
+          </li>
+          <li class="so-card" style="--i: 3">
+            <div class="so-ph"><img src="assets/img/office-size/xl-1.jpg" alt="ออฟฟิศขนาด XL"><button class="so-fav" type="button" aria-pressed="false" aria-label="บันทึก Office XL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+            <div class="so-cb"><h3>OFFICE XL</h3>
+              <dl class="so-spec"><div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/></svg>ขนาด</dt><dd>6.2 × 3.7 ม.</dd></div><div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/></svg>รองรับ</dt><dd>8–10 คน</dd></div></dl>
+              <p class="so-price"><b class="so-num" data-to="10000">10,000</b> บาท / เดือน</p>
+              <a class="so-btn" href="booking.html">นัดดูห้องนี้<svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6"/></svg></a></div>
+          </li>
+        </ul>
       </div>
+
+      <aside class="so-why" aria-labelledby="so-why-h">
+        <h3 id="so-why-h">ทำไมต้อง<br><span>Innovative Village?</span></h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.5l3 3 6-6.5"/></svg>พื้นที่ทำงานหลากหลายรูปแบบ</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.5l3 3 6-6.5"/></svg>Café, Canteen, Library และที่จอดรถ</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.5l3 3 6-6.5"/></svg>ชุมชนคนทำงานสายนวัตกรรม</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.5l3 3 6-6.5"/></svg>อยู่ใน Software Park เชียงใหม่</li>
+        </ul>
+        <a class="so-dark" href="about.html">ดูรายละเอียดทั้งหมด<svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6"/></svg></a>
+      </aside>
     </div>
 
-    <div class="s2-offices">
-      <article class="s2-oc">
-        <img src="assets/img/office-size/s-1.jpg" alt="ออฟฟิศขนาด S">
-        <div class="s2-ocb">
-          <div class="s2-octop"><h3>OFFICE S</h3></div>
-          <dl class="s2-spec"><div><dt>ขนาด</dt><dd>2.5 × 3.7 ม.</dd></div><div><dt>รองรับ</dt><dd>2–4 คน</dd></div></dl>
-          <p class="s2-price"><b>3,500</b> บาท / เดือน</p>
-          <a class="s2-btn s2-btn-sm" href="booking.html">นัดดูออฟฟิศ <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a>
-        </div>
-      </article>
-      <article class="s2-oc">
-        <img src="assets/img/office-size/m-1.jpg" alt="ออฟฟิศขนาด M">
-        <div class="s2-ocb">
-          <div class="s2-octop"><h3>OFFICE M</h3></div>
-          <dl class="s2-spec"><div><dt>ขนาด</dt><dd>3.7 × 3.7 ม.</dd></div><div><dt>รองรับ</dt><dd>4–6 คน</dd></div></dl>
-          <p class="s2-price"><b>5,000</b> บาท / เดือน</p>
-          <a class="s2-btn s2-btn-sm" href="booking.html">นัดดูออฟฟิศ <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a>
-        </div>
-      </article>
-      <article class="s2-oc">
-        <img src="assets/img/office-size/l-1.jpg" alt="ออฟฟิศขนาด L">
-        <div class="s2-ocb">
-          <div class="s2-octop"><h3>OFFICE L</h3></div>
-          <dl class="s2-spec"><div><dt>ขนาด</dt><dd>5 × 3.7 ม.</dd></div><div><dt>รองรับ</dt><dd>6–8 คน</dd></div></dl>
-          <p class="s2-price"><b>7,000</b> บาท / เดือน</p>
-          <a class="s2-btn s2-btn-sm" href="booking.html">นัดดูออฟฟิศ <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a>
-        </div>
-      </article>
-      <article class="s2-oc">
-        <img src="assets/img/office-size/xl-1.jpg" alt="ออฟฟิศขนาด XL">
-        <div class="s2-ocb">
-          <div class="s2-octop"><h3>OFFICE XL</h3></div>
-          <dl class="s2-spec"><div><dt>ขนาด</dt><dd>6.2 × 3.7 ม.</dd></div><div><dt>รองรับ</dt><dd>8–10 คน</dd></div></dl>
-          <p class="s2-price"><b>10,000</b> บาท / เดือน</p>
-          <a class="s2-btn s2-btn-sm" href="booking.html">นัดดูออฟฟิศ <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a>
-        </div>
-      </article>
+    <div class="so-ctrl">
+      <div class="so-dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+      <button class="so-arr so-prev" type="button" aria-label="ออฟฟิศก่อนหน้า"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>
+      <button class="so-arr so-next" type="button" aria-label="ออฟฟิศถัดไป"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></button>
     </div>
   </div>
 </section>
+
 
 <!-- HOURLY ROOMS -->
 <section id="rooms" class="s2-sec s2-tint">
