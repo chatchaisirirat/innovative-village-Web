@@ -367,12 +367,12 @@ html{scroll-behavior:smooth}
 .so-script{position:absolute;right:clamp(20px,6vw,100px);top:150px;margin:0;display:flex;flex-direction:column;align-items:flex-end;font:600 clamp(30px,3.2vw,46px)/1.05 'Caveat',cursive;color:#fff;rotate:-12deg;text-shadow:0 2px 16px rgba(25,35,10,.6),0 0 2px rgba(25,35,10,.35)}
 .so-script span:last-of-type{margin-right:-18px}
 .so-script svg{width:200px;height:26px;margin:6px -30px 0 0;fill:none;stroke:#D4E86A;filter:drop-shadow(0 1px 4px rgba(25,35,10,.5));stroke-width:2.6;stroke-linecap:round}
-.so-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,300px);gap:22px;align-items:end;margin-top:40px}
+.so-body{display:grid;grid-template-columns:minmax(0,1fr);margin-top:44px}
 .so-viewport{min-width:0}
-.so-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
-.so-card{display:flex;flex-direction:column;min-width:0;border-radius:24px;background:#fff;box-shadow:var(--sh);overflow:hidden;transition:translate .35s var(--eo),box-shadow .35s}
+.so-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
+.so-card{display:flex;flex-direction:column;min-width:0;border-radius:28px;background:#fff;box-shadow:var(--sh);overflow:hidden;transition:translate .35s var(--eo),box-shadow .35s}
 .so-card:hover{translate:0 -8px;box-shadow:var(--sh-h)}
-.so-ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+.so-ph{position:relative;aspect-ratio:5/4;overflow:hidden}
 .so-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .7s var(--eo)}
 .so-card:hover .so-ph img{scale:1.08}
 .so-badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 14px 0 10px;border-radius:999px;background:linear-gradient(90deg,#C8E040,#A3BF1E);color:#fff;font-size:14px;font-weight:700;box-shadow:0 6px 14px -6px rgba(110,140,20,.8)}
@@ -382,15 +382,15 @@ html{scroll-behavior:smooth}
 .so-fav:hover{scale:1.1}
 .so-fav[aria-pressed="true"] svg{fill:#A3BF1E;stroke:#7E9A12;animation:so-heart .45s var(--ep)}
 @keyframes so-heart{40%{scale:1.35}}
-.so-cb{display:flex;flex-direction:column;gap:12px;padding:18px 20px 20px}
-.so-cb h3{margin:0;font:700 19px/1.2 'Montserrat',sans-serif;letter-spacing:.02em}
+.so-cb{display:flex;flex-direction:column;gap:14px;padding:22px 24px 24px}
+.so-cb h3{margin:0;font:700 23px/1.2 'Montserrat',sans-serif;letter-spacing:.02em}
 .so-spec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
-.so-spec dt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.so-spec dt{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
 .so-spec dt svg{width:15px;height:15px;fill:none;stroke:#A6AD9F;stroke-width:1.7;stroke-linecap:round}
-.so-spec dd{margin:3px 0 0;font-size:16px;font-weight:500}
-.so-price{margin:2px 0 4px;font-size:15px;color:var(--body)}
-.so-price b{margin-right:4px;font:700 26px/1 'Montserrat',sans-serif;color:var(--ink)}
-.so-btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;width:100%;padding:0 18px;white-space:nowrap;border-radius:999px;background:linear-gradient(90deg,#D4E86A 0%,#BCD732 55%,#A3BF1E 100%);color:#1D201F;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 10px 24px -10px rgba(163,191,30,.75);transition:translate .25s var(--eo),box-shadow .25s}
+.so-spec dd{margin:4px 0 0;font-size:18px;font-weight:500}
+.so-price{margin:2px 0 6px;font-size:16px;color:var(--body)}
+.so-price b{margin-right:6px;font:700 32px/1 'Montserrat',sans-serif;color:var(--ink)}
+.so-btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;width:100%;padding:0 18px;white-space:nowrap;border-radius:999px;background:linear-gradient(90deg,#D4E86A 0%,#BCD732 55%,#A3BF1E 100%);color:#1D201F;font-size:17px;font-weight:700;text-decoration:none;box-shadow:0 10px 24px -10px rgba(163,191,30,.75);transition:translate .25s var(--eo),box-shadow .25s}
 .so-btn::after{content:"";position:absolute;inset:-20% auto -20% -40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);rotate:15deg;animation:so-shine 5s var(--eio) 3s infinite}
 @keyframes so-shine{0%{translate:0 0}25%,100%{translate:600% 0}}
 .so-btn svg{width:17px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s var(--eo)}
