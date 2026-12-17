@@ -111,9 +111,11 @@ def page(meta, body):
     if meta.get('fonts'):
         extra_head += f'\n<link rel="stylesheet" href="{meta["fonts"]}">'
     if meta.get('css'):
-        extra_head += f'\n<link rel="stylesheet" href="assets/css/{meta["css"]}">'
+        for c in meta["css"].split(','):
+            extra_head += f'\n<link rel="stylesheet" href="assets/css/{c.strip()}">'
     if meta.get('script'):
-        scripts += f'\n<script src="assets/js/{meta["script"]}"></script>'
+        for sc in meta["script"].split(','):
+            scripts += f'\n<script src="assets/js/{sc.strip()}"></script>'
     # a page may bring its own footer: everything after <!--/main--> replaces the shared one
     main_part, footer = body, FOOTER
     if '<!--/main-->' in body:
