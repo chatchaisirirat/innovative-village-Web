@@ -56,58 +56,19 @@ def header(active):
 </header>'''
 
 
-FOOTER = '''<footer class="site-footer">
-  <div class="footer-in">
-    <div class="footer-grid">
-      <div class="footer-col" style="gap:16px">
-        <img src="assets/img/logo-footer.jpg" alt="Innovative Village" width="220" height="78" style="width:220px;height:auto;display:block">
-        <p style="font-family:var(--font-en);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--lime)">THE ECOSYSTEM OF INNOVATIVE COMMUNITY</p>
-        <p style="font-weight:300;color:var(--gray)">{ ระบบนิเวศของชุมชนคนนักคิด }</p>
-      </div>
-      <div class="footer-col">
-        <h2>CONTACT</h2>
-        <p style="font-weight:300">58/4 หมู่ 7 ถ.สมโภชเชียงใหม่ 700 ปี<br>ต.ป่าแดด อ.เมือง จ.เชียงใหม่ 50100</p>
-        <a href="tel:0947500500">094-750-0500</a>
-        <a href="mailto:info@innovativevillage.com">info@innovativevillage.com</a>
-        <a href="https://maps.app.goo.gl/pAtN5U9M9Ka26G7o9" target="_blank" rel="noopener" style="color:var(--lime);text-decoration:underline">เปิดแผนที่ Google Maps</a>
-      </div>
-      <nav class="footer-col footer-nav" aria-label="แผนผังเว็บไซต์">
-        <h2 style="margin-bottom:6px">EXPLORE</h2>
-        <a href="spaces.html#office">Office for Rent</a>
-        <a href="spaces.html#meeting">Meeting Room</a>
-        <a href="spaces.html#cowork">Cowork &amp; Facilities</a>
-        <a href="membership.html">Coworking Membership</a>
-        <a href="digital-twin.html">Digital Twin</a>
-        <a href="partner.html">Partner</a>
-        <a href="interns.html">ฝึกงาน</a>
-        <a href="activities.html">ผลงาน &amp; กิจกรรม</a>
-      </nav>
-      <div class="footer-col">
-        <h2>FOLLOW</h2>
-        <a class="footer-social" href="https://facebook.com/InnovativeVillageCNX" target="_blank" rel="noopener">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#bcd732" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M15 8h-2a2 2 0 0 0-2 2v11M9 13h6"></path></svg>
-          Facebook: InnovativeVillageCNX
-        </a>
-        <a class="footer-social" href="https://lin.ee/QlYCKjI" target="_blank" rel="noopener">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#bcd732" stroke-width="1.8" aria-hidden="true"><path d="M4 11c0-4 3.6-7 8-7s8 3 8 7-3.6 7-8 7c-.8 0-1.6-.1-2.3-.3L6 19.5l.8-3.2C5.1 15 4 13.1 4 11z"></path></svg>
-          LINE Official
-        </a>
-        <a class="btn btn-lime btn-md" href="booking.html" style="align-self:flex-start;margin-top:8px;color:var(--charcoal);text-decoration:none">จองห้อง / นัดดูออฟฟิศ</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Innovative Village · Chiang Mai</span>
-      <span style="font-family:var(--font-en);letter-spacing:.1em">SOFTWARE PARK | CO-WORKING SPACE | CAFE &amp; MEETING ROOM</span>
-    </div>
-  </div>
-</footer>'''
+FOOTER_FONTS = 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap'
+
+
+def home_footer():
+    raw = (SRC / 'pages' / 'index.html').read_text(encoding='utf-8')
+    return raw.split('<!--/main-->', 1)[1].strip()
 
 
 def page(meta, body):
     title = meta['title']
     desc = meta.get('desc', 'Innovative Village — Software Park, Co-working Space, Cafe & Meeting Room ท่ามกลางต้นไม้ในเชียงใหม่')
-    scripts = '<script src="assets/js/site.js"></script>'
-    extra_head = ''
+    scripts = '<script src="assets/js/site.js"></script>\n<script src="assets/js/footer-home.js"></script>'
+    extra_head = f'\n<link rel="stylesheet" href="{FOOTER_FONTS}">\n<link rel="stylesheet" href="assets/css/footer-home.css">'
     if meta.get('fonts'):
         extra_head += f'\n<link rel="stylesheet" href="{meta["fonts"]}">'
     if meta.get('css'):
@@ -116,11 +77,10 @@ def page(meta, body):
     if meta.get('script'):
         for sc in meta["script"].split(','):
             scripts += f'\n<script src="assets/js/{sc.strip()}"></script>'
-    # a page may bring its own footer: everything after <!--/main--> replaces the shared one
-    main_part, footer = body, FOOTER
+    # every page uses the home page footer (single source: pages/index.html after <!--/main-->)
+    main_part, footer = body, home_footer()
     if '<!--/main-->' in body:
-        main_part, footer = body.split('<!--/main-->', 1)
-        footer = footer.strip()
+        main_part = body.split('<!--/main-->', 1)[0]
     return f'''<!doctype html>
 <html lang="th">
 <head>
