@@ -1,80 +1,110 @@
-<!--{"title": "พื้นที่ — Office, Meeting Room, Cowork & Facilities | Innovative Village", "active": "spaces"}-->
+<!--{"title": "พื้นที่ — Office, Meeting Room, Cowork & Facilities | Innovative Village", "active": "spaces", "css": "spaces-top.css", "script": "spaces-top.js", "fonts": "https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"}-->
 
-<!-- PAGE HEAD -->
-<section class="page-head">
-  <div class="container">
-    <p class="eyebrow">SPACES</p>
-    <h1 class="h1" style="font-size:clamp(36px,4.6vw,60px)">SPACES &amp; FACILITIES</h1>
-    <p class="sub lg">{ พื้นที่เช่า ห้องประชุม Cowork และสิ่งอำนวยความสะดวก }</p>
-    <nav class="jump" aria-label="ไปยังส่วนต่างๆ">
-      <a href="#office">Office for Rent</a>
-      <a href="#meeting">Meeting Room</a>
-      <a href="#cowork">Cowork</a>
-      <a href="#facilities">Facilities</a>
-      <a class="dark" href="digital-twin.html">ดูบนผัง Digital Twin</a>
-    </nav>
+<!-- PAGE HEAD: SPACES & FACILITIES -->
+<section class="st-hero rh" aria-labelledby="st-h1">
+  <div class="st-hero-bg" aria-hidden="true">
+    <div class="st-hph"><img src="assets/img/cta/cafe-innova.jpg" alt=""><span class="st-sweep"></span></div>
+    <svg class="st-hwave" viewBox="0 0 1440 140" preserveAspectRatio="none"><path class="st-hw1" d="M0 120C260 70 520 60 780 92S1180 120 1440 60V140H0z" fill="rgba(234,244,214,.9)"/><path class="st-hw2" d="M0 132C300 100 600 100 860 118S1240 130 1440 100V140H0z" fill="#F4F6F1"/><path class="st-hwl" pathLength="1" d="M0 120C260 70 520 60 780 92S1180 120 1440 60" fill="none" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+    <svg class="st-lf st-lf-tl" viewBox="0 0 200 200" aria-hidden="true"><path d="M10 190C20 90 90 20 190 10 170 110 110 180 10 190z" fill="#9CC64A"/><path d="M14 186C70 130 120 70 186 14" stroke="#5E8A23" stroke-width="3" fill="none"/></svg><svg class="st-lf st-lf-r" viewBox="0 0 200 200" aria-hidden="true"><path d="M10 190C20 90 90 20 190 10 170 110 110 180 10 190z" fill="#B7DD5E"/><path d="M14 186C70 130 120 70 186 14" stroke="#6E9E2A" stroke-width="3" fill="none"/></svg>
+  </div>
+  <div class="st-wrap st-hero-in">
+    <p class="st-eb"><span class="st-ebl"></span>SPACES</p>
+    <h1 class="st-h1" id="st-h1"><span class="st-m"><span>SPACES <i class="st-amp">&amp;</i></span></span><span class="st-m"><span class="st-g">FACILITIES</span></span></h1>
+    <p class="st-hsub"><span class="st-br">{</span><span class="st-ht">พื้นที่เช่า ห้องประชุม Cowork และสิ่งอำนวยความสะดวก</span><span class="st-br r">}</span></p>
   </div>
 </section>
+
+<!-- CATEGORY TAB BAR -->
+<nav class="st-tabs rh" aria-label="หมวดพื้นที่">
+  <div class="st-wrap">
+    <div class="st-tabrow">
+      <span class="st-ind" aria-hidden="true"></span>
+      <a class="st-tab is-on" href="#office" aria-current="true" style="--i: 0"><svg class="st-ti st-ti-office" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Office for Rent</span></a>
+      <a class="st-tab" href="#meeting" style="--i: 1"><svg class="st-ti st-ti-meeting" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2.8"/><circle cx="16" cy="8" r="2.8"/><path d="M2.5 19c.5-3.3 2.7-5.3 5.5-5.3s5 2 5.5 5.3M10.5 19c.5-3.3 2.7-5.3 5.5-5.3s5 2 5.5 5.3"/></svg><span>Meeting Room</span></a>
+      <a class="st-tab" href="#cowork" style="--i: 2"><svg class="st-ti st-ti-cowork" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path class="st-lid" d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2"/><path d="M3 12.5h18M11 12.5v2h2v-2"/></svg><span>Cowork</span></a>
+      <a class="st-tab" href="#facilities" style="--i: 3"><svg class="st-ti st-ti-fac" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Facilities</span></a>
+      <a class="st-tab st-tab-dt" href="digital-twin.html" style="--i: 4"><svg class="st-ti st-ti-dt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><span>ดูบนผัง Digital Twin</span></a>
+    </div>
+  </div>
+</nav>
 
 <!-- OFFICE FOR RENT -->
-<section id="office" style="padding:88px 0">
-  <div class="container stack" style="gap:36px">
-    <div class="head-row">
-      <div class="head" style="gap:10px">
-        <h2 class="h2" style="font-size:clamp(28px,3.2vw,42px)">OFFICE FOR RENT</h2>
-        <p class="sub">{ ออฟฟิศให้เช่า }</p>
+<section id="office" class="st-office rh">
+  <div class="st-obg" aria-hidden="true">
+    <svg class="st-owave" viewBox="0 0 1440 220" preserveAspectRatio="none"><path class="st-ow1" d="M0 120C200 80 380 110 520 170S760 220 900 220H0z" fill="rgba(166,209,75,.22)"/><path class="st-ow2" d="M1440 80C1260 50 1120 120 1000 180S860 220 760 220H1440z" fill="rgba(166,209,75,.26)"/><path d="M0 180C180 140 330 160 460 220H0z" fill="rgba(94,138,35,.16)"/></svg>
+    <svg class="st-lf st-lf-l" viewBox="0 0 200 200" aria-hidden="true"><path d="M10 190C20 90 90 20 190 10 170 110 110 180 10 190z" fill="#A6D14B"/><path d="M14 186C70 130 120 70 186 14" stroke="#5E8A23" stroke-width="3" fill="none"/></svg><svg class="st-lf st-lf-br" viewBox="0 0 200 200" aria-hidden="true"><path d="M10 190C20 90 90 20 190 10 170 110 110 180 10 190z" fill="#8DBE3E"/><path d="M14 186C70 130 120 70 186 14" stroke="#456B17" stroke-width="3" fill="none"/></svg>
+  </div>
+  <div class="st-wrap">
+    <div class="st-ohead">
+      <div>
+        <p class="st-eb"><span class="st-ebl"></span>OFFICE FOR RENT</p>
+        <h2 class="st-h2"><span class="st-m"><span>ออฟฟิศ<span class="st-g2">ให้เช่า</span></span></span></h2>
+        <p class="st-osub">ออฟฟิศหลายขนาดในบรรยากาศเงียบสงบและร่มรื่น เริ่มต้น <span class="st-chip"><b class="st-num" data-to="3500">3,500</b> บาท / เดือน</span></p>
       </div>
-      <p class="body" style="max-width:460px">ออฟฟิศหลายขนาดในบรรยากาศเงียบสงบและร่มรื่น <strong style="font-weight:500">เริ่มต้น 3,500 บาท / เดือน</strong><br>ยูนิตให้เช่าบนผัง: A2 · B2 · C2 · C5 · C10 · C11 — <a href="digital-twin.html?filter=tenant">ดูตำแหน่ง</a></p>
+      <a class="st-more" href="digital-twin.html?filter=office"><span>ดูรายละเอียดทั้งหมด</span><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6"/></svg></a>
     </div>
-    <div class="grid g-250">
-      <article class="office">
-        <div class="deck" tabindex="0" role="group" aria-label="ภาพ Office S 2 ภาพ ชี้เมาส์หรือแตะเพื่อกางดู">
-          <img class="card-photo" style="--r:5deg;--f:11deg" src="assets/img/office-size/s-2.jpg" alt="ภายในออฟฟิศ โต๊ะยาวติดหน้าต่าง ฝ้าโค้ง" width="800" height="600" loading="lazy">
-          <img class="card-photo" style="--r:-5deg;--f:-11deg" src="assets/img/office-size/s-1.jpg" alt="ออฟฟิศหลังคาโค้งเรียงกันในสวน ทางเดินไม้" width="800" height="600" loading="lazy">
-        </div>
-        <div class="in">
+    <div class="st-cards">
+      <article class="st-card" style="--i: 0">
+        <div class="st-ph"><img src="assets/img/office-size/s-1.jpg" alt="ออฟฟิศหลังคาโค้งเรียงกันในสวน ทางเดินไม้" width="800" height="600" loading="lazy"><span class="st-badge st-b-s" aria-hidden="true">S</span></div>
+        <div class="st-cb">
           <h3>OFFICE S</h3>
-          <dl class="dl"><dt>ขนาดห้อง</dt><dd>2.5 x 3.7 เมตร</dd><dt>รองรับ</dt><dd>2 – 4 คน</dd><dt>ราคา</dt><dd class="b">3,500 บาท / เดือน</dd></dl>
-          <a class="btn btn-lime btn-sm" href="booking.html?tab=visit&amp;size=S">นัดดูออฟฟิศ</a>
+          <dl class="st-spec">
+            <div class="st-row st-dim" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path pathLength="1" d="M3.5 10h7v10.5M14 3.5v6.5h6.5"/></svg><dt>ขนาด</dt><dd>2.5 × 3.7 เมตร</dd>
+              <span class="st-plan" role="tooltip"><svg viewBox="0 0 140 84" aria-hidden="true"><rect pathLength="1" x="46" y="6" width="48" height="72" rx="2"/></svg><em>2.5 × 3.7 ม.</em></span></div>
+            <div class="st-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="7.5" r="3.5"/><path pathLength="1" d="M5 20.5c.7-4 3.5-6.5 7-6.5s6.3 2.5 7 6.5"/></svg><dt>รองรับ</dt><dd>2 – 4 คน</dd></div>
+          </dl>
+          <hr class="st-div">
+          <p class="st-price"><b class="st-num" data-to="3500">3,500</b> บาท / เดือน</p>
+          <a class="st-book" href="booking.html?tab=visit&amp;size=S" aria-label="นัดดูออฟฟิศ – Office S 3,500 บาท/เดือน">นัดดูออฟฟิศ<span class="st-bc"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M3 3l5 5-5 5"/></svg></span></a>
         </div>
       </article>
-      <article class="office">
-        <div class="deck" tabindex="0" role="group" aria-label="ภาพ Office M 2 ภาพ ชี้เมาส์หรือแตะเพื่อกางดู">
-          <img class="card-photo" style="--r:5deg;--f:11deg" src="assets/img/office-size/m-2.jpg" alt="ทางเดินไม้ระหว่างออฟฟิศยามพระอาทิตย์ตก" width="800" height="600" loading="lazy">
-          <img class="card-photo" style="--r:-5deg;--f:-11deg" src="assets/img/office-size/m-1.jpg" alt="ออฟฟิศ C1 โซน C พร้อมป้ายบอกทาง Café, Canteen และ Meeting Room" width="800" height="600" loading="lazy">
-        </div>
-        <div class="in">
+      <article class="st-card" style="--i: 1">
+        <div class="st-ph"><img src="assets/img/office-size/m-1.jpg" alt="ออฟฟิศ C1 โซน C พร้อมป้ายบอกทาง Café, Canteen และ Meeting Room" width="800" height="600" loading="lazy"><span class="st-badge st-b-m" aria-hidden="true">M</span></div>
+        <div class="st-cb">
           <h3>OFFICE M</h3>
-          <dl class="dl"><dt>ขนาดห้อง</dt><dd>3.7 x 3.7 เมตร</dd><dt>รองรับ</dt><dd>4 – 6 คน</dd><dt>ราคา</dt><dd class="b">5,000 บาท / เดือน</dd></dl>
-          <a class="btn btn-lime btn-sm" href="booking.html?tab=visit&amp;size=M">นัดดูออฟฟิศ</a>
+          <dl class="st-spec">
+            <div class="st-row st-dim" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path pathLength="1" d="M3.5 10h7v10.5M14 3.5v6.5h6.5"/></svg><dt>ขนาด</dt><dd>3.7 × 3.7 เมตร</dd>
+              <span class="st-plan" role="tooltip"><svg viewBox="0 0 140 84" aria-hidden="true"><rect pathLength="1" x="34" y="6" width="72" height="72" rx="2"/></svg><em>3.7 × 3.7 ม.</em></span></div>
+            <div class="st-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="7.5" r="3.5"/><path pathLength="1" d="M5 20.5c.7-4 3.5-6.5 7-6.5s6.3 2.5 7 6.5"/></svg><dt>รองรับ</dt><dd>4 – 6 คน</dd></div>
+          </dl>
+          <hr class="st-div">
+          <p class="st-price"><b class="st-num" data-to="5000">5,000</b> บาท / เดือน</p>
+          <a class="st-book" href="booking.html?tab=visit&amp;size=M" aria-label="นัดดูออฟฟิศ – Office M 5,000 บาท/เดือน">นัดดูออฟฟิศ<span class="st-bc"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M3 3l5 5-5 5"/></svg></span></a>
         </div>
       </article>
-      <article class="office">
-        <div class="deck" tabindex="0" role="group" aria-label="ภาพ Office L 3 ภาพ ชี้เมาส์หรือแตะเพื่อกางดู">
-          <img class="card-photo" style="--r:-2deg;--f:18deg" src="assets/img/office-size/l-3.jpg" alt="ลานกลางระหว่างออฟฟิศ มีโต๊ะเก้าอี้นั่งเล่น" width="800" height="600" loading="lazy">
-          <img class="card-photo" style="--r:4deg;--f:0deg" src="assets/img/office-size/l-2.jpg" alt="ออฟฟิศเรียงกันริมทางเดิน มีต้นไม้ร่มรื่น" width="800" height="600" loading="lazy">
-          <img class="card-photo" style="--r:-5deg;--f:-18deg" src="assets/img/office-size/l-1.jpg" alt="ออฟฟิศผนังสีไม้ หน้าต่างกระจกบานใหญ่ ริมสนามหญ้า" width="800" height="600" loading="lazy">
-        </div>
-        <div class="in">
+      <article class="st-card" style="--i: 2">
+        <div class="st-ph"><img src="assets/img/office-size/l-1.jpg" alt="ออฟฟิศผนังสีไม้ หน้าต่างกระจกบานใหญ่ ริมสนามหญ้า" width="800" height="600" loading="lazy"><span class="st-badge st-b-l" aria-hidden="true">L</span></div>
+        <div class="st-cb">
           <h3>OFFICE L</h3>
-          <dl class="dl"><dt>ขนาดห้อง</dt><dd>5 x 3.7 เมตร</dd><dt>รองรับ</dt><dd>6 – 8 คน</dd><dt>ราคา</dt><dd class="b">7,000 บาท / เดือน</dd></dl>
-          <a class="btn btn-lime btn-sm" href="booking.html?tab=visit&amp;size=L">นัดดูออฟฟิศ</a>
+          <dl class="st-spec">
+            <div class="st-row st-dim" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path pathLength="1" d="M3.5 10h7v10.5M14 3.5v6.5h6.5"/></svg><dt>ขนาด</dt><dd>5 × 3.7 เมตร</dd>
+              <span class="st-plan" role="tooltip"><svg viewBox="0 0 140 84" aria-hidden="true"><rect pathLength="1" x="21" y="6" width="97" height="72" rx="2"/></svg><em>5 × 3.7 ม.</em></span></div>
+            <div class="st-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="7.5" r="3.5"/><path pathLength="1" d="M5 20.5c.7-4 3.5-6.5 7-6.5s6.3 2.5 7 6.5"/></svg><dt>รองรับ</dt><dd>6 – 8 คน</dd></div>
+          </dl>
+          <hr class="st-div">
+          <p class="st-price"><b class="st-num" data-to="7000">7,000</b> บาท / เดือน</p>
+          <a class="st-book" href="booking.html?tab=visit&amp;size=L" aria-label="นัดดูออฟฟิศ – Office L 7,000 บาท/เดือน">นัดดูออฟฟิศ<span class="st-bc"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M3 3l5 5-5 5"/></svg></span></a>
         </div>
       </article>
-      <article class="office">
-        <div class="deck" tabindex="0" role="group" aria-label="ภาพ Office XL 2 ภาพ ชี้เมาส์หรือแตะเพื่อกางดู">
-          <img class="card-photo" style="--r:5deg;--f:11deg" src="assets/img/office-size/xl-2.jpg" alt="ทางเดินไม้หน้าออฟฟิศยามพระอาทิตย์ตก" width="800" height="600" loading="lazy">
-          <img class="card-photo" style="--r:-5deg;--f:-11deg" src="assets/img/office-size/xl-1.jpg" alt="ภายในออฟฟิศขนาดใหญ่ ฝ้าโค้ง พื้นไม้ พร้อมจอ" width="800" height="600" loading="lazy">
-        </div>
-        <div class="in">
+      <article class="st-card" style="--i: 3">
+        <div class="st-ph"><img src="assets/img/office-size/xl-1.jpg" alt="ภายในออฟฟิศขนาดใหญ่ ฝ้าโค้ง พื้นไม้ พร้อมจอ" width="800" height="600" loading="lazy"><span class="st-badge st-b-xl" aria-hidden="true">XL</span></div>
+        <div class="st-cb">
           <h3>OFFICE XL</h3>
-          <dl class="dl"><dt>ขนาดห้อง</dt><dd>6.2 x 3.7 เมตร</dd><dt>รองรับ</dt><dd>8 – 10 คน</dd><dt>ราคา</dt><dd class="b">10,000 บาท / เดือน</dd></dl>
-          <a class="btn btn-lime btn-sm" href="booking.html?tab=visit&amp;size=XL">นัดดูออฟฟิศ</a>
+          <dl class="st-spec">
+            <div class="st-row st-dim" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path pathLength="1" d="M3.5 10h7v10.5M14 3.5v6.5h6.5"/></svg><dt>ขนาด</dt><dd>6.2 × 3.7 เมตร</dd>
+              <span class="st-plan" role="tooltip"><svg viewBox="0 0 140 84" aria-hidden="true"><rect pathLength="1" x="10" y="6" width="120" height="72" rx="2"/></svg><em>6.2 × 3.7 ม.</em></span></div>
+            <div class="st-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="7.5" r="3.5"/><path pathLength="1" d="M5 20.5c.7-4 3.5-6.5 7-6.5s6.3 2.5 7 6.5"/></svg><dt>รองรับ</dt><dd>8 – 10 คน</dd></div>
+          </dl>
+          <hr class="st-div">
+          <p class="st-price"><b class="st-num" data-to="10000">10,000</b> บาท / เดือน</p>
+          <a class="st-book" href="booking.html?tab=visit&amp;size=XL" aria-label="นัดดูออฟฟิศ – Office XL 10,000 บาท/เดือน">นัดดูออฟฟิศ<span class="st-bc"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M3 3l5 5-5 5"/></svg></span></a>
         </div>
       </article>
     </div>
+    <div class="st-sdots" aria-hidden="true"><span class="on">S</span><span>M</span><span>L</span><span>XL</span></div>
   </div>
 </section>
+<a class="st-mcta rh" href="booking.html?tab=visit">นัดดูออฟฟิศ<span class="st-bc"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M3 3l5 5-5 5"/></svg></span></a>
 
 <!-- MEETING ROOM -->
 <section id="meeting" class="bg-light" style="padding:88px 0">
