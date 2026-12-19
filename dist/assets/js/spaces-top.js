@@ -91,3 +91,13 @@
     }, { passive: true });
   }
 })();
+
+/* Cowork section reveal */
+(function () {
+  'use strict';
+  var sec = document.querySelector('.sc'); if (!sec) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { sec.classList.add('sc-on'); return; }
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { sec.classList.add('sc-on'); io.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' });
+  io.observe(sec);
+})();
