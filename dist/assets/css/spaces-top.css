@@ -5,7 +5,7 @@
   --eo:cubic-bezier(.22,1,.36,1);--eio:cubic-bezier(.65,0,.35,1);--ep:cubic-bezier(.34,1.4,.64,1);
   font-family:'Noto Sans Thai',sans-serif}
 .st-hero *,.st-tabs *,.st-office *{box-sizing:border-box}
-.st-wrap{position:relative;z-index:2;max-width:1320px;margin:0 auto;padding-left:max(24px,min(130px,7vw));padding-right:max(24px,min(130px,7vw))}
+.st-wrap{position:relative;z-index:2;max-width:1400px;margin:0 auto;padding-left:max(24px,min(80px,5.5vw));padding-right:max(24px,min(80px,5.5vw))}
 .st-lf{position:absolute;pointer-events:none;opacity:.9;animation:st-sway 9s var(--eio) infinite alternate}
 @keyframes st-sway{to{transform:rotate(3deg) translateY(10px)}}
 
@@ -54,7 +54,7 @@
 .st-tab:focus-visible,.st-card:focus-within,.st-book:focus-visible,.st-more:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
 
 /* OFFICE */
-.st-office{position:relative;overflow:hidden;padding:64px 0 96px;background:var(--mist)}
+.st-office{position:relative;overflow:hidden;padding:56px 0 80px;background:var(--mist)}
 .st-office [id],#office{scroll-margin-top:150px}
 .st-obg{position:absolute;inset:0;pointer-events:none}
 .st-owave{position:absolute;left:0;right:0;bottom:0;width:100%;height:220px}
@@ -79,7 +79,7 @@
 .st-card{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:22px;background:#fff;border:1.5px solid #fff;box-shadow:var(--sh-card);transition:translate .3s var(--eo),box-shadow .3s,border-color .3s,opacity .3s,scale .3s var(--eo)}
 .st-cards:hover .st-card:not(:hover){opacity:.88;scale:.98}
 .st-card:hover{translate:0 -8px;box-shadow:var(--sh-hover);border-color:rgba(166,209,75,.6)}
-.st-ph{position:relative;aspect-ratio:16/10.5;border-radius:20px 20px 0 0;overflow:hidden}
+.st-ph{position:relative;aspect-ratio:16/9.2;border-radius:20px 20px 0 0;overflow:hidden}
 .st-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--eo)}
 .st-card:nth-child(odd):hover .st-ph img{transform:scale(1.08) translateX(-1.5%)}.st-card:nth-child(even):hover .st-ph img{transform:scale(1.08) translateX(1.5%)}
 .st-badge{position:absolute;left:10px;top:10px;display:grid;place-items:center;width:var(--bz,56px);height:var(--bz,56px);border-radius:50%;background:rgba(94,138,35,.92);color:#fff;font:700 var(--bf,24px)/1 'Montserrat',sans-serif;box-shadow:0 8px 18px -8px rgba(40,70,10,.7);transition:scale .3s var(--ep)}
@@ -87,9 +87,9 @@
 .st-badge::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;opacity:0}
 .st-card:hover .st-badge{scale:1.1}.st-card:hover .st-badge::after{animation:st-ring .7s var(--eo)}
 @keyframes st-ring{from{opacity:.9;scale:1}to{opacity:0;scale:1.5}}
-.st-cb{display:flex;flex-direction:column;gap:12px;padding:20px 22px 22px;flex:1}
-.st-cb h3{margin:0;font:700 22px/1.2 'Montserrat',sans-serif;text-transform:uppercase;color:var(--ink)}
-.st-spec{display:flex;flex-direction:column;gap:9px;margin:0}
+.st-cb{display:flex;flex-direction:column;gap:9px;padding:16px 20px 18px;flex:1}
+.st-cb h3{margin:0;font:700 20px/1.2 'Montserrat',sans-serif;text-transform:uppercase;color:var(--ink)}
+.st-spec{display:flex;flex-direction:column;gap:6px;margin:0}
 .st-row{position:relative;display:grid;grid-template-columns:20px auto 1fr;align-items:center;gap:8px;font-size:15px}
 .st-row svg{width:19px;height:19px;fill:none;stroke:var(--olive);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .st-row dt{color:var(--muted);min-width:44px}.st-row dd{margin:0;color:var(--body)}
@@ -102,9 +102,9 @@
 .st-dim:hover .st-plan rect,.st-dim:focus .st-plan rect{transition:stroke-dashoffset .4s var(--eo) .05s;stroke-dashoffset:0}
 .st-div{width:100%;height:1px;margin:2px 0;border:0;background:var(--line);transform-origin:left}
 .st-price{margin:0;font-size:17px;font-weight:500;color:var(--ink)}
-.st-price b{margin-right:6px;font:700 32px/1 'Montserrat',sans-serif;color:var(--olive);font-variant-numeric:tabular-nums;transition:color .25s}
+.st-price b{margin-right:6px;font:700 28px/1 'Montserrat',sans-serif;color:var(--olive);font-variant-numeric:tabular-nums;transition:color .25s}
 .st-card:hover .st-price b{color:var(--olive-d)}
-.st-book{align-self:center;display:inline-flex;align-items:center;justify-content:space-between;gap:12px;width:200px;max-width:100%;min-height:56px;margin-top:6px;padding:0 10px 0 28px;border-radius:999px;background:linear-gradient(90deg,#8DC63F 0%,#5E8A23 60%,#456B17 100%);color:#fff;font:600 17px/1 'Noto Sans Thai',sans-serif;text-decoration:none;box-shadow:var(--sh-pill);transition:box-shadow .25s,translate .25s var(--eo)}
+.st-book{align-self:center;display:inline-flex;align-items:center;justify-content:space-between;gap:12px;width:190px;max-width:100%;min-height:48px;margin-top:4px;padding:0 9px 0 24px;border-radius:999px;background:linear-gradient(90deg,#8DC63F 0%,#5E8A23 60%,#456B17 100%);color:#fff;font:600 17px/1 'Noto Sans Thai',sans-serif;text-decoration:none;box-shadow:var(--sh-pill);transition:box-shadow .25s,translate .25s var(--eo)}
 .st-book:hover{color:#fff;translate:0 -2px;box-shadow:0 12px 26px -8px rgba(70,107,23,.75),0 0 0 4px rgba(166,209,75,.25)}
 .st-bc{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#A6D14B;transition:rotate .35s var(--ep)}
 .st-bc svg{width:9px;height:14px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s var(--eo)}
@@ -193,7 +193,7 @@
   .st-tabs{margin-top:-40px}
   .st-tab{min-height:46px;padding:0 18px;font-size:15px}.st-ind{height:46px}
   .st-tabrow{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);padding-left:12px;padding-right:12px}
-  .st-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-right:calc(-1 * max(24px,min(130px,7vw)));padding:4px 24px 14px 2px;scrollbar-width:none}
+  .st-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-right:calc(-1 * max(24px,min(80px,5.5vw)));padding:4px 24px 14px 2px;scrollbar-width:none}
   .st-cards::-webkit-scrollbar{display:none}
   .st-card{flex:0 0 82%;scroll-snap-align:start}
   .st-cards:hover .st-card:not(:hover){opacity:1;scale:1}
