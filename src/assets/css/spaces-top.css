@@ -376,3 +376,19 @@ section.is-flash:not(.st-office) .h2{background:linear-gradient(#BCD732,#BCD732)
 .sc-edge path{stroke:#C8E040;stroke-width:4}
 .sc-pband{position:absolute;top:0;right:0;width:min(57%,860px);aspect-ratio:860/380;pointer-events:none}
 @media (max-width:1100px){.sc-pband{display:none}}
+
+/* ---------- MEETING ROOM: same cards as Office for Rent, 5 across ---------- */
+.st-meet{padding:100px 0 90px;background:var(--mist)}
+.st-mwave{top:0;bottom:auto;height:150px;scale:1 -1}
+.st-cards-5 .st-row dt{min-width:54px}
+.st-lf-mr{right:-120px;top:40px;width:270px;rotate:-120deg;filter:blur(5px);animation:st-inr 1.5s var(--eo) .4s backwards,st-sway 8s var(--eio) 1.9s infinite alternate}
+.st-cards-5{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.st-cards-5 .st-cb{padding:16px 18px 18px}
+.st-cards-5 .st-cb h3{font-size:clamp(17px,1.35vw,20px)}
+.st-cards-5 .st-book{width:100%;max-width:200px}
+.st-b-ws{--bz:56px;--bf:22px}
+.st-tbd{color:var(--muted)!important;font-size:14px}
+.st-price.st-tbd{font-size:16px;font-weight:500}
+@media (max-width:1100px){.st-cards-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.st-cards-5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.st-meet{padding:70px 0 70px}.st-mwave{height:90px}.st-cards-5{display:flex}.st-lf-mr{display:none}}

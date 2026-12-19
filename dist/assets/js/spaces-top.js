@@ -64,8 +64,7 @@
   }
 
   /* office reveal + count-up */
-  var off = document.querySelector('.st-office');
-  if (off) {
+  [].forEach.call(document.querySelectorAll('.st-office'), function (off) {
     var nums = [].slice.call(off.querySelectorAll('.st-num'));
     var count = function () {
       nums.forEach(function (el, i) {
@@ -89,7 +88,7 @@
       var n = Math.min(dots.length - 1, Math.round(cards.scrollLeft / (c.getBoundingClientRect().width + 14)));
       dots.forEach(function (d, i) { d.classList.toggle('on', i === n); });
     }, { passive: true });
-  }
+  });
 })();
 
 /* Cowork section reveal */
