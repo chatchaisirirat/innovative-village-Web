@@ -296,52 +296,160 @@
       return '<dt>' + r[0] + '</dt><dd>' + IV.esc(r[1]) + '</dd>' + (edit ? '<dd class="bk-edit">' + (r[0] === 'ราคา' ? '' : '<button type="button" data-goto="' + r[2] + '">แก้ไข<span class="bk-sr"> ' + r[0] + '</span></button>') + '</dd>' : '');
     }).join('');
   }
+  /* summary card (step 3) */
+  var PENCIL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg>';
+  var INFO = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg>';
+  var lastSum = {};
+  function buildSummary(animate) {
+    var M = S.tab === 'meeting', o = itemObj() || {}, scb = $('bk-scb');
+    var cols = [
+      { k: 'item', l: M ? 'ห้อง' : 'ออฟฟิศ', v: itemLabel(), g: 1 },
+      { k: 'date', l: 'วันที่', v: S.pick ? S.pick.full : '', g: 2 },
+      { k: 'time', l: 'เวลา', v: S.time ? S.time + ' - ' + addH(S.time) : '', g: 2 }
+    ];
+    var h = cols.map(function (c, k) {
+      var sw = lastSum[c.k] !== undefined && lastSum[c.k] !== c.v ? ' swap' : '';
+      return '<div class="bk-scc" style="--v:' + k + '"><span class="bk-scl">' + c.l + '</span><b class="bk-scv' + sw + '">' + IV.esc(c.v) + '</b>' +
+        '<button type="button" class="bk-sce" data-goto="' + c.g + '">' + PENCIL + 'แก้ไข<span class="bk-sr"> ' + c.l + '</span></button></div>';
+    }).join('');
+    var price = M ? { pre: 'เริ่มต้น', n: RATE, post: 'บาท / ชม.' } : (o.unsure ? null : { pre: 'เริ่มต้น', n: o.price || 0, post: 'บาท / เดือน' });
+    h += '<div class="bk-scc bk-scc-price" style="--v:3"><span class="bk-scl">ราคา</span>' +
+      (price ? '<span class="bk-scp">' + price.pre + ' <b class="bk-cntup" data-to="' + price.n + '">' + fmt(price.n) + '</b> ' + price.post + '</span>' : '<b class="bk-scv">ทีมงานแนะนำตามความต้องการ</b>') +
+      '<span class="bk-scn">(ทีมงานยืนยันราคาอีกครั้ง)<button type="button" aria-describedby="bk-ptip" aria-label="ข้อมูลราคา">' + INFO + '</button><span class="bk-tip" role="tooltip" id="bk-ptip">' + (M ? 'ราคาสุดท้ายขึ้นกับจำนวนชั่วโมงและอุปกรณ์เสริม' : 'ราคาสุดท้ายขึ้นกับยูนิตและระยะสัญญา') + '</span></span></div>';
+    scb.innerHTML = h;
+    $('bk-scline').textContent = cols.map(function (c) { return c.v; }).filter(Boolean).join(' · ');
+    lastSum = { item: cols[0].v, date: cols[1].v, time: cols[2].v };
+    if (animate && !reduce) {
+      var n = scb.querySelector('.bk-cntup');
+      if (n) { var to = +n.dataset.to, t0 = null; n.textContent = '0'; setTimeout(function () { requestAnimationFrame(function st(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - k, 3); n.textContent = fmt(Math.round(to * e)); if (k < 1) requestAnimationFrame(st); }); }, 750); }
+    }
+  }
+  $('bk-scb').addEventListener('click', function (e) { var b = e.target.closest('[data-goto]'); if (b) go(+b.dataset.goto); });
+  $('bk-sctog').addEventListener('click', function () { var on = this.getAttribute('aria-expanded') !== 'true'; this.setAttribute('aria-expanded', on); $('bk-sc').classList.toggle('open', on); });
+
+  /* form: draft, mask, validation */
+  var DKEY = 'iv-booking-draft', draftT;
+  function saveDraft() {
+    clearTimeout(draftT);
+    draftT = setTimeout(function () {
+      try { sessionStorage.setItem(DKEY, JSON.stringify({ name: form.elements.name.value, company: form.elements.company.value, phone: form.elements.phone.value, email: form.elements.email.value, line: form.elements.line.value, people: form.elements.people.value, note: form.elements.note.value })); } catch (e) { return; }
+      var d = $('bk-draft'); d.textContent = 'บันทึกร่างแล้ว'; d.classList.add('on'); setTimeout(function () { d.classList.remove('on'); }, 1600);
+    }, 1000);
+  }
+  function loadDraft() {
+    var d = null; try { d = JSON.parse(sessionStorage.getItem(DKEY) || 'null'); } catch (e) { d = null; }
+    if (!d) return;
+    ['name', 'company', 'phone', 'email', 'line', 'people', 'note'].forEach(function (k) { if (d[k] && !form.elements[k].value) form.elements[k].value = d[k]; });
+  }
+  function cap() { var o = itemObj(); return S.tab === 'meeting' && o ? o.seats : 0; }
+  var digits = function (v) { return (v || '').replace(/\D/g, ''); };
+  function maskPhone(v) { var d = digits(v), mob = /^0[689]/.test(d), a = mob ? 3 : 2; d = d.slice(0, mob ? 10 : 9); return d.length > a + 3 ? d.slice(0, a) + '-' + d.slice(a, a + 3) + '-' + d.slice(a + 3) : d.length > a ? d.slice(0, a) + '-' + d.slice(a) : d; }
+  var TYPO = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.con': 'gmail.com', 'hotmial.com': 'hotmail.com', 'hotmail.co': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'yahooo.com': 'yahoo.com', 'yaho.com': 'yahoo.com', 'outlok.com': 'outlook.com', 'outlook.co': 'outlook.com', 'icloud.co': 'icloud.com' };
+  var RULES = {
+    name: function (v) { return v ? '' : 'กรุณากรอกชื่อ-นามสกุล'; },
+    phone: function (v) { var d = digits(v); return !v ? 'กรุณากรอกเบอร์โทร' : (/^0\d{8,9}$/.test(d) ? '' : 'รูปแบบเบอร์โทรไม่ถูกต้อง (เช่น 081-234-5678)'); },
+    email: function (v) { return !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'รูปแบบอีเมลไม่ถูกต้อง'; },
+    people: function (v) { return !v || (+v >= 1 && +v <= 200) ? '' : 'กรุณาระบุ 1–200 คน'; }
+  };
+  function fw(n) { return form.querySelector('[data-f="' + n + '"]'); }
+  function checkField(n, shake) {
+    var el = form.elements[n], w = fw(n), v = el.value.trim(), msg = RULES[n](v), err = $('e-' + n);
+    var was = w.classList.contains('bad');
+    err.className = 'bk-ferr'; err.textContent = msg; el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    w.classList.toggle('bad', !!msg); w.classList.toggle('ok', !msg && !!v);
+    if (msg && shake && !reduce) { w.classList.remove('shk'); void w.offsetWidth; w.classList.add('shk'); }
+    if (!msg && n === 'email' && v) { var dom = v.split('@')[1], fix = dom && TYPO[dom.toLowerCase()]; if (fix) { err.className = 'bk-ferr hint'; err.innerHTML = 'หมายถึง <button type="button" data-fix="' + IV.esc(v.split('@')[0] + '@' + fix) + '">@' + fix + '</button> ใช่ไหม?'; } }
+    if (!msg && n === 'people') capHint();
+    if (was !== !!msg) updateActions();
+    return !msg;
+  }
+  function capHint() {
+    var c = cap(), v = +form.elements.people.value || 0, w = fw('people'), err = $('e-people');
+    if (!c || v <= c) { w.classList.remove('warn'); if (err.classList.contains('hint')) { err.textContent = ''; err.className = 'bk-ferr'; } return; }
+    var sug = ROOMS.filter(function (r) { return r.seats >= v; })[0];
+    w.classList.add('warn'); err.className = 'bk-ferr hint';
+    err.innerHTML = 'เกินความจุห้อง (' + c + ' คน)' + (sug ? ' แนะนำ ' + sug.name + ' (' + sug.seats + ' คน) — <button type="button" data-room="' + sug.id + '">เปลี่ยนห้อง</button>' : ' กรุณาติดต่อทีมงานสำหรับกลุ่มใหญ่');
+  }
+  form.addEventListener('click', function (e) {
+    var f = e.target.closest('[data-fix]'); if (f) { form.elements.email.value = f.dataset.fix; checkField('email', false); saveDraft(); return; }
+    var r = e.target.closest('[data-room]'); if (r) { S.item = r.dataset.room; go(1); return; }
+    var st = e.target.closest('.bk-stp button'); if (st) {
+      var el = form.elements.people, v = Math.max(1, Math.min(200, (+el.value || 0) + +st.dataset.d));
+      el.value = v; if (!reduce) { el.classList.remove('roll'); void el.offsetWidth; el.classList.add('roll'); }
+      checkField('people', false); capHint(); saveDraft();
+    }
+  });
+  var phone = form.elements.phone;
+  phone.addEventListener('input', function () {
+    var raw = phone.value, m = maskPhone(raw);
+    if (/[^\d\-\s]/.test(raw) && !reduce) { var w = fw('phone'); w.classList.remove('shk'); void w.offsetWidth; w.classList.add('shk'); setTimeout(function () { w.classList.remove('shk'); }, 320); }
+    if (m !== raw) phone.value = m;
+  });
+  Object.keys(RULES).forEach(function (n) {
+    var el = form.elements[n];
+    el.addEventListener('blur', function () { if (el.value.trim() || fw(n).classList.contains('bad')) checkField(n, false); });
+    el.addEventListener('input', function () {
+      var v = el.value.trim();
+      if (fw(n).classList.contains('bad') || ((n === 'name' || n === 'phone') && !RULES[n](v))) checkField(n, false);
+      else if (n !== 'email') { fw(n).classList.toggle('ok', !!v && !RULES[n](v)); }
+      if (n === 'people') capHint();
+      saveDraft(); updateActions();
+    });
+  });
+  ['company', 'line'].forEach(function (n) { form.elements[n].addEventListener('input', function () { fw(n).classList.toggle('ok', !!form.elements[n].value.trim()); saveDraft(); }); });
+  var note = form.elements.note;
+  function noteSize() {
+    var c = $('c-note'), n = note.value.length; c.textContent = n + '/500'; c.classList.toggle('amber', n >= 450 && n < 500); c.classList.toggle('red', n >= 500);
+    var min = mobile() ? 150 : 180; note.style.height = 'auto'; note.style.height = Math.max(min, note.scrollHeight + 2) + 'px';
+  }
+  note.addEventListener('input', function () { noteSize(); saveDraft(); });
+  var consent = $('f-consent');
+  consent.addEventListener('change', function () { if (consent.checked) { $('e-consent').textContent = ''; consent.closest('.bk-consent2').classList.remove('bad'); } updateActions(); });
+  function reqOk() { return !RULES.name(form.elements.name.value.trim()) && !RULES.phone(form.elements.phone.value.trim()) && consent.checked; }
+  function validForm() {
+    var bad = [], names = { name: 'ชื่อ-นามสกุล', phone: 'เบอร์โทร', email: 'Email', people: 'จำนวนผู้เข้าร่วม' }, first = null;
+    Object.keys(RULES).forEach(function (n) { if (!checkField(n, true)) { bad.push(names[n]); if (!first) first = form.elements[n]; } });
+    var cw = consent.closest('.bk-consent2');
+    if (!consent.checked) {
+      $('e-consent').textContent = 'กรุณายินยอมก่อนส่งคำขอ'; cw.classList.add('bad');
+      if (!reduce) { cw.classList.remove('shk'); void cw.offsetWidth; cw.classList.add('shk'); }
+      bad.push('การยินยอม'); if (!first) first = consent;
+    }
+    var sum = $('bk-errsum'); sum.hidden = !bad.length; sum.textContent = bad.length ? 'กรุณาตรวจสอบ: ' + bad.join(', ') : '';
+    if (first) {
+      var y = first.closest('.bk-fw, .bk-consent2').getBoundingClientRect().top + scrollY - 160;
+      scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); setTimeout(function () { first.focus({ preventScroll: true }); }, reduce ? 0 : 350);
+    }
+    return !first;
+  }
   function buildForm(pop) {
     var M = S.tab === 'meeting';
     $('p3-h').textContent = M ? 'ยืนยันการจอง' : 'ยืนยันการนัดดูออฟฟิศ';
-    $('bk-summary').innerHTML = summaryRows(true);
+    $('p3-s').textContent = M ? 'กรุณากรอกข้อมูลเพื่อยืนยันการจองห้องประชุม' : 'กรุณากรอกข้อมูลเพื่อยืนยันการนัดดูออฟฟิศ';
     $('f-people-l').textContent = M ? 'จำนวนผู้เข้าร่วม' : 'จำนวนคนที่จะมาดู';
+    var c = cap(); form.elements.people.max = c ? 200 : 200;
+    loadDraft();
     if (S.people && !form.elements.people.value) form.elements.people.value = S.people;
     if (!form.elements.note.value) form.elements.note.value = M ? (space ? 'สนใจพื้นที่: ' + space : '') : (unit ? 'ยูนิตที่สนใจ: ' + unit : '');
-    [].forEach.call(form.querySelectorAll('.bk-f, .bk-consent'), function (f, k) { f.style.setProperty('--c', k); });
-    if (pop && !reduce) { form.classList.remove('pop'); void form.offsetWidth; form.classList.add('pop'); }
-  }
-  $('bk-summary').addEventListener('click', function (e) { var b = e.target.closest('[data-goto]'); if (b) go(+b.dataset.goto); });
-  var RULES = {
-    name: function (v) { return v ? '' : 'กรุณากรอกชื่อ-นามสกุล'; },
-    phone: function (v) { return !v ? 'กรุณากรอกเบอร์โทร' : (/^[0-9+\-\s]{9,15}$/.test(v) ? '' : 'รูปแบบเบอร์โทรไม่ถูกต้อง'); },
-    email: function (v) { return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'รูปแบบอีเมลไม่ถูกต้อง'; },
-    people: function (v) { return !v || (+v >= 1 && +v <= 200) ? '' : 'กรุณาระบุ 1–200 คน'; }
-  };
-  function checkField(name, shake) {
-    var el = form.elements[name], f = el.closest('.bk-f'), msg = RULES[name](el.value.trim()), err = f.querySelector('.bk-err');
-    err.textContent = msg; el.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    f.classList.toggle('ok', !msg && !!el.value.trim());
-    if (msg && shake && !reduce) { f.classList.remove('bad'); void f.offsetWidth; } f.classList.toggle('bad', !!msg);
-    return !msg;
-  }
-  Object.keys(RULES).forEach(function (n) {
-    form.elements[n].addEventListener('blur', function () { if (form.elements[n].value.trim() || form.elements[n].closest('.bad')) checkField(n, false); });
-    form.elements[n].addEventListener('input', function () { if (form.elements[n].closest('.bk-f').classList.contains('bad')) checkField(n, false); });
-  });
-  $('f-consent').addEventListener('change', function () { if (this.checked) { $('e-consent').textContent = ''; this.closest('.bk-consent').classList.remove('bad'); } });
-  function validForm() {
-    var first = null;
-    Object.keys(RULES).forEach(function (n) { if (!checkField(n, true) && !first) first = form.elements[n]; });
-    var c = $('f-consent');
-    if (!c.checked) { $('e-consent').textContent = 'กรุณายินยอมก่อนส่งคำขอ'; c.closest('.bk-consent').classList.add('bad'); if (!first) first = c; }
-    if (first) first.focus();
-    return !first;
+    ['name', 'company', 'phone', 'email', 'line', 'people'].forEach(function (n) { var v = form.elements[n].value.trim(); fw(n).classList.toggle('ok', !!v && !(RULES[n] && RULES[n](v))); });
+    capHint(); noteSize();
+    [].forEach.call(form.querySelectorAll('.bk-fw'), function (f, k) { f.style.setProperty('--r', Math.floor(k / 2) * 2 + (k % 2)); });
+    buildSummary(pop);
+    $('bk-errsum').hidden = true;
+    var p3 = panes[3];
+    if (pop && !reduce) { p3.classList.remove('go'); void p3.offsetWidth; p3.classList.add('go'); }
   }
 
   /* ---------- actions ---------- */
-  function ready() { return S.step === 1 ? !!S.item : S.step === 2 ? !!(S.pick && S.time) : true; }
+  function ready() { return S.step === 1 ? !!S.item : S.step === 2 ? !!(S.pick && S.time) : reqOk(); }
   var wasReady = null;
   function updateActions() {
     var M = S.tab === 'meeting', r = ready();
     back.hidden = S.step === 1;
     $('bk-actions').classList.toggle('gone', S.done);
-    $('bk-nl').textContent = S.step === 1 ? 'ถัดไป : เลือกวัน / เวลา' : S.step === 2 ? 'ถัดไป : ยืนยัน' : (M ? 'ส่งคำขอจอง' : 'ส่งคำขอนัดดูออฟฟิศ');
+    $('bk-nl').textContent = S.step === 1 ? 'ถัดไป : เลือกวัน / เวลา' : S.step === 2 ? 'ถัดไป : ยืนยัน' : (M ? 'ยืนยันการจอง' : 'ยืนยันการนัดดู');
+    next.classList.toggle('confirm', S.step === 3 && !S.done);
+    if (S.step === 3 && r) $('bk-errsum').hidden = true;
     next.setAttribute('aria-disabled', r ? 'false' : 'true');
     if (r && wasReady === false && !reduce) { next.classList.remove('awake'); void next.offsetWidth; next.classList.add('awake'); }
     wasReady = r;
@@ -355,7 +463,7 @@
   next.addEventListener('click', function () {
     if (next.classList.contains('busy')) return;
     if (!ready()) {
-      if (S.step === 1) flash('p1-h', true); else flash(!S.pick ? 'h-day' : 'h-time');
+      if (S.step === 1) flash('p1-h', true); else if (S.step === 2) flash(!S.pick ? 'h-day' : 'h-time'); else validForm();
       return;
     }
     if (S.step < 3) go(S.step + 1); else submit();
@@ -388,6 +496,8 @@
     $('done-title').textContent = M ? 'ส่งคำขอจองแล้ว' : 'ส่งคำขอนัดดูออฟฟิศแล้ว';
     $('done-text').textContent = M ? 'ทีม IV ได้รับแจ้งทาง LINE และ Email แล้ว และจะยืนยันการจองกลับทางเบอร์โทรหรืออีเมลที่ให้ไว้' : 'ทีม IV ได้รับแจ้งทาง LINE และ Email แล้ว และจะติดต่อกลับเพื่อยืนยันเวลานัด';
     $('done-sum').innerHTML = summaryRows(false);
+    $('done-twin').href = 'digital-twin.html?filter=' + (M ? 'meeting' : 'office');
+    try { sessionStorage.removeItem(DKEY); } catch (e) { /* ignore */ }
     calLinks();
     next.className = 'bk-next';
     render({ dir: 1 });
@@ -426,7 +536,7 @@
     }
   }
   $('bk-again').addEventListener('click', function () {
-    var t = S.tab; form.reset(); [].forEach.call(form.querySelectorAll('.bk-f'), function (f) { f.classList.remove('ok', 'bad'); });
+    var t = S.tab; form.reset(); [].forEach.call(form.querySelectorAll('.bk-fw'), function (f) { f.classList.remove('ok', 'bad', 'warn'); });
     S = { tab: t, step: 1, item: '', pick: null, time: '', people: '', done: false }; writeUrl(true); render({ dir: -1 });
   });
 
@@ -467,11 +577,12 @@
         from.hidden = true; to.hidden = false; shown = want; animating = false; stage.style.height = 'auto'; afterShow(o);
       }
     } else if (!animating) { stage.style.height = 'auto'; }
-    live.textContent = S.done ? 'ส่งคำขอเรียบร้อย' : 'ขั้นตอนที่ ' + S.step + ' จาก 3: ' + (S.step === 1 ? (M ? 'เลือกห้อง' : 'เลือกขนาดออฟฟิศ') : S.step === 2 ? 'เลือกวันและเวลา' : 'ยืนยันข้อมูล');
+    live.textContent = S.done ? 'ส่งคำขอเรียบร้อย' : 'ขั้นตอนที่ ' + S.step + ' จาก 3: ' + (S.step === 1 ? (M ? 'เลือกห้อง' : 'เลือกขนาดออฟฟิศ') : S.step === 2 ? 'เลือกวันและเวลา' : (M ? 'ยืนยันการจอง' : 'ยืนยันการนัดดูออฟฟิศ'));
   }
   function afterShow(o) {
     if (o.focus && !S.done) {
-      var h = panes[shown].querySelector('.bk-bh'); if (h) h.focus({ preventScroll: true });
+      var h = shown === 3 ? form.elements.name : panes[shown].querySelector('.bk-bh');
+      if (h) { if (shown === 3 && !reduce) setTimeout(function () { h.focus({ preventScroll: true }); }, 1100); else h.focus({ preventScroll: true }); }
       var y = card.getBoundingClientRect().top + scrollY - 110; if (y < scrollY) scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     }
   }
