@@ -221,7 +221,7 @@
   var view = new Date(today.getFullYear(), today.getMonth(), 1);
   function renderCal() {
     var y = view.getFullYear(), m = view.getMonth(), first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate(), h = '';
-    $('bk-calt').textContent = MONTHS[m] + ' ' + (y + 543);
+    $('bk-calt-t').textContent = MONTHS[m] + ' ' + (y + 543);
     for (var k = 0; k < first; k++) h += '<span></span>';
     for (var dd = 1; dd <= n; dd++) {
       var dt = new Date(y, m, dd), off = dt < today || dt > MAXD, iso = isoOf(dt);
@@ -231,7 +231,37 @@
     $('cal-prev').disabled = y === today.getFullYear() && m === today.getMonth();
     $('cal-next').disabled = new Date(y, m + 1, 1) > MAXD;
   }
+  /* month picker popup: jump straight to any month in range */
+  var mpop = $('bk-mpop'), calt = $('bk-calt'), calBox = $('bk-cal');
+  function openMonths(on) {
+    calBox.classList.toggle('mp', on); mpop.hidden = !on; calt.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (!on) return;
+    var h = '<p class="bk-my">เลือกเดือน</p><div class="bk-mgrid">';
+    for (var d = new Date(today.getFullYear(), today.getMonth(), 1); d <= MAXD; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+      var y = d.getFullYear(), m = d.getMonth();
+      var cur = y === view.getFullYear() && m === view.getMonth(), has = S.pick && S.pick.date.getFullYear() === y && S.pick.date.getMonth() === m;
+      h += '<button type="button" class="bk-mo' + (has ? ' has' : '') + '" data-y="' + y + '" data-m="' + m + '"' + (cur ? ' aria-current="true"' : '') + ' aria-label="' + MONTHS[m] + ' ' + (y + 543) + (has ? ' (มีวันที่เลือกไว้)' : '') + '"><b>' + MO[m] + '</b><small>' + (y + 543) + '</small></button>';
+    }
+    h += '</div>';
+    mpop.innerHTML = h;
+    var f = mpop.querySelector('[aria-current="true"]') || mpop.querySelector('.bk-mo:not(:disabled)'); if (f) f.focus();
+  }
+  calt.addEventListener('click', function () { openMonths(mpop.hidden); });
+  calBox.addEventListener('click', function (e) { if (!mpop.hidden && !e.target.closest('#bk-mpop, #bk-calt')) openMonths(false); });
+  mpop.addEventListener('click', function (e) {
+    var b = e.target.closest('.bk-mo'); if (!b || b.disabled) return;
+    view = new Date(+b.dataset.y, +b.dataset.m, 1); openMonths(false); renderCal();
+    var d = calGrid.querySelector('.bk-calday:not(:disabled)'); if (d) d.focus();
+  });
+  mpop.addEventListener('keydown', function (e) {
+    var k = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 4, ArrowUp: -4 }[e.key];
+    if (e.key === 'Escape') { e.stopPropagation(); openMonths(false); calt.focus(); return; }
+    if (!k) return;
+    var all = [].slice.call(mpop.querySelectorAll('.bk-mo')), i = all.indexOf(document.activeElement); if (i < 0) return;
+    var t = all[i + k]; if (t && !t.disabled) { e.preventDefault(); t.focus(); }
+  });
   function openCal(on) {
+    if (!on) openMonths(false);
     other.classList.toggle('open', on); obar.setAttribute('aria-expanded', on ? 'true' : 'false');
     if (on) { view = S.pick ? new Date(S.pick.date.getFullYear(), S.pick.date.getMonth(), 1) : new Date(today.getFullYear(), today.getMonth(), 1); renderCal(); }
     setTimeout(fitStage, 470);

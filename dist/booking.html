@@ -84,6 +84,7 @@
                   <svg class="bk-oic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M16 14h0M8 17h2"/></svg>
                   <span class="bk-ot" id="bk-ot">เลือกวันอื่น</span>
                   <span class="bk-chk" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg></span>
+                  <svg class="bk-ocar" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
                 </button>
                 <span class="bk-oinfo"><span id="bk-onote">จองล่วงหน้าได้ไม่เกิน 6 เดือน</span>
                   <button type="button" class="bk-ii" aria-describedby="bk-tip" aria-label="ข้อมูลการเลือกวัน"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg></button>
@@ -94,11 +95,12 @@
                     <div class="bk-sheet-hd"><span class="bk-grab" aria-hidden="true"></span><button type="button" class="bk-x" id="bk-calx" aria-label="ปิดปฏิทิน"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
                     <div class="bk-calhd">
                       <button type="button" class="bk-cnav" id="cal-prev" aria-label="เดือนก่อนหน้า"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
-                      <p class="bk-calt" id="bk-calt" aria-live="polite"></p>
+                      <button type="button" class="bk-calt" id="bk-calt" aria-haspopup="true" aria-expanded="false" aria-controls="bk-mpop"><span id="bk-calt-t" aria-live="polite"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
                       <button type="button" class="bk-cnav" id="cal-next" aria-label="เดือนถัดไป"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
                     </div>
                     <div class="bk-calwd" aria-hidden="true"><span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span></div>
                     <div class="bk-calgrid" id="bk-calgrid"></div>
+                    <div class="bk-mpop" id="bk-mpop" role="dialog" aria-label="เลือกเดือน" hidden></div>
                   </div>
                 </div>
               </div>
