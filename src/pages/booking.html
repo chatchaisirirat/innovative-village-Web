@@ -1,4 +1,4 @@
-<!--{"title": "จองห้องประชุม · นัดดูออฟฟิศ | Innovative Village", "active": "booking", "script": "booking.js"}-->
+<!--{"title": "จองห้องประชุม · นัดดูออฟฟิศ | Innovative Village", "active": "booking", "css": "booking.css", "script": "booking.js"}-->
 
 <div class="container" style="padding-top:56px;padding-bottom:96px;display:flex;flex-direction:column;gap:32px">
 
@@ -50,7 +50,18 @@
       <!-- DATE & TIME (meeting step 2, visit step 2) -->
       <div class="stack" style="gap:20px" id="when" hidden>
         <h2 class="step-h">เลือกวัน</h2>
-        <div class="pick-grid" id="days" style="grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px"></div>
+        <div class="pick-grid days-strip" id="days" role="group" aria-label="14 วันถัดไป"></div>
+        <button type="button" class="bkc-btn" id="bkc-btn" aria-expanded="false" aria-controls="bkc" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="cal-btn-t">เลือกวันอื่น</span><small id="cal-btn-s">จองล่วงหน้าเกิน 14 วัน</small></button>
+        <div class="bkc" id="bkc" hidden>
+          <div class="bkc-hd">
+            <button type="button" class="bkc-nav" id="cal-prev" aria-label="เดือนก่อนหน้า"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+            <p class="bkc-t" id="bkc-t" aria-live="polite"></p>
+            <button type="button" class="bkc-nav" id="cal-next" aria-label="เดือนถัดไป"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+          </div>
+          <div class="bkc-wd" aria-hidden="true"><span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span></div>
+          <div class="bkc-grid" id="bkc-grid"></div>
+          <p class="bkc-note">จองล่วงหน้าได้ไม่เกิน 6 เดือน</p>
+        </div>
         <h2 class="step-h" style="margin-top:8px">เลือกเวลา</h2>
         <div class="pick-grid" id="times" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px"></div>
         <p style="margin:0;font-size:14px;font-weight:300;color:var(--muted)">ช่วงเวลาตัวอย่าง — ปรับตามเวลาทำการจริงของ Innovative Village</p>
