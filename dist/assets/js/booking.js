@@ -1,223 +1,496 @@
-/* Booking — meeting room booking + office visit request */
+/* Booking — 3-step wizard for meeting rooms and office viewings (state kept in the URL) */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var WD = IV.WD, MO = IV.MO;
-  var ROOMS = ['S', 'M', 'L', 'XL', 'Workshop'];
-  var SIZES = ['S', 'M', 'L', 'XL', 'ยังไม่แน่ใจ'];
+  var root = $('bk'); if (!root) return;
+  var WD = IV.WD, MO = IV.MO, MONTHS = IV.MONTHS;
+  var WDF = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile = function () { return window.matchMedia('(max-width:640px)').matches; };
+
+  /* ---------- data ---------- */
+  var TOOLS = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.5 4.6a6 6 0 0 0-6.8 8.1L5 21.4a2.4 2.4 0 0 0 3.4 3.4l8.7-8.7a6 6 0 0 0 8.1-6.8l-3.6 3.6-3.1-.6-.6-3.1z"/></svg>';
+  var ROOMS = [
+    { id: 'S', name: 'Meeting S', seats: 4 }, { id: 'M', name: 'Meeting M', seats: 6 }, { id: 'L', name: 'Meeting L', seats: 12 },
+    { id: 'XL', name: 'Meeting XL', seats: 24 }, { id: 'Workshop', name: 'Workshop', seats: 24, badge: TOOLS }
+  ];
+  var SIZES = [
+    { id: 'S', name: 'Office S', dim: '2.5 × 3.7 เมตร', cap: '2–4 คน', price: 3500, img: 'assets/img/office-size/s-1.jpg' },
+    { id: 'M', name: 'Office M', dim: '3.7 × 3.7 เมตร', cap: '4–6 คน', price: 5000, img: 'assets/img/office-size/m-1.jpg' },
+    { id: 'L', name: 'Office L', dim: '5 × 3.7 เมตร', cap: '6–8 คน', price: 7000, img: 'assets/img/office-size/l-1.jpg' },
+    { id: 'XL', name: 'Office XL', dim: '6.2 × 3.7 เมตร', cap: '8–10 คน', price: 10000, img: 'assets/img/office-size/xl-1.jpg' },
+    { id: 'ยังไม่แน่ใจ', name: 'ยังไม่แน่ใจ', unsure: true }
+  ];
   var TIMES = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+  var BOOKED = {}; /* filled from an availability service when one exists: { 'YYYY-MM-DD': ['10:00', …] } */
+  var RATE = 150;
 
-  var p = IV.params;
-  function fresh() { return { step: 1, room: '', pick: null, time: '', size: '', done: false, ref: '' }; }
-  var s = fresh();
-  s.tab = p.get('tab') === 'visit' || p.get('unit') || p.get('size') ? 'visit' : 'meeting';
-  var qRoom = p.get('room') === 'W' ? 'Workshop' : p.get('room');
-  if (ROOMS.indexOf(qRoom) > -1) s.room = qRoom;
-  if (SIZES.indexOf(p.get('size')) > -1) s.size = p.get('size');
-  var space = p.get('space') || '';
-  var unit = p.get('unit') || '';
-
-  /* 14 days from today in a 7 × 2 strip; any later date (up to 6 months) from the month calendar */
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var MAXD = new Date(today.getFullYear(), today.getMonth() + 6, today.getDate());
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var isoOf = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
   function mkDay(d) {
     var off = Math.round((d - today) / 864e5);
-    return {
-      date: d, off: off,
-      wd: off === 0 ? 'วันนี้' : WD[d.getDay()],
+    return { date: d, off: off, iso: isoOf(d), wd: off === 0 ? 'วันนี้' : WD[d.getDay()], we: d.getDay() % 6 === 0,
       num: d.getDate(), mon: MO[d.getMonth()],
-      aria: (off === 0 ? 'วันนี้ ' : '') + WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()],
+      short: WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()],
       full: WD[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()] + ' ' + (d.getFullYear() + 543),
-      iso: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
-    };
+      aria: WDF[d.getDay()] + 'ที่ ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + (off === 0 ? ' (วันนี้)' : '') };
   }
-  var days = [];
-  for (var i = 0; i < 14; i++) days.push(mkDay(new Date(today.getFullYear(), today.getMonth(), today.getDate() + i)));
-  var qd = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.get('date') || '');
-  if (qd) { var dq = new Date(+qd[1], +qd[2] - 1, +qd[3]); if (dq >= today && dq <= MAXD) s.pick = mkDay(dq); }
-  var qt = (p.get('time') || '').split(',')[0];
-  if (s.pick && TIMES.indexOf(qt) > -1) s.time = qt;
-  if (s.tab === 'meeting' && s.room && s.pick) s.step = 2;
-
-  function pastSlot(day, t) {
-    if (!day || day.off !== 0) return false;
-    var hm = t.split(':');
-    var slot = new Date(today.getFullYear(), today.getMonth(), today.getDate(), +hm[0], +hm[1]);
-    return slot <= new Date();
+  var DAYS = []; for (var i = 0; i < 14; i++) DAYS.push(mkDay(new Date(today.getFullYear(), today.getMonth(), today.getDate() + i)));
+  function dayFromIso(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]); return d >= today && d <= MAXD ? mkDay(d) : null;
   }
+  var addH = function (t) { var h = +t.split(':')[0] + 1; return pad(h) + ':00'; };
+  var fmt = function (n) { return n.toLocaleString('en-US'); };
 
-  /* build pickers */
-  $('rooms').innerHTML = ROOMS.map(function (n) {
-    return '<button type="button" class="pick-room" data-room="' + n + '"><b>' + n + '</b><span>[—] ที่นั่ง · [—] บาท/ชม.</span></button>';
-  }).join('');
-  $('sizes').innerHTML = SIZES.map(function (n) {
-    return '<button type="button" class="pick-size" data-size="' + IV.esc(n) + '">' + IV.esc(n) + '</button>';
-  }).join('');
-  $('days').innerHTML = days.map(function (d, i) {
-    return '<button type="button" class="pick-day' + (d.date.getDay() % 6 === 0 ? ' is-wkend' : '') + '" data-day="' + i + '" aria-label="' + d.aria + '"><span class="wd">' + d.wd + '</span><span class="d">' + d.num + '</span><span class="m">' + d.mon + '</span></button>';
-  }).join('');
-
-  function renderTimes() {
-    $('times').innerHTML = TIMES.map(function (t) {
-      var past = pastSlot(s.pick, t);
-      return '<button type="button" class="pick-time" data-time="' + t + '"' + (past ? ' disabled style="opacity:.35;cursor:not-allowed;text-decoration:line-through"' : '') + ' aria-pressed="' + (s.time === t) + '">' + t + '</button>';
-    }).join('');
+  /* ---------- state (from the URL) ---------- */
+  var p = IV.params;
+  var S = { tab: 'meeting', step: 1, item: '', pick: null, time: '', people: '', done: false };
+  function readUrl(q) {
+    var t = q.get('tab') === 'visit' || q.get('unit') || q.get('size') ? 'visit' : 'meeting';
+    var room = q.get('room') === 'W' ? 'Workshop' : q.get('room');
+    var item = t === 'meeting' ? (ROOMS.some(function (r) { return r.id === room; }) ? room : '') : (SIZES.some(function (z) { return z.id === q.get('size'); }) ? q.get('size') : '');
+    var pick = dayFromIso(q.get('date')), time = (q.get('time') || '').split(',')[0];
+    if (TIMES.indexOf(time) < 0 || !pick) time = '';
+    var step = +q.get('step') || 1;
+    if (!q.get('step') && item && pick) step = 2;
+    if (!item) step = 1; else if (step > 2 && !(pick && time)) step = 2;
+    return { tab: t, step: Math.min(3, Math.max(1, step)), item: item, pick: pick, time: time, people: q.get('people') || '', done: false };
   }
-
-  if (space) {
-    $('space-note').hidden = false;
-    $('space-note').textContent = 'พื้นที่ที่สนใจ: ' + space + ' — เลือกขนาดห้องที่ต้องการด้านบน แล้วระบุรายละเอียดเพิ่มเติมในหมายเหตุได้';
-    $('m3-note').value = 'สนใจพื้นที่: ' + space;
+  S = readUrl(p);
+  var space = p.get('space') || '', unit = p.get('unit') || '';
+  function writeUrl(push) {
+    var q = new URLSearchParams();
+    q.set('tab', S.tab);
+    if (S.item) q.set(S.tab === 'meeting' ? 'room' : 'size', S.item);
+    if (S.pick) q.set('date', S.pick.iso);
+    if (S.time) q.set('time', S.time);
+    if (S.step > 1) q.set('step', S.step);
+    if (space) q.set('space', space); if (unit) q.set('unit', unit);
+    try { history[push ? 'pushState' : 'replaceState']({ bk: 1 }, '', '?' + q.toString()); } catch (e) { /* preview frames may refuse */ }
   }
-  if (unit) {
-    $('unit-note').hidden = false;
-    $('unit-note').textContent = 'ยูนิตที่สนใจ: ' + unit + ' (จาก Digital Twin)';
-  }
+  window.addEventListener('popstate', function () {
+    var n = readUrl(new URLSearchParams(location.search)), dir = n.step < S.step ? -1 : 1, tabChanged = n.tab !== S.tab;
+    S = n; S.done = false; render({ dir: tabChanged ? 0 : dir, tab: tabChanged });
+  });
 
-  /* events */
-  document.querySelectorAll('.tab').forEach(function (b) {
+  /* ---------- elements ---------- */
+  var card = $('bk-card'), stage = $('bk-stage'), stepsEl = $('bk-steps'), opts = $('bk-opts'), daysEl = $('bk-days'), timesEl = $('bk-times');
+  var other = $('bk-other'), obar = $('bk-obar'), calGrid = $('bk-calgrid'), next = $('bk-next'), back = $('bk-back');
+  var form = $('bk-form'), pickChip = $('bk-pick'), live = $('bk-live'), toast = $('bk-toast');
+  var panes = { 1: $('p1'), 2: $('p2'), 3: $('p3'), 4: $('p4') };
+  var shown = 1;
+
+  /* ---------- tabs ---------- */
+  var tabs = [].slice.call(root.querySelectorAll('.bk-tab')), tabInd = root.querySelector('.bk-tab-ind');
+  function placeTab() {
+    var b = tabs.filter(function (t) { return t.dataset.tab === S.tab; })[0]; if (!b) return;
+    var r = b.getBoundingClientRect(), pr = b.parentNode.getBoundingClientRect();
+    tabInd.style.width = r.width + 'px'; tabInd.style.translate = (r.left - pr.left) + 'px 0';
+  }
+  tabs.forEach(function (b) {
     b.addEventListener('click', function () {
-      var t = b.dataset.tab;
-      if (t === s.tab && !s.done) return;
-      var keep = s.tab === t ? {} : {};
-      s = Object.assign(fresh(), { tab: t }, keep);
-      render();
+      if (b.dataset.tab === S.tab && !S.done) return;
+      var dir = b.dataset.tab === 'visit' ? 1 : -1;
+      S = { tab: b.dataset.tab, step: 1, item: '', pick: null, time: '', people: '', done: false };
+      writeUrl(true); render({ tab: dir });
+    });
+    b.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var o = tabs[(tabs.indexOf(b) + 1) % 2]; o.focus(); o.click();
     });
   });
-  $('rooms').addEventListener('click', function (e) { var b = e.target.closest('[data-room]'); if (b) { s.room = b.dataset.room; render(); } });
-  $('sizes').addEventListener('click', function (e) { var b = e.target.closest('[data-size]'); if (b) { s.size = b.dataset.size; render(); } });
-  $('days').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-day]'); if (!b) return;
-    setPick(days[+b.dataset.day]);
-  });
-  function setPick(d) {
-    s.pick = d;
-    if (s.time && pastSlot(s.pick, s.time)) s.time = '';
-    render();
+
+  /* ---------- stepper ---------- */
+  var stepInd = document.createElement('span'); stepInd.className = 'bk-step-ind'; stepInd.setAttribute('aria-hidden', 'true');
+  var CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg>';
+  var CHEV = '<svg class="bk-cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
+  function labels() { return S.tab === 'meeting' ? ['เลือกห้อง', 'วัน / เวลา', 'ยืนยัน'] : ['เลือกขนาดออฟฟิศ', 'วัน / เวลา', 'ยืนยัน']; }
+  var prevStep = 0;
+  function buildSteps(pop) {
+    var L = labels(), cur = S.done ? 4 : S.step;
+    stepsEl.innerHTML = '';
+    stepsEl.appendChild(stepInd);
+    L.forEach(function (l, k) {
+      var n = k + 1, li = document.createElement('li');
+      li.className = n < cur ? 'done' : (n === cur ? 'cur' : '');
+      if (n < cur && n >= prevStep && prevStep) li.className += ' flip';
+      li.style.setProperty('--s', k);
+      if (n === cur) li.setAttribute('aria-current', 'step');
+      li.innerHTML = '<span class="bk-sn"><b>' + n + '</b>' + CHK + '</span><span>' + l + '</span>';
+      if (n < cur && !S.done) { li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-label', 'กลับไปขั้นตอน ' + l); li.addEventListener('click', function () { go(n); }); li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(n); } }); }
+      stepsEl.appendChild(li);
+      if (k < 2) { var c = document.createElement('span'); c.innerHTML = CHEV; var sv = c.firstChild; if (n < cur) sv.classList.add('on'); stepsEl.appendChild(sv); }
+    });
+    var curLi = stepsEl.querySelector('li.cur');
+    if (curLi) { stepInd.style.opacity = '1'; requestAnimationFrame(function () { stepInd.style.width = curLi.offsetWidth + 'px'; stepInd.style.translate = curLi.offsetLeft + 'px 0'; }); }
+    else stepInd.style.opacity = '0';
+    if (pop && !reduce) { stepsEl.classList.remove('pop'); void stepsEl.offsetWidth; stepsEl.classList.add('pop'); }
+    $('bk-mstep-n').textContent = Math.min(cur, 3) + '/3';
+    $('bk-mstep-t').textContent = S.done ? 'ส่งคำขอแล้ว' : L[cur - 1];
+    $('bk-mbar').style.width = (S.done ? 100 : cur / 3 * 100) + '%';
+    prevStep = cur;
   }
 
-  /* month calendar */
-  var calBtn = $('bkc-btn'), bkc = $('bkc'), calGrid = $('bkc-grid'), view = new Date(today.getFullYear(), today.getMonth(), 1);
+  /* ---------- step 1 ---------- */
+  function buildOpts(pop) {
+    var M = S.tab === 'meeting', list = M ? ROOMS : SIZES;
+    $('p1-h').textContent = M ? 'เลือกห้องประชุม' : 'เลือกขนาดออฟฟิศ';
+    $('p1-foot').innerHTML = M ? 'ห้องประชุมเริ่มต้น ' + RATE + ' บาท / ชั่วโมง · รูปแต่ละห้องเร็วๆ นี้' : 'ราคาเช่าเริ่มต้นต่อเดือน · ทีมงานจะยืนยันยูนิตที่ว่างอีกครั้ง';
+    opts.innerHTML = list.map(function (o, k) {
+      var sel = S.item === o.id;
+      if (o.unsure) return '<button type="button" class="bk-opt bk-opt-unsure" role="radio" data-id="' + IV.esc(o.id) + '" aria-checked="' + sel + '" style="--c:' + k + '"><span class="bk-chk">' + CHK.replace(' aria-hidden="true"', '') + '</span><b>ยังไม่แน่ใจ</b><span style="font-size:14px;color:var(--body)">ให้ทีมงานช่วยแนะนำขนาด</span></button>';
+      var ph = M ? '<em>รูปจริงเร็วๆ นี้</em>' : '<img src="' + o.img + '" alt="" loading="lazy">';
+      var info = M ? '<span>รองรับได้ ' + o.seats + ' คน</span><span class="bk-op">เริ่มต้น ' + RATE + ' บาท / ชม.</span>'
+                   : '<span>' + o.dim + ' · ' + o.cap + '</span><span class="bk-op">' + fmt(o.price) + ' บาท / เดือน</span>';
+      var lab = M ? o.name + ' รองรับได้ ' + o.seats + ' คน' : o.name + ' ' + o.dim + ' ' + fmt(o.price) + ' บาทต่อเดือน';
+      return '<button type="button" class="bk-opt" role="radio" data-id="' + o.id + '" aria-checked="' + sel + '" aria-label="' + lab + '" style="--c:' + k + '"><span class="bk-chk">' + CHK + '</span><span class="bk-oph">' + ph + '<span class="bk-obadge">' + (o.badge || o.id) + '</span></span><span class="bk-ob"><b>' + o.name + '</b>' + info + '</span></button>';
+    }).join('');
+    roving(opts, '.bk-opt');
+    var ctx = $('bk-ctx');
+    ctx.hidden = !(M ? space : unit);
+    ctx.textContent = M ? (space ? 'พื้นที่ที่สนใจ: ' + space : '') : (unit ? 'ยูนิตที่สนใจ: ' + unit + ' (จาก Digital Twin)' : '');
+    if (pop && !reduce) { opts.classList.remove('pop'); void opts.offsetWidth; opts.classList.add('pop'); }
+  }
+  opts.addEventListener('click', function (e) {
+    var b = e.target.closest('.bk-opt'); if (!b) return;
+    ripple(b, e); S.item = b.dataset.id; writeUrl(false); syncRadios(opts, '.bk-opt', function (x) { return x.dataset.id === S.item; }); updateActions();
+  });
+
+  /* ---------- step 2 ---------- */
+  function buildDays(pop) {
+    daysEl.innerHTML = DAYS.map(function (d, k) {
+      return '<button type="button" class="bk-day' + (d.we ? ' we' : '') + '" role="radio" data-iso="' + d.iso + '" aria-checked="false" aria-label="' + d.aria + '" style="--c:' + k + '"><span class="bk-chk">' + CHK + '</span><span class="wd">' + d.wd + '</span><span class="d">' + d.num + '</span><span class="m">' + d.mon + '</span></button>';
+    }).join('');
+    syncDays(); roving(daysEl, '.bk-day');
+    if (pop && !reduce) { daysEl.classList.remove('pop'); void daysEl.offsetWidth; daysEl.classList.add('pop'); }
+  }
+  function syncDays() {
+    syncRadios(daysEl, '.bk-day', function (x) { return !!S.pick && x.dataset.iso === S.pick.iso; });
+    var far = !!S.pick && S.pick.off >= 14;
+    other.classList.toggle('sel', far); obar.setAttribute('aria-pressed', far ? 'true' : 'false');
+    $('bk-ot').textContent = far ? S.pick.full + ' (เลือกจากปฏิทิน)' : 'เลือกวันอื่น';
+    if (S.pick && mobile()) {
+      var b = daysEl.querySelector('[aria-checked="true"]');
+      if (b) daysEl.scrollTo({ left: b.offsetLeft - daysEl.clientWidth / 2 + b.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+  function slotState(t) {
+    if (!S.pick) return '';
+    if ((BOOKED[S.pick.iso] || []).indexOf(t) > -1) return 'booked';
+    if (S.pick.off === 0) { var n = new Date(), h = +t.split(':')[0]; if (h <= n.getHours()) return 'past'; }
+    return '';
+  }
+  var loadT;
+  function buildTimes(load) {
+    clearTimeout(loadT);
+    var draw = function () {
+      timesEl.innerHTML = TIMES.map(function (t, k) {
+        var st = slotState(t), dis = !!st;
+        return '<button type="button" class="bk-time' + (st ? ' ' + st : '') + '" role="radio" data-time="' + t + '" aria-checked="' + (S.time === t) + '"' + (dis ? ' aria-disabled="true"' : '') +
+          ' aria-label="' + t + '–' + addH(t) + (st === 'booked' ? ' ถูกจองแล้ว' : st === 'past' ? ' ผ่านไปแล้ว' : '') + '"' + (st === 'booked' ? ' title="ถูกจองแล้ว"' : '') + ' style="--c:' + k + '"><span>' + t + '</span><span class="bk-tok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg></span></button>';
+      }).join('');
+      roving(timesEl, '.bk-time');
+      var free = !S.pick || TIMES.some(function (t) { return !slotState(t); });
+      $('bk-full').hidden = free;
+      timesEl.classList.remove('loading');
+      if (load && !reduce) { timesEl.classList.remove('enter'); void timesEl.offsetWidth; timesEl.classList.add('enter'); }
+      fitStage();
+    };
+    if (load && !reduce) { timesEl.classList.add('loading'); loadT = setTimeout(draw, 380); } else draw();
+  }
+  daysEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.bk-day'); if (!b || b.getAttribute('aria-disabled') === 'true') return;
+    ripple(b, e); setPick(dayFromIso(b.dataset.iso));
+  });
+  function setPick(d) {
+    S.pick = d; if (S.time && slotState(S.time)) S.time = '';
+    writeUrl(false); syncDays(); buildTimes(true); updateActions();
+  }
+  timesEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.bk-time'); if (!b) return;
+    if (b.getAttribute('aria-disabled') === 'true') { if (!reduce) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); } if (b.classList.contains('booked')) showToast('ถูกจองแล้ว'); return; }
+    if (!S.pick) { flash('h-day'); return; }
+    ripple(b, e); S.time = b.dataset.time; writeUrl(false);
+    syncRadios(timesEl, '.bk-time', function (x) { return x.dataset.time === S.time; }); updateActions();
+  });
+
+  /* month calendar (expands in place; bottom sheet on phones) */
+  var view = new Date(today.getFullYear(), today.getMonth(), 1);
   function renderCal() {
     var y = view.getFullYear(), m = view.getMonth(), first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate(), h = '';
-    $('bkc-t').textContent = IV.MONTHS[m] + ' ' + (y + 543);
-    for (var k = 0; k < first; k++) h += '<span class="bkc-pad"></span>';
+    $('bk-calt').textContent = MONTHS[m] + ' ' + (y + 543);
+    for (var k = 0; k < first; k++) h += '<span></span>';
     for (var dd = 1; dd <= n; dd++) {
-      var dt = new Date(y, m, dd), off = dt < today || dt > MAXD, iso = mkDay(dt).iso;
-      h += '<button type="button" class="bkc-day' + (+dt === +today ? ' is-today' : '') + '" data-iso="' + iso + '"' + (off ? ' disabled' : '') +
-        ' aria-pressed="' + (s.pick && s.pick.iso === iso ? 'true' : 'false') + '" aria-label="' + WD[dt.getDay()] + ' ' + dd + ' ' + IV.MONTHS[m] + ' ' + (y + 543) + (+dt === +today ? ' (วันนี้)' : '') + '">' + dd + '</button>';
+      var dt = new Date(y, m, dd), off = dt < today || dt > MAXD, iso = isoOf(dt);
+      h += '<button type="button" class="bk-calday' + (+dt === +today ? ' today' : '') + '" data-iso="' + iso + '"' + (off ? ' disabled' : '') + ' aria-pressed="' + (!!S.pick && S.pick.iso === iso) + '" aria-label="' + mkDay(dt).aria + ' ' + (y + 543) + '">' + dd + '</button>';
     }
     calGrid.innerHTML = h;
     $('cal-prev').disabled = y === today.getFullYear() && m === today.getMonth();
     $('cal-next').disabled = new Date(y, m + 1, 1) > MAXD;
   }
   function openCal(on) {
-    bkc.hidden = !on; calBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
-    if (on) { if (s.pick) view = new Date(s.pick.date.getFullYear(), s.pick.date.getMonth(), 1); renderCal(); }
+    other.classList.toggle('open', on); obar.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) { view = S.pick ? new Date(S.pick.date.getFullYear(), S.pick.date.getMonth(), 1) : new Date(today.getFullYear(), today.getMonth(), 1); renderCal(); }
+    setTimeout(fitStage, 470);
   }
-  calBtn.addEventListener('click', function () { openCal(bkc.hidden); });
+  obar.addEventListener('click', function () { openCal(!other.classList.contains('open')); });
+  $('bk-calx').addEventListener('click', function () { openCal(false); obar.focus(); });
+  other.addEventListener('click', function (e) { if (e.target === other && other.classList.contains('open')) openCal(false); });
   $('cal-prev').addEventListener('click', function () { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderCal(); });
   $('cal-next').addEventListener('click', function () { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderCal(); });
   calGrid.addEventListener('click', function (e) {
-    var b = e.target.closest('.bkc-day'); if (!b || b.disabled) return;
-    var q = b.dataset.iso.split('-'); setPick(mkDay(new Date(+q[0], +q[1] - 1, +q[2])));
-    openCal(false); calBtn.focus();
+    var b = e.target.closest('.bk-calday'); if (!b || b.disabled) return;
+    setPick(dayFromIso(b.dataset.iso)); openCal(false); obar.focus();
   });
   calGrid.addEventListener('keydown', function (e) {
     var k = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 }[e.key]; if (!k) return;
-    var all = [].slice.call(calGrid.querySelectorAll('.bkc-day:not(:disabled)')), cur = document.activeElement;
-    var idx = [].indexOf.call(calGrid.querySelectorAll('.bkc-day'), cur); if (idx < 0) return;
-    var t = calGrid.querySelectorAll('.bkc-day')[idx + k]; if (t && !t.disabled) { e.preventDefault(); t.focus(); }
+    var all = [].slice.call(calGrid.querySelectorAll('.bk-calday')), i = all.indexOf(document.activeElement); if (i < 0) return;
+    var t = all[i + k]; if (t && !t.disabled) { e.preventDefault(); t.focus(); }
   });
-  bkc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { openCal(false); calBtn.focus(); } });
-  $('times').addEventListener('click', function (e) { var b = e.target.closest('[data-time]'); if (b && !b.disabled) { s.time = b.dataset.time; render(); } });
+  other.addEventListener('keydown', function (e) { if (e.key === 'Escape' && other.classList.contains('open')) { openCal(false); obar.focus(); } });
 
-  $('m1-next').addEventListener('click', function () { if (s.room) go(2); });
-  $('v1-next').addEventListener('click', function () { if (IV.validate($('v1-form'))) go(2); });
-  $('when-next').addEventListener('click', function () {
-    if (!s.pick || !s.time) return;
-    if (s.tab === 'meeting') go(3); else submitVisit();
-  });
-  document.querySelectorAll('[data-back]').forEach(function (b) {
-    b.addEventListener('click', function () { go(Math.max(1, s.step - 1)); });
-  });
-  $('m3-submit').addEventListener('click', function () {
-    if (!IV.validate($('m3-form'))) return;
-    var data = IV.values($('m3-form'));
-    data.room = s.room; data.date = s.pick.iso; data.time = s.time; if (space) data.space = space;
-    busy($('m3-submit'), true);
-    IV.submit('booking-meeting', data).then(function (r) { busy($('m3-submit'), false); s.ref = r.id; s.done = true; render(true); });
-  });
-  $('reset').addEventListener('click', function () { var t = s.tab; s = fresh(); s.tab = t; render(); });
-
-  function submitVisit() {
-    var data = IV.values($('v1-form'));
-    data.size = s.size; data.date = s.pick.iso; data.time = s.time; if (unit) data.unit = unit;
-    busy($('when-next'), true);
-    IV.submit('booking-visit', data).then(function (r) { busy($('when-next'), false); s.ref = r.id; s.step = 3; s.done = true; render(true); });
+  /* ---------- step 3 ---------- */
+  function itemObj() { return (S.tab === 'meeting' ? ROOMS : SIZES).filter(function (o) { return o.id === S.item; })[0]; }
+  function itemLabel() { var o = itemObj(); return o ? (S.tab === 'meeting' ? o.name : (o.unsure ? 'ยังไม่แน่ใจขนาด' : o.name)) : ''; }
+  function priceLabel() {
+    var o = itemObj(); if (!o) return '';
+    return S.tab === 'meeting' ? 'เริ่มต้น ' + RATE + ' บาท / ชม. (ทีมงานยืนยันราคาอีกครั้ง)' : (o.unsure ? 'ทีมงานแนะนำตามความต้องการ' : 'เริ่มต้น ' + fmt(o.price) + ' บาท / เดือน');
   }
-  function busy(btn, on) { btn.disabled = on; btn.dataset.label = btn.dataset.label || btn.textContent; btn.textContent = on ? 'กำลังส่ง…' : btn.dataset.label; if (!on) delete btn.dataset.label; }
-
-  function go(step) {
-    s.step = step;
-    render(true);
-  }
-
-  function render(focus) {
-    var M = s.tab === 'meeting';
-    document.querySelectorAll('.tab').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === s.tab ? 'true' : 'false'); });
-
-    /* steps */
-    var labels = M ? ['เลือกห้อง', 'วัน / เวลา', 'ยืนยัน'] : ['ชื่อ / เบอร์', 'วัน / เวลา', 'ทีมติดต่อกลับ'];
-    $('steps').hidden = s.done;
-    $('steps').innerHTML = labels.map(function (l, i) {
-      var n = i + 1, cls = n === s.step ? 'active' : (n < s.step ? 'done' : '');
-      return '<li class="' + cls + '"' + (n === s.step ? ' aria-current="step"' : '') + '><span class="num">' + (n < s.step ? '✓' : n) + '</span><b>' + l + '</b></li>';
+  function summaryRows(edit) {
+    var M = S.tab === 'meeting';
+    var rows = [[M ? 'ห้อง' : 'ออฟฟิศ', itemLabel(), 1], ['วันที่', S.pick ? S.pick.full : '', 2], ['เวลา', S.time ? S.time + ' – ' + addH(S.time) : '', 2], ['ราคา', priceLabel(), 1]];
+    return rows.map(function (r) {
+      return '<dt>' + r[0] + '</dt><dd>' + IV.esc(r[1]) + '</dd>' + (edit ? '<dd class="bk-edit">' + (r[0] === 'ราคา' ? '' : '<button type="button" data-goto="' + r[2] + '">แก้ไข<span class="bk-sr"> ' + r[0] + '</span></button>') + '</dd>' : '');
     }).join('');
-
-    $('m1').hidden = !(M && !s.done && s.step === 1);
-    $('v1').hidden = !(!M && !s.done && s.step === 1);
-    $('when').hidden = !(!s.done && s.step === 2);
-    $('m3').hidden = !(M && !s.done && s.step === 3);
-    $('done').hidden = !s.done;
-
-    setPressed('#rooms [data-room]', function (b) { return b.dataset.room === s.room; });
-    setPressed('#sizes [data-size]', function (b) { return b.dataset.size === s.size; });
-    setPressed('#days [data-day]', function (b) { return !!s.pick && days[+b.dataset.day].iso === s.pick.iso; });
-    var far = !!s.pick && s.pick.off >= 14;
-    calBtn.setAttribute('aria-pressed', far ? 'true' : 'false');
-    $('cal-btn-t').textContent = far ? s.pick.full : 'เลือกวันอื่น';
-    $('cal-btn-s').textContent = far ? 'เปลี่ยนวัน' : 'จองล่วงหน้าเกิน 14 วัน';
-    if (!bkc.hidden) renderCal();
-    renderTimes();
-
-    $('m1-next').disabled = !s.room;
-    var hasWhen = !!s.pick && s.time !== '';
-    $('when-next').disabled = !hasWhen;
-    $('when-next').textContent = M ? 'ถัดไป: ยืนยัน' : 'ส่งคำขอนัดดู';
-
-    var dayLabel = s.pick ? s.pick.full : '';
-    $('s-room').textContent = 'Meeting Room ' + s.room;
-    $('s-day').textContent = dayLabel;
-    $('s-time').textContent = s.time;
-
-    if (s.done) {
-      $('done-title').textContent = M ? 'ส่งคำขอจองห้องแล้ว' : 'ส่งคำขอนัดดูออฟฟิศแล้ว';
-      $('done-text').textContent = M ? 'ทีม IV ได้รับแจ้งทาง LINE และ Email แล้ว และจะยืนยันการจองกลับโดยเร็ว' : 'ทีม IV ได้รับแจ้งทาง LINE และ Email แล้ว และจะติดต่อกลับเพื่อยืนยันเวลานัด';
-      $('done-when').textContent = (M ? 'Meeting Room ' + s.room + ' · ' : (unit ? 'ยูนิต ' + unit + ' · ' : '')) + dayLabel + (s.time ? ' · ' + s.time : '');
-      $('done-ref').textContent = s.ref ? 'หมายเลขคำขอ: ' + s.ref : '';
-    }
-
-    if (focus) {
-      var target = s.done ? $('done') : $('steps');
-      var top = target.getBoundingClientRect().top;
-      if (top < 0 || top > window.innerHeight * 0.6) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (s.done) $('done').focus({ preventScroll: true });
-    }
   }
-  function setPressed(sel, fn) {
-    document.querySelectorAll(sel).forEach(function (b) { b.setAttribute('aria-pressed', fn(b) ? 'true' : 'false'); });
+  function buildForm(pop) {
+    var M = S.tab === 'meeting';
+    $('p3-h').textContent = M ? 'ยืนยันการจอง' : 'ยืนยันการนัดดูออฟฟิศ';
+    $('bk-summary').innerHTML = summaryRows(true);
+    $('f-people-l').textContent = M ? 'จำนวนผู้เข้าร่วม' : 'จำนวนคนที่จะมาดู';
+    if (S.people && !form.elements.people.value) form.elements.people.value = S.people;
+    if (!form.elements.note.value) form.elements.note.value = M ? (space ? 'สนใจพื้นที่: ' + space : '') : (unit ? 'ยูนิตที่สนใจ: ' + unit : '');
+    [].forEach.call(form.querySelectorAll('.bk-f, .bk-consent'), function (f, k) { f.style.setProperty('--c', k); });
+    if (pop && !reduce) { form.classList.remove('pop'); void form.offsetWidth; form.classList.add('pop'); }
+  }
+  $('bk-summary').addEventListener('click', function (e) { var b = e.target.closest('[data-goto]'); if (b) go(+b.dataset.goto); });
+  var RULES = {
+    name: function (v) { return v ? '' : 'กรุณากรอกชื่อ-นามสกุล'; },
+    phone: function (v) { return !v ? 'กรุณากรอกเบอร์โทร' : (/^[0-9+\-\s]{9,15}$/.test(v) ? '' : 'รูปแบบเบอร์โทรไม่ถูกต้อง'); },
+    email: function (v) { return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'รูปแบบอีเมลไม่ถูกต้อง'; },
+    people: function (v) { return !v || (+v >= 1 && +v <= 200) ? '' : 'กรุณาระบุ 1–200 คน'; }
+  };
+  function checkField(name, shake) {
+    var el = form.elements[name], f = el.closest('.bk-f'), msg = RULES[name](el.value.trim()), err = f.querySelector('.bk-err');
+    err.textContent = msg; el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    f.classList.toggle('ok', !msg && !!el.value.trim());
+    if (msg && shake && !reduce) { f.classList.remove('bad'); void f.offsetWidth; } f.classList.toggle('bad', !!msg);
+    return !msg;
+  }
+  Object.keys(RULES).forEach(function (n) {
+    form.elements[n].addEventListener('blur', function () { if (form.elements[n].value.trim() || form.elements[n].closest('.bad')) checkField(n, false); });
+    form.elements[n].addEventListener('input', function () { if (form.elements[n].closest('.bk-f').classList.contains('bad')) checkField(n, false); });
+  });
+  $('f-consent').addEventListener('change', function () { if (this.checked) { $('e-consent').textContent = ''; this.closest('.bk-consent').classList.remove('bad'); } });
+  function validForm() {
+    var first = null;
+    Object.keys(RULES).forEach(function (n) { if (!checkField(n, true) && !first) first = form.elements[n]; });
+    var c = $('f-consent');
+    if (!c.checked) { $('e-consent').textContent = 'กรุณายินยอมก่อนส่งคำขอ'; c.closest('.bk-consent').classList.add('bad'); if (!first) first = c; }
+    if (first) first.focus();
+    return !first;
   }
 
-  render();
+  /* ---------- actions ---------- */
+  function ready() { return S.step === 1 ? !!S.item : S.step === 2 ? !!(S.pick && S.time) : true; }
+  var wasReady = null;
+  function updateActions() {
+    var M = S.tab === 'meeting', r = ready();
+    back.hidden = S.step === 1;
+    $('bk-actions').classList.toggle('gone', S.done);
+    $('bk-nl').textContent = S.step === 1 ? 'ถัดไป : เลือกวัน / เวลา' : S.step === 2 ? 'ถัดไป : ยืนยัน' : (M ? 'ส่งคำขอจอง' : 'ส่งคำขอนัดดูออฟฟิศ');
+    next.setAttribute('aria-disabled', r ? 'false' : 'true');
+    if (r && wasReady === false && !reduce) { next.classList.remove('awake'); void next.offsetWidth; next.classList.add('awake'); }
+    wasReady = r;
+    var showPick = !S.done && S.step === 2 && S.pick && S.time;
+    pickChip.hidden = !showPick;
+    if (showPick) $('bk-pick-t').textContent = S.pick.short + ' · ' + S.time + ' – ' + addH(S.time) + ' · ' + itemLabel();
+    $('bk-twin').href = 'digital-twin.html?filter=' + (M ? 'meeting' : 'office');
+    var how = [].slice.call($('bk-how-list').children), at = S.done ? 3 : (S.step === 3 ? 1 : 0);
+    how.forEach(function (li, k) { li.classList.toggle('fin', S.done || k < at); li.classList.toggle('now', !S.done && k === at); });
+  }
+  next.addEventListener('click', function () {
+    if (next.classList.contains('busy')) return;
+    if (!ready()) {
+      if (S.step === 1) flash('p1-h', true); else flash(!S.pick ? 'h-day' : 'h-time');
+      return;
+    }
+    if (S.step < 3) go(S.step + 1); else submit();
+  });
+  back.addEventListener('click', function () { go(Math.max(1, S.step - 1)); });
+  function flash(id, inner) {
+    var h = $(id); if (inner) h = h.closest('.bk-bh');
+    h.classList.remove('flash'); void h.offsetWidth; h.classList.add('flash');
+    var y = h.getBoundingClientRect().top + scrollY - 140; if (Math.abs(y - scrollY) > 60) scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  function submit() {
+    if (!validForm()) return;
+    var M = S.tab === 'meeting', data = IV.values(form);
+    data.consent = 'yes'; data.date = S.pick.iso; data.time = S.time + '-' + addH(S.time);
+    if (M) { data.room = S.item; if (space) data.space = space; } else { data.size = S.item; if (unit) data.unit = unit; }
+    next.classList.add('busy');
+    var t0 = Date.now();
+    IV.submit(M ? 'booking-meeting' : 'booking-visit', data).then(function (r) {
+      setTimeout(function () {
+        if (reduce) return finish(r);
+        next.classList.add('shrink');
+        setTimeout(function () { next.classList.add('okd'); setTimeout(function () { finish(r); }, 550); }, 420);
+      }, Math.max(0, 700 - (Date.now() - t0)));
+    });
+  }
+  function finish(r) {
+    var M = S.tab === 'meeting';
+    S.done = true; S.ref = r && r.id ? String(r.id) : '';
+    $('done-title').textContent = M ? 'ส่งคำขอจองแล้ว' : 'ส่งคำขอนัดดูออฟฟิศแล้ว';
+    $('done-text').textContent = M ? 'ทีม IV ได้รับแจ้งทาง LINE และ Email แล้ว และจะยืนยันการจองกลับทางเบอร์โทรหรืออีเมลที่ให้ไว้' : 'ทีม IV ได้รับแจ้งทาง LINE และ Email แล้ว และจะติดต่อกลับเพื่อยืนยันเวลานัด';
+    $('done-sum').innerHTML = summaryRows(false);
+    calLinks();
+    next.className = 'bk-next';
+    render({ dir: 1 });
+    var p4 = panes[4]; p4.classList.remove('play'); void p4.offsetWidth; p4.classList.add('play');
+    scramble($('done-ref'), S.ref || '—'); burst();
+    p4.focus({ preventScroll: true });
+    var y = card.getBoundingClientRect().top + scrollY - 120; if (y < scrollY) scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function calLinks() {
+    var d = S.pick.iso.replace(/-/g, ''), st = S.time.replace(':', '') + '00', en = addH(S.time).replace(':', '') + '00';
+    var title = (S.tab === 'meeting' ? 'จอง ' + itemLabel() : 'นัดดูออฟฟิศ ' + itemLabel()) + ' (รอยืนยัน) — Innovative Village';
+    var loc = 'Innovative Village, 58/4 หมู่ 7 ถ.สมโภชเชียงใหม่ 700 ปี ต.ป่าแดด อ.เมือง จ.เชียงใหม่ 50100';
+    var det = 'คำขอหมายเลข ' + (S.ref || '-') + ' · ทีม IV จะยืนยันกลับอีกครั้ง · โทร 094-750-0500';
+    $('add-g').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + d + 'T' + st + '/' + d + 'T' + en + '&ctz=Asia/Bangkok&location=' + encodeURIComponent(loc) + '&details=' + encodeURIComponent(det);
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Innovative Village//Booking//TH', 'BEGIN:VEVENT', 'UID:' + (S.ref || Date.now()) + '@innovativevillage.com',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z', 'DTSTART;TZID=Asia/Bangkok:' + d + 'T' + st, 'DTEND;TZID=Asia/Bangkok:' + d + 'T' + en,
+      'SUMMARY:' + title, 'LOCATION:' + loc.replace(/,/g, '\\,'), 'DESCRIPTION:' + det, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    $('add-i').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+  }
+  function scramble(el, text) {
+    if (reduce) { el.textContent = text; return; }
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789', t0 = performance.now();
+    (function step(t) {
+      var k = Math.min(1, (t - t0) / 400), n = Math.floor(text.length * k);
+      el.textContent = text.slice(0, n) + text.slice(n).replace(/[^\s-]/g, function () { return chars[Math.floor(Math.random() * chars.length)]; });
+      if (k < 1) requestAnimationFrame(step); else el.textContent = text;
+    })(t0);
+  }
+  function burst() {
+    var b = $('bk-burst'); b.innerHTML = ''; if (reduce) return;
+    var cols = ['#BCD732', '#A3BF1E', '#D4E86A', '#8CA622'];
+    for (var k = 0; k < 12; k++) {
+      var a = (k / 12) * Math.PI * 2 + Math.random() * .4, dist = 70 + Math.random() * 60, l = document.createElement('i');
+      l.style.cssText = '--tx:' + Math.round(Math.cos(a) * dist) + 'px;--ty:' + Math.round(Math.sin(a) * dist - 50) + 'px;--r:' + Math.round(Math.random() * 360 - 180) + 'deg;--c:' + cols[k % 4] + ';--dl:' + (.25 + Math.random() * .15).toFixed(2) + 's';
+      b.appendChild(l);
+    }
+  }
+  $('bk-again').addEventListener('click', function () {
+    var t = S.tab; form.reset(); [].forEach.call(form.querySelectorAll('.bk-f'), function (f) { f.classList.remove('ok', 'bad'); });
+    S = { tab: t, step: 1, item: '', pick: null, time: '', people: '', done: false }; writeUrl(true); render({ dir: -1 });
+  });
+
+  /* ---------- step change ---------- */
+  function go(n) { var dir = n < S.step ? -1 : 1; S.step = n; writeUrl(true); render({ dir: dir, focus: true }); }
+  var animating = false;
+  function fitStage() {
+    var pane = panes[shown]; if (!pane || !animating) return;
+    stage.style.height = pane.offsetHeight + 'px';
+  }
+  function render(o) {
+    o = o || {};
+    var want = S.done ? 4 : S.step, M = S.tab === 'meeting';
+    tabs.forEach(function (b) { var on = b.dataset.tab === S.tab; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    card.setAttribute('aria-labelledby', 'tab-' + S.tab);
+    placeTab();
+    buildSteps(!!o.tab || o.first);
+    if (want === 1) buildOpts(!!o.tab || o.first || shown !== 1);
+    if (want === 2) { buildDays(shown !== 2 || o.first); buildTimes(false); }
+    if (want === 3) buildForm(shown !== 3);
+    updateActions();
+    if (o.tab) { card.classList.remove('tab-r', 'tab-l'); void card.offsetWidth; if (!reduce) card.classList.add(o.tab > 0 ? 'tab-r' : 'tab-l'); }
+    var from = panes[shown], to = panes[want];
+    var startH = stage.offsetHeight;
+    if (from !== to) {
+      if (o.dir && !o.tab && !reduce && !o.first) {
+        animating = true; stage.style.height = startH + 'px';
+        from.classList.add(o.dir > 0 ? 'out-l' : 'out-r');
+        var f = from; shown = want;
+        setTimeout(function () {
+          f.hidden = true; f.classList.remove('out-l', 'out-r');
+          to.hidden = false; to.classList.remove('in-r', 'in-l'); void to.offsetWidth; to.classList.add(o.dir > 0 ? 'in-r' : 'in-l');
+          fitStage();
+          setTimeout(function () { to.classList.remove('in-r', 'in-l'); animating = false; stage.style.height = 'auto'; }, 470);
+          afterShow(o);
+        }, 240);
+      } else {
+        from.hidden = true; to.hidden = false; shown = want; animating = false; stage.style.height = 'auto'; afterShow(o);
+      }
+    } else if (!animating) { stage.style.height = 'auto'; }
+    live.textContent = S.done ? 'ส่งคำขอเรียบร้อย' : 'ขั้นตอนที่ ' + S.step + ' จาก 3: ' + (S.step === 1 ? (M ? 'เลือกห้อง' : 'เลือกขนาดออฟฟิศ') : S.step === 2 ? 'เลือกวันและเวลา' : 'ยืนยันข้อมูล');
+  }
+  function afterShow(o) {
+    if (o.focus && !S.done) {
+      var h = panes[shown].querySelector('.bk-bh'); if (h) h.focus({ preventScroll: true });
+      var y = card.getBoundingClientRect().top + scrollY - 110; if (y < scrollY) scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+
+  /* ---------- helpers ---------- */
+  function syncRadios(group, sel, fn) {
+    var items = [].slice.call(group.querySelectorAll(sel)), any = false;
+    items.forEach(function (x) { var on = fn(x); x.setAttribute('aria-checked', on ? 'true' : 'false'); if (on) any = true; x.tabIndex = on ? 0 : -1; });
+    if (!any) { var f = items.filter(function (x) { return x.getAttribute('aria-disabled') !== 'true'; })[0]; if (f) f.tabIndex = 0; }
+  }
+  function roving(group, sel) {
+    if (group.dataset.rov) { syncRadios(group, sel, function (x) { return x.getAttribute('aria-checked') === 'true'; }); return; }
+    group.dataset.rov = '1';
+    group.addEventListener('keydown', function (e) {
+      var k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!k) return;
+      var items = [].slice.call(group.querySelectorAll(sel)).filter(function (x) { return x.getAttribute('aria-disabled') !== 'true'; });
+      var i = items.indexOf(document.activeElement); if (i < 0) return;
+      e.preventDefault(); var t = items[(i + k + items.length) % items.length]; t.focus(); t.click();
+    });
+    syncRadios(group, sel, function (x) { return x.getAttribute('aria-checked') === 'true'; });
+  }
+  function ripple(el, e) {
+    if (reduce) return;
+    var r = el.getBoundingClientRect(), x = e.clientX ? e.clientX - r.left : r.width / 2, y = e.clientY ? e.clientY - r.top : r.height / 2;
+    var s = document.createElement('span'); s.className = 'bk-rip'; s.style.setProperty('--x', x + 'px'); s.style.setProperty('--y', y + 'px');
+    el.insertBefore(s, el.firstChild); setTimeout(function () { s.remove(); }, 400);
+  }
+  var toastT;
+  function showToast(t) { toast.textContent = t; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove('on'); }, 1600); }
+  [].forEach.call(root.querySelectorAll('[data-copy]'), function (a) {
+    a.addEventListener('click', function (e) {
+      if (!window.matchMedia('(pointer:fine)').matches || !navigator.clipboard) return;
+      e.preventDefault();
+      navigator.clipboard.writeText(a.dataset.copy).then(function () { showToast('คัดลอกแล้ว: ' + a.dataset.copy); }, function () { location.href = a.href; });
+    });
+  });
+  /* sidebar cards: always open on wide screens, accordions on phones */
+  var details = [].slice.call(root.querySelectorAll('.bk-scard'));
+  details.forEach(function (d) { d.querySelector('summary').addEventListener('click', function (e) { if (!mobile()) e.preventDefault(); }); });
+  var wasMobile = null;
+  function sideMode() { var m = mobile(); if (m !== wasMobile) { details.forEach(function (d) { d.open = !m; }); wasMobile = m; } placeTab(); buildSteps(false); fitStage(); }
+  window.addEventListener('resize', sideMode);
+
+  /* ---------- start ---------- */
+  Object.keys(panes).forEach(function (k) { panes[k].hidden = +k !== (S.done ? 4 : S.step); });
+  shown = S.step;
+  writeUrl(false);
+  render({ first: true });
+  sideMode();
+  if (!reduce) root.classList.add('bk-in');
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { placeTab(); buildSteps(false); });
 })();

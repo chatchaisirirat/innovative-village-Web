@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="assets/css/footer-home.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/booking.css">
 </head>
 <body>
@@ -42,126 +43,141 @@
   </div>
 </header>
 <main id="main">
-<div class="container" style="padding-top:56px;padding-bottom:96px;display:flex;flex-direction:column;gap:32px">
+<div class="bk" id="bk" data-own-reveal>
+  <div class="bk-wrap">
 
-  <div class="head">
-    <p class="eyebrow">BOOKING</p>
-    <h1 class="h1" style="font-size:clamp(32px,4vw,52px);line-height:1.1">BOOK A ROOM · VISIT AN OFFICE</h1>
-    <p class="sub">{ จองห้องประชุม และนัดดูออฟฟิศให้เช่า }</p>
-  </div>
+    <header class="bk-head">
+      <p class="bk-eb"><span>BOOKING</span><i class="bk-ebl" aria-hidden="true"></i></p>
+      <h1 class="bk-h1"><span class="bk-m"><span>BOOK A ROOM ·</span></span> <span class="bk-m"><span class="bk-acc">VISIT AN OFFICE</span></span></h1>
+      <p class="bk-sub"><span class="bk-br" aria-hidden="true">{</span><span class="bk-subt">จองห้องประชุม และนัดดูออฟฟิศให้เช่า</span><span class="bk-br r" aria-hidden="true">}</span></p>
+    </header>
 
-  <div class="tabs" role="tablist" aria-label="เลือกประเภทคำขอ">
-    <button class="tab" type="button" role="tab" id="tab-meeting" data-tab="meeting" aria-controls="book-main">จองห้องประชุม</button>
-    <button class="tab" type="button" role="tab" id="tab-visit" data-tab="visit" aria-controls="book-main">นัดดูออฟฟิศให้เช่า</button>
-  </div>
+    <div class="bk-tabs" role="tablist" aria-label="เลือกประเภทคำขอ">
+      <span class="bk-tab-ind" aria-hidden="true"></span>
+      <button class="bk-tab" type="button" role="tab" id="tab-meeting" data-tab="meeting" aria-controls="bk-card" style="--t: 0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3"/></svg><span>จองห้องประชุม</span></button>
+      <button class="bk-tab" type="button" role="tab" id="tab-visit" data-tab="visit" aria-controls="bk-card" style="--t: 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5.5L12 3v18M12 21h8V9l-8-2.5M3 21h18"/><path d="M7 8h2M7 11.5h2M7 15h2M15 11h2M15 14.5h2"/></svg><span>นัดดูออฟฟิศให้เช่า</span></button>
+    </div>
 
-  <div class="book-wrap">
-    <section class="book-main" id="book-main" aria-live="polite">
+    <div class="bk-grid">
+      <div class="bk-col">
+        <section class="bk-card" id="bk-card" role="tabpanel" aria-labelledby="tab-meeting">
+          <ol class="bk-steps" id="bk-steps" aria-label="ขั้นตอน"></ol>
+          <div class="bk-mstep" aria-hidden="true"><p><b id="bk-mstep-n">1/3</b> <span id="bk-mstep-t">เลือกห้อง</span></p><span class="bk-mbar"><i id="bk-mbar"></i></span></div>
+          <p class="bk-sr" id="bk-live" aria-live="polite"></p>
 
-      <ol class="steps" id="steps"></ol>
+          <div class="bk-stage" id="bk-stage">
+            <!-- STEP 1 -->
+            <div class="bk-pane" id="p1" data-step="1">
+              <h2 class="bk-bh" tabindex="-1"><svg class="bk-hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg><span id="p1-h">เลือกห้องประชุม</span></h2>
+              <p class="bk-note-box" id="bk-ctx" hidden></p>
+              <div class="bk-opts" id="bk-opts" role="radiogroup" aria-labelledby="p1-h"></div>
+              <p class="bk-foot" id="p1-foot"></p>
+            </div>
 
-      <!-- MEETING · STEP 1 -->
-      <div class="stack" style="gap:16px" id="m1">
-        <h2 class="step-h">เลือกห้องประชุม</h2>
-        <div class="pick-grid" id="rooms" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
-        <p id="space-note" class="th" hidden style="margin:0;padding:12px 16px;border-left:4px solid var(--lime);background:var(--light);font-size:15px"></p>
-        <p style="margin:0;font-size:15px;font-weight:300;color:var(--muted)">ห้องประชุมเริ่มต้น 150 บาท / ชั่วโมง · รองรับ 6–24 คน</p>
-        <div class="nav-row end">
-          <button class="btn btn-lime" type="button" id="m1-next" style="padding:0 32px">ถัดไป: เลือกวัน / เวลา</button>
-        </div>
-      </div>
+            <!-- STEP 2 -->
+            <div class="bk-pane" id="p2" data-step="2" hidden>
+              <h2 class="bk-bh" id="h-day" tabindex="-1"><svg class="bk-hi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path class="bk-hi-k" d="M9 15l2 2 4-4"/></svg>เลือกวัน</h2>
+              <div class="bk-days" id="bk-days" role="radiogroup" aria-labelledby="h-day"></div>
 
-      <!-- VISIT · STEP 1 -->
-      <div class="stack" style="gap:20px" id="v1" hidden>
-        <h2 class="step-h">ข้อมูลติดต่อ</h2>
-        <p id="unit-note" class="th" hidden style="margin:0;padding:12px 16px;border-left:4px solid var(--lime);background:var(--light);font-size:15px"></p>
-        <div class="form-grid" id="v1-form">
-          <label class="field">ชื่อ <input type="text" name="name" autocomplete="name" required><span class="err" aria-live="polite"></span></label>
-          <label class="field">เบอร์โทร <input type="tel" name="phone" autocomplete="tel" inputmode="tel" pattern="[0-9+\-\s]{9,15}" required><span class="err" aria-live="polite"></span></label>
-        </div>
-        <fieldset style="margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:10px">
-          <legend style="padding:0;margin-bottom:10px;font-size:15px">ขนาดออฟฟิศที่สนใจ</legend>
-          <div style="display:flex;flex-wrap:wrap;gap:8px" id="sizes"></div>
-        </fieldset>
-        <p style="margin:0;font-size:15px;font-weight:300;color:var(--muted)">ออฟฟิศให้เช่าเริ่มต้น 3,500 บาท / เดือน</p>
-        <div class="nav-row end">
-          <button class="btn btn-lime" type="button" id="v1-next" style="padding:0 32px">ถัดไป: เลือกวัน / เวลา</button>
-        </div>
-      </div>
+              <div class="bk-other" id="bk-other">
+                <button type="button" class="bk-obar" id="bk-obar" aria-expanded="false" aria-controls="bk-cal" aria-pressed="false">
+                  <svg class="bk-oic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M16 14h0M8 17h2"/></svg>
+                  <span class="bk-ot" id="bk-ot">เลือกวันอื่น</span>
+                  <span class="bk-chk" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg></span>
+                </button>
+                <span class="bk-oinfo"><span id="bk-onote">จองล่วงหน้าได้ไม่เกิน 6 เดือน</span>
+                  <button type="button" class="bk-ii" aria-describedby="bk-tip" aria-label="ข้อมูลการเลือกวัน"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg></button>
+                  <span class="bk-tip" role="tooltip" id="bk-tip">14 วันแรกเลือกจากด้านบนได้เลย ถ้าต้องการวันที่ไกลกว่านั้นเลือกจากปฏิทิน</span>
+                </span>
+                <div class="bk-calwrap" id="bk-calwrap">
+                  <div class="bk-cal" id="bk-cal" role="dialog" aria-label="ปฏิทินเลือกวัน">
+                    <div class="bk-sheet-hd"><span class="bk-grab" aria-hidden="true"></span><button type="button" class="bk-x" id="bk-calx" aria-label="ปิดปฏิทิน"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+                    <div class="bk-calhd">
+                      <button type="button" class="bk-cnav" id="cal-prev" aria-label="เดือนก่อนหน้า"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+                      <p class="bk-calt" id="bk-calt" aria-live="polite"></p>
+                      <button type="button" class="bk-cnav" id="cal-next" aria-label="เดือนถัดไป"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+                    </div>
+                    <div class="bk-calwd" aria-hidden="true"><span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span></div>
+                    <div class="bk-calgrid" id="bk-calgrid"></div>
+                  </div>
+                </div>
+              </div>
 
-      <!-- DATE & TIME (meeting step 2, visit step 2) -->
-      <div class="stack" style="gap:20px" id="when" hidden>
-        <h2 class="step-h">เลือกวัน</h2>
-        <div class="pick-grid days-strip" id="days" role="group" aria-label="14 วันถัดไป"></div>
-        <button type="button" class="bkc-btn" id="bkc-btn" aria-expanded="false" aria-controls="bkc" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="cal-btn-t">เลือกวันอื่น</span><small id="cal-btn-s">จองล่วงหน้าเกิน 14 วัน</small></button>
-        <div class="bkc" id="bkc" hidden>
-          <div class="bkc-hd">
-            <button type="button" class="bkc-nav" id="cal-prev" aria-label="เดือนก่อนหน้า"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
-            <p class="bkc-t" id="bkc-t" aria-live="polite"></p>
-            <button type="button" class="bkc-nav" id="cal-next" aria-label="เดือนถัดไป"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+              <h2 class="bk-bh" id="h-time" tabindex="-1"><svg class="bk-hi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>เลือกเวลา</h2>
+              <div class="bk-full" id="bk-full" hidden><p>วันนี้ไม่มีช่วงเวลาว่างแล้ว ลองเลือกวันอื่น</p></div>
+              <div class="bk-times" id="bk-times" role="radiogroup" aria-labelledby="h-time"></div>
+              <p class="bk-foot"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg>ช่วงเวลาดังกล่าว — ประมาณเวลาทำการธุรกิจของ Innovative Village</p>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="bk-pane" id="p3" data-step="3" hidden>
+              <h2 class="bk-bh" tabindex="-1"><svg class="bk-hi" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span id="p3-h">ยืนยันการจอง</span></h2>
+              <dl class="bk-summary" id="bk-summary"></dl>
+              <form class="bk-form" id="bk-form" novalidate>
+                <div class="bk-f"><input id="f-name" name="name" type="text" autocomplete="name" placeholder=" " required aria-describedby="e-name"><label for="f-name">ชื่อ-นามสกุล *</label><svg class="bk-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg><span class="bk-err" id="e-name"></span></div>
+                <div class="bk-f"><input id="f-company" name="company" type="text" autocomplete="organization" placeholder=" "><label for="f-company">บริษัท</label><svg class="bk-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg><span class="bk-err" id="e-company"></span></div>
+                <div class="bk-f"><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required pattern="[0-9+\-\s]{9,15}" aria-describedby="e-phone"><label for="f-phone">เบอร์โทร *</label><svg class="bk-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg><span class="bk-err" id="e-phone"></span></div>
+                <div class="bk-f"><input id="f-email" name="email" type="email" autocomplete="email" placeholder=" " aria-describedby="e-email"><label for="f-email">Email</label><svg class="bk-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg><span class="bk-err" id="e-email"></span></div>
+                <div class="bk-f"><input id="f-line" name="line" type="text" placeholder=" "><label for="f-line">LINE ID (ไม่บังคับ)</label><svg class="bk-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg><span class="bk-err"></span></div>
+                <div class="bk-f"><input id="f-people" name="people" type="number" min="1" max="200" inputmode="numeric" placeholder=" " aria-describedby="e-people"><label for="f-people" id="f-people-l">จำนวนผู้เข้าร่วม</label><svg class="bk-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg><span class="bk-err" id="e-people"></span></div>
+                <div class="bk-f bk-f-wide"><textarea id="f-note" name="note" rows="3" placeholder=" "></textarea><label for="f-note">หมายเหตุ</label><span class="bk-err"></span></div>
+                <label class="bk-consent bk-f-wide"><input type="checkbox" id="f-consent" name="consent" aria-describedby="e-consent"><span class="bk-box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg></span><span>ยินยอมให้ Innovative Village ใช้ข้อมูลนี้เพื่อติดต่อกลับเรื่องคำขอนี้ *</span></label>
+                <span class="bk-err bk-f-wide" id="e-consent"></span>
+              </form>
+            </div>
+
+            <!-- DONE -->
+            <div class="bk-pane bk-done" id="p4" data-step="4" hidden tabindex="-1">
+              <div class="bk-burst" id="bk-burst" aria-hidden="true"></div>
+              <span class="bk-bigok" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 25l7 7 14-15"/></svg></span>
+              <h2 id="done-title">ส่งคำขอจองแล้ว</h2>
+              <p class="bk-done-t" id="done-text"></p>
+              <p class="bk-ref">หมายเลขคำขอ <b id="done-ref">—</b></p>
+              <dl class="bk-summary bk-summary-done" id="done-sum"></dl>
+              <div class="bk-done-btns">
+                <a class="bk-cal-btn" id="add-g" href="#" target="_blank" rel="noopener" style="--k: 0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>เพิ่มลง Google Calendar</a>
+                <a class="bk-cal-btn" id="add-i" href="#" download="innovative-village-booking.ics" style="--k: 1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v6M9.5 16l2.5 2.5 2.5-2.5"/></svg>ดาวน์โหลดไฟล์ปฏิทิน (iCal)</a>
+              </div>
+              <div class="bk-done-btns">
+                <a class="bk-home" href="index.html" style="--k: 2">กลับหน้าแรก</a>
+                <button class="bk-again" type="button" id="bk-again" style="--k: 3">ทำรายการใหม่</button>
+              </div>
+            </div>
           </div>
-          <div class="bkc-wd" aria-hidden="true"><span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span></div>
-          <div class="bkc-grid" id="bkc-grid"></div>
-          <p class="bkc-note">จองล่วงหน้าได้ไม่เกิน 6 เดือน</p>
-        </div>
-        <h2 class="step-h" style="margin-top:8px">เลือกเวลา</h2>
-        <div class="pick-grid" id="times" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px"></div>
-        <p style="margin:0;font-size:14px;font-weight:300;color:var(--muted)">ช่วงเวลาตัวอย่าง — ปรับตามเวลาทำการจริงของ Innovative Village</p>
-        <div class="nav-row">
-          <button class="btn btn-outline" type="button" data-back style="padding:0 24px">ย้อนกลับ</button>
-          <button class="btn btn-lime" type="button" id="when-next" style="padding:0 32px"></button>
+        </section>
+
+        <div class="bk-dock" id="bk-dock">
+          <p class="bk-pick" id="bk-pick" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="bk-pick-t"></span></p>
+          <div class="bk-actions" id="bk-actions">
+            <button class="bk-back" type="button" id="bk-back"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H2M8 1L2 7l6 6"/></svg><span>ย้อนกลับ</span></button>
+            <button class="bk-next" type="button" id="bk-next" aria-disabled="true"><svg class="bk-nic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path class="bk-nic-k" d="M9 15l2 2 4-4"/></svg><span class="bk-nl" id="bk-nl">ถัดไป : เลือกวัน / เวลา</span><svg class="bk-nar" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6"/></svg><span class="bk-spin" aria-hidden="true"></span><svg class="bk-nok" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></button>
+          </div>
         </div>
       </div>
 
-      <!-- MEETING · STEP 3 -->
-      <div class="stack" style="gap:20px" id="m3" hidden>
-        <h2 class="step-h">ยืนยันการจอง</h2>
-        <dl class="summary">
-          <dt>ห้อง</dt><dd id="s-room"></dd>
-          <dt>วัน</dt><dd id="s-day"></dd>
-          <dt>เวลา</dt><dd id="s-time"></dd>
-          <dt>ค่าใช้จ่าย</dt><dd>[ตามอัตราห้อง] บาท</dd>
-        </dl>
-        <div class="form-grid" id="m3-form">
-          <label class="field">ชื่อ-นามสกุล <input type="text" name="name" autocomplete="name" required><span class="err" aria-live="polite"></span></label>
-          <label class="field">เบอร์โทร <input type="tel" name="phone" autocomplete="tel" inputmode="tel" pattern="[0-9+\-\s]{9,15}" required><span class="err" aria-live="polite"></span></label>
-          <label class="field">อีเมล <input type="email" name="email" autocomplete="email"><span class="err" aria-live="polite"></span></label>
-          <label class="field">จำนวนผู้เข้าร่วม <input type="number" name="people" min="1" max="200" inputmode="numeric"><span class="err" aria-live="polite"></span></label>
-          <label class="field" style="grid-column:1/-1">หมายเหตุ / อุปกรณ์ที่ต้องการ <textarea name="note" id="m3-note" rows="3"></textarea></label>
-        </div>
-        <div class="nav-row">
-          <button class="btn btn-outline" type="button" data-back style="padding:0 24px">ย้อนกลับ</button>
-          <button class="btn btn-dark" type="button" id="m3-submit" style="padding:0 32px">ยืนยันการจอง</button>
-        </div>
-      </div>
-
-      <!-- DONE -->
-      <div class="success" id="done" hidden tabindex="-1">
-        <svg width="56" height="40" viewBox="0 0 56 40" fill="none" aria-hidden="true"><path d="M3 38 L9 14 L28 3 L47 14 L53 38" stroke="#bcd732" stroke-width="6"></path></svg>
-        <h2 id="done-title"></h2>
-        <p id="done-text"></p>
-        <p class="meta" id="done-when"></p>
-        <p class="meta" id="done-ref"></p>
-        <button class="btn btn-ghost-lime" type="button" id="reset" style="align-self:flex-start">ทำรายการใหม่</button>
-      </div>
-    </section>
-
-    <aside class="book-side">
-      <div class="side-box">
-        <h2>HOW IT WORKS</h2>
-        <p style="margin:0;font-size:16px;font-weight:300;line-height:1.7">เมื่อส่งคำขอ ระบบแจ้งทีม IV ทันทีทาง <strong style="font-weight:500">LINE และ Email</strong> แล้วทีมจะยืนยันกลับทางเบอร์โทรหรืออีเมลที่ให้ไว้</p>
-      </div>
-      <div class="side-line">
-        <h2 style="margin-bottom:4px">NEED HELP?</h2>
-        <a href="tel:0947500500" style="font-weight:500">094-750-0500</a>
-        <a href="mailto:info@innovativevillage.com">info@innovativevillage.com</a>
-        <a href="https://lin.ee/QlYCKjI" target="_blank" rel="noopener">LINE Official</a>
-      </div>
-      <a class="side-link" href="digital-twin.html">ดูตำแหน่งห้องบน Digital Twin
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#bcd732" stroke-width="2"></path></svg>
-      </a>
-    </aside>
+      <aside class="bk-side">
+        <details class="bk-scard bk-how" id="bk-how" open>
+          <summary><span class="bk-si" aria-hidden="true">i</span><h2>HOW IT WORKS</h2><svg class="bk-acc-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+          <i class="bk-uline" aria-hidden="true"></i>
+          <ol class="bk-how-list" id="bk-how-list">
+            <li style="--h: 0"><span class="bk-hn">1</span><p>เมื่อส่งคำขอ ระบบจะแจ้งทีม IV ทันทีทาง <b>LINE และ Email</b> แล้วทีมงานจะยืนยันกลับทางเบอร์โทรหรืออีเมลที่ให้ไว้</p></li>
+            <li style="--h: 1"><span class="bk-hn">2</span><p>ยืนยันการจอง และรอการยืนยันจากทีมงาน</p></li>
+            <li style="--h: 2"><span class="bk-hn">3</span><p>รับการยืนยันและรายละเอียดการนัดหมาย</p></li>
+          </ol>
+        </details>
+        <details class="bk-scard bk-help" open>
+          <summary><svg class="bk-hs" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 16v-3a9 9 0 0 1 18 0v3"/><rect x="3.5" y="15" width="5" height="7" rx="2"/><rect x="19.5" y="15" width="5" height="7" rx="2"/><path d="M22 22c0 2-2 3.5-6 3.5"/></svg><h2>NEED HELP?</h2><svg class="bk-acc-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+          <ul class="bk-contacts">
+            <li><a class="bk-ct bk-ct-tel" href="tel:0947500500" data-copy="094-750-0500"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5l3 .5 1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5.5 3c0 1-1 2-2 2C10 19.5 4.5 14 4.5 6c0-1 1-2.5 2-2.5z"/></svg><span>094-750-0500</span></a></li>
+            <li><a class="bk-ct bk-ct-mail" href="mailto:info@innovativevillage.com" data-copy="info@innovativevillage.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path class="bk-flap" d="M3.5 7l8.5 6.5L20.5 7"/></svg><span>info@innovativevillage.com</span></a></li>
+            <li><a class="bk-ct bk-ct-ext" href="https://lin.ee/QlYCKjI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V8a1.5 1.5 0 0 1 1.5-1.5H11"/><path class="bk-arr" d="M14.5 3.5h6v6M20.5 3.5L11 13"/></svg><span>LINE Official</span></a></li>
+          </ul>
+          <a class="bk-twin" id="bk-twin" href="digital-twin.html?filter=meeting"><span>ดูตำแหน่งห้องแบบ Digital Twin</span><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6"/></svg></a>
+        </details>
+      </aside>
+    </div>
   </div>
+  <p class="bk-toast" id="bk-toast" role="status" aria-live="polite"></p>
 </div>
 </main>
 <footer class="vf site-footer-home" aria-label="ส่วนท้ายเว็บไซต์">
