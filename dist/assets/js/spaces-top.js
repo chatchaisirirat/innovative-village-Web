@@ -145,7 +145,7 @@
   /* ---------- booking drawer ---------- */
   var dw = document.getElementById('sm-dw'), dataEl = document.getElementById('sm-data');
   if (!dw || !dataEl) return;
-  var rooms = JSON.parse(dataEl.textContent), RATE = 150, OPEN = 9, CLOSE = 18;
+  var rooms = JSON.parse(dataEl.textContent), OPEN = 9, CLOSE = 18, $rate = document.getElementById('sm-rate');
   var panel = dw.querySelector('.sm-dw-panel'), form = dw.querySelector('form'), date = form.elements.date;
   var slotsEl = dw.querySelector('.sm-slots'), out = form.querySelector('output'), hint = dw.querySelector('.sm-hint');
   var step = dw.querySelector('.sm-step'), sum = dw.querySelector('.sm-sum'), go = dw.querySelector('.sm-go');
@@ -172,12 +172,14 @@
   }
   function hours() { return slotsEl.querySelectorAll('[aria-pressed=true]').length; }
   function update() {
-    var n = hours() * RATE;
-    if (n !== total) { total = n; sum.textContent = n.toLocaleString('en-US'); sum.classList.remove('is-roll'); void sum.offsetWidth; if (!reduce) sum.classList.add('is-roll'); }
+    var h = hours(), n = room.first ? (h ? room.first + (h - 1) * room.next : 0) : -1;
+    if (n !== total) { total = n; sum.textContent = n < 0 ? 'สอบถาม' : n.toLocaleString('en-US'); sum.classList.remove('is-roll'); void sum.offsetWidth; if (!reduce) sum.classList.add('is-roll'); }
     go.disabled = !(hours() && date.value);
   }
   function setRoom(r) {
-    room = r; title.textContent = r.title; capEl.textContent = 'รองรับได้ ' + r.seats + ' คน · ' + r.best;
+    room = r; title.textContent = r.title;
+    $rate.textContent = r.first ? 'ชั่วโมงแรก ' + r.first + ' บาท · ชั่วโมงถัดไป ' + r.next + ' บาท/ชม. · ทีมงานยืนยันราคาอีกครั้ง' : 'Workshop: ทีมงานแจ้งราคาตามรูปแบบกิจกรรม';
+    total = null; update(); capEl.textContent = 'รองรับได้ ' + r.seats + ' คน · ' + r.best;
     var src = sec.querySelector('.sm-card[data-room="' + r.id + '"] .sm-badge');
     badge.innerHTML = src ? src.innerHTML : r.id; badge.className = src ? src.className + ' sm-dw-badge' : 'sm-badge sm-dw-badge';
     badge.style.animation = 'none'; void badge.offsetWidth; badge.style.animation = '';

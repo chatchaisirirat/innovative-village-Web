@@ -11,8 +11,9 @@
   /* ---------- data ---------- */
   var TOOLS = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.5 4.6a6 6 0 0 0-6.8 8.1L5 21.4a2.4 2.4 0 0 0 3.4 3.4l8.7-8.7a6 6 0 0 0 8.1-6.8l-3.6 3.6-3.1-.6-.6-3.1z"/></svg>';
   var ROOMS = [
-    { id: 'S', name: 'Meeting S', seats: 4 }, { id: 'M', name: 'Meeting M', seats: 6 }, { id: 'L', name: 'Meeting L', seats: 12 },
-    { id: 'XL', name: 'Meeting XL', seats: 24 }, { id: 'Workshop', name: 'Workshop', seats: 24, badge: TOOLS }
+    { id: 'S', name: 'Meeting S', seats: 6, first: 150, next: 100 }, { id: 'M', name: 'Meeting M', seats: 12, first: 300, next: 200 },
+    { id: 'L', name: 'Meeting L', seats: 18, first: 450, next: 300 }, { id: 'XL', name: 'Meeting XL', seats: 24, first: 600, next: 400 },
+    { id: 'Workshop', name: 'Workshop', seats: 24, badge: TOOLS }
   ];
   var SIZES = [
     { id: 'S', name: 'Office S', dim: '2.5 × 3.7 เมตร', cap: '2–4 คน', price: 3500, img: 'assets/img/office-size/s-1.jpg' },
@@ -138,12 +139,12 @@
   function buildOpts(pop) {
     var M = S.tab === 'meeting', list = M ? ROOMS : SIZES;
     $('p1-h').textContent = M ? 'เลือกห้องประชุม' : 'เลือกขนาดออฟฟิศ';
-    $('p1-foot').innerHTML = M ? 'ห้องประชุมเริ่มต้น ' + RATE + ' บาท / ชั่วโมง · รูปแต่ละห้องเร็วๆ นี้' : 'ราคาเช่าเริ่มต้นต่อเดือน · ทีมงานจะยืนยันยูนิตที่ว่างอีกครั้ง';
+    $('p1-foot').innerHTML = M ? 'ห้องประชุมเริ่มต้น ' + RATE + ' บาท / ชั่วโมง (ชั่วโมงแรก) · รูปแต่ละห้องเร็วๆ นี้' : 'ราคาเช่าเริ่มต้นต่อเดือน · ทีมงานจะยืนยันยูนิตที่ว่างอีกครั้ง';
     opts.innerHTML = list.map(function (o, k) {
       var sel = S.item === o.id;
       if (o.unsure) return '<button type="button" class="bk-opt bk-opt-unsure" role="radio" data-id="' + IV.esc(o.id) + '" aria-checked="' + sel + '" style="--c:' + k + '"><span class="bk-chk">' + CHK.replace(' aria-hidden="true"', '') + '</span><b>ยังไม่แน่ใจ</b><span style="font-size:14px;color:var(--body)">ให้ทีมงานช่วยแนะนำขนาด</span></button>';
       var ph = M ? '<em>รูปจริงเร็วๆ นี้</em>' : '<img src="' + o.img + '" alt="" loading="lazy">';
-      var info = M ? '<span>รองรับได้ ' + o.seats + ' คน</span><span class="bk-op">เริ่มต้น ' + RATE + ' บาท / ชม.</span>'
+      var info = M ? '<span>รองรับได้ ' + o.seats + ' คน</span><span class="bk-op">' + (o.first ? o.first + ' บาท ชม.แรก · ถัดไป ' + o.next : 'สอบถามราคา') + '</span>'
                    : '<span>' + o.dim + ' · ' + o.cap + '</span><span class="bk-op">' + fmt(o.price) + ' บาท / เดือน</span>';
       var lab = M ? o.name + ' รองรับได้ ' + o.seats + ' คน' : o.name + ' ' + o.dim + ' ' + fmt(o.price) + ' บาทต่อเดือน';
       return '<button type="button" class="bk-opt" role="radio" data-id="' + o.id + '" aria-checked="' + sel + '" aria-label="' + lab + '" style="--c:' + k + '"><span class="bk-chk">' + CHK + '</span><span class="bk-oph">' + ph + '<span class="bk-obadge">' + (o.badge || o.id) + '</span></span><span class="bk-ob"><b>' + o.name + '</b>' + info + '</span></button>';
@@ -287,7 +288,7 @@
   function itemLabel() { var o = itemObj(); return o ? (S.tab === 'meeting' ? o.name : (o.unsure ? 'ยังไม่แน่ใจขนาด' : o.name)) : ''; }
   function priceLabel() {
     var o = itemObj(); if (!o) return '';
-    return S.tab === 'meeting' ? 'เริ่มต้น ' + RATE + ' บาท / ชม. (ทีมงานยืนยันราคาอีกครั้ง)' : (o.unsure ? 'ทีมงานแนะนำตามความต้องการ' : 'เริ่มต้น ' + fmt(o.price) + ' บาท / เดือน');
+    return S.tab === 'meeting' ? (o.first ? o.first + ' บาท ชม.แรก · ชม.ถัดไป ' + o.next + ' บาท/ชม.' : 'สอบถามราคา') : (o.unsure ? 'ทีมงานแนะนำตามความต้องการ' : 'เริ่มต้น ' + fmt(o.price) + ' บาท / เดือน');
   }
   function summaryRows(edit) {
     var M = S.tab === 'meeting';
@@ -312,9 +313,9 @@
       return '<div class="bk-scc" style="--v:' + k + '"><span class="bk-scl">' + c.l + '</span><b class="bk-scv' + sw + '">' + IV.esc(c.v) + '</b>' +
         '<button type="button" class="bk-sce" data-goto="' + c.g + '">' + PENCIL + 'แก้ไข<span class="bk-sr"> ' + c.l + '</span></button></div>';
     }).join('');
-    var price = M ? { pre: 'เริ่มต้น', n: RATE, post: 'บาท / ชม.' } : (o.unsure ? null : { pre: 'เริ่มต้น', n: o.price || 0, post: 'บาท / เดือน' });
+    var price = M ? (o.first ? { pre: 'ชม.แรก', n: o.first, post: 'บาท · ถัดไป ' + o.next + ' บาท/ชม.' } : null) : (o.unsure ? null : { pre: 'เริ่มต้น', n: o.price || 0, post: 'บาท / เดือน' });
     h += '<div class="bk-scc bk-scc-price" style="--v:3"><span class="bk-scl">ราคา</span>' +
-      (price ? '<span class="bk-scp">' + price.pre + ' <b class="bk-cntup" data-to="' + price.n + '">' + fmt(price.n) + '</b> ' + price.post + '</span>' : '<b class="bk-scv">ทีมงานแนะนำตามความต้องการ</b>') +
+      (price ? '<span class="bk-scp">' + price.pre + ' <b class="bk-cntup" data-to="' + price.n + '">' + fmt(price.n) + '</b> ' + price.post + '</span>' : '<b class="bk-scv">' + (M ? 'สอบถามราคา' : 'ทีมงานแนะนำตามความต้องการ') + '</b>') +
       '<span class="bk-scn">(ทีมงานยืนยันราคาอีกครั้ง)<button type="button" aria-describedby="bk-ptip" aria-label="ข้อมูลราคา">' + INFO + '</button><span class="bk-tip" role="tooltip" id="bk-ptip">' + (M ? 'ราคาสุดท้ายขึ้นกับจำนวนชั่วโมงและอุปกรณ์เสริม' : 'ราคาสุดท้ายขึ้นกับยูนิตและระยะสัญญา') + '</span></span></div>';
     scb.innerHTML = h;
     $('bk-scline').textContent = cols.map(function (c) { return c.v; }).filter(Boolean).join(' · ');
