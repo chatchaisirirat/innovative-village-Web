@@ -96,7 +96,7 @@
     $('p-dot').className = 't-' + u.type; $('p-cat').textContent = t.en + ' • ' + t.th; h.className = /[ก-๙]/.test(u.code) ? 'th' : ''; h.innerHTML = '<span>' + esc(u.code === 'P' ? 'Parking' : u.code) + '</span>';
     $('p-title').textContent = name(u); $('p-note').textContent = u.icon ? 'ใช้ร่วมกัน' : t.note; $('p-dl').innerHTML = rows(u);
     var ph = $('p-photo'), old = ph.querySelector('img'); if (old) old.remove(); $('p-pht').textContent = 'ภาพ: ' + (u.code === 'P' ? 'ที่จอดรถ' : u.code); if (u.photo) { var im = new Image(); im.alt = 'ภาพ ' + u.code; im.src = u.photo; ph.insertBefore(im, $('p-3d-link')); }
-    var a = $('p-cta'); a.querySelector('span').textContent = u.status === 'มีผู้เช่า' ? 'สอบถามเมื่อว่าง' : t.cta; a.href = u.status === 'มีผู้เช่า' ? 'contact.html' : t.href(u); a.firstElementChild.style.display = u.type === 'tenant' || u.type === 'cowork' ? '' : 'none';
+    var a = $('p-cta'); a.querySelector('span').textContent = u.status === 'มีผู้เช่า' ? 'สอบถามเมื่อว่าง' : t.cta; a.href = u.status === 'มีผู้เช่า' ? 'contact.html' : t.href(u);
     room3d.show(u.id === 'A3A4');
     panel.style.setProperty('--dir', dir || 1); panel.classList.remove('sw'); if (dir && !reduce) { void panel.offsetWidth; panel.classList.add('sw'); }
     U.forEach(function (v) { M[v.id].setAttribute('aria-pressed', v.id === S.id); });

@@ -82,3 +82,17 @@
   .dt-in{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}.dt-top{margin-top:4px}.dt-panel.full .dt-photo{flex:none;margin-bottom:10px}.dt-panel.peek :is(.dt-photo,.dt-dl){display:none}.dt-panel.peek .dt-n{border:0;padding:0}.dt-panel h2{font-size:34px;margin-top:4px}.dt-panel h2.th{font-size:28px}.dt-t{font-size:17px}.dt-cta{margin-top:12px;min-height:52px}.fs .dt-ctl{left:14px;top:14px;bottom:auto}
 }
 @media (prefers-reduced-motion:reduce){.dt *,.dt *::before,.dt *::after{animation:none!important;transition-duration:.01ms!important}.dt{--cam:0ms!important}.dt-cloud,.dt-flow{display:none}}
+/* button theme: same pill as "นัดดูออฟฟิศ" on the spaces page (.st-book) */
+.dt{--btn:linear-gradient(90deg,#C8E040 0%,#8CA622 55%,#6F8A0E 100%);--ring:0 0 0 max(3px,calc(4*var(--d))) rgba(200,224,64,.32);--ts:0 1px 2px rgba(50,70,0,.45)}
+.dt-bc{flex:none;display:grid;place-items:center;width:max(28px,calc(38*var(--d)));aspect-ratio:1;border-radius:50%;background:#C8E040;box-shadow:0 2px 6px -2px rgba(60,80,0,.5);color:#fff;transition:rotate .35s var(--pop)}.dt .dt-bc .dt-l{font-size:max(17px,calc(23*var(--d)));stroke-width:3.200}
+.dt-cta,.dt-lt{justify-content:space-between;border-radius:999px;background:var(--btn);color:#fff;text-shadow:var(--ts);box-shadow:var(--ring),0 calc(14*var(--d)) calc(26*var(--d)) calc(-8*var(--d)) rgba(163,191,30,.75);transition:translate .25s var(--e),box-shadow .25s,scale .1s}
+.dt-cta{padding:0 max(9px,calc(12*var(--d))) 0 calc(38*var(--d))}.dt-lt{gap:18px;min-height:48px;padding:0 9px 0 26px}.dt-lt .dt-bc{width:30px}.dt .dt-lt .dt-l{font-size:18px}
+.dt-cta:hover,.dt-lt:hover,.dt-lt[aria-expanded=true]{color:#fff;background:var(--btn);box-shadow:0 0 0 max(4px,calc(5*var(--d))) rgba(188,215,50,.42),0 14px 28px -8px rgba(163,191,30,.85)}.dt-lt:hover{translate:0 -2px}
+.dt-cta:hover .dt-bc,.dt-lt:hover .dt-bc,.dt-lt[aria-expanded=true] .dt-bc{rotate:90deg}
+.dt-pill{background:var(--btn);box-shadow:var(--ring),0 calc(10*var(--d)) calc(20*var(--d)) calc(-8*var(--d)) rgba(163,191,30,.8)}.dt-fl button[aria-pressed=true]{color:#fff;text-shadow:var(--ts)}.dt-fl button:not([aria-pressed=true]):hover{box-shadow:inset 0 0 0 1.500px #BCD732,var(--ring)}.dt-fl button .dt-l{transition:color .18s}.dt-fl button:not([aria-pressed=true]) .dt-l{color:#7E9A12}
+.dt-pn button,.dt-pn button+button,.dt-exp,.dt-ctl>button{background:linear-gradient(135deg,#B5D33A,#8CA622 55%,#6F8A0E);color:#fff;box-shadow:0 0 0 max(2px,calc(3*var(--d))) rgba(200,224,64,.38),0 5px 12px -5px rgba(60,80,0,.6)}.dt .dt-pn .dt-l{stroke-width:2.800}
+.dt-ctl>div{background:linear-gradient(135deg,#B5D33A,#8CA622 55%,#6F8A0E);box-shadow:0 0 0 max(2px,calc(3*var(--d))) rgba(200,224,64,.38),0 5px 12px -5px rgba(60,80,0,.6)}.dt-ctl>div button{background:none;color:#fff}.dt-ctl>div button+button{box-shadow:0 -1.500px 0 -.250px rgba(255,255,255,.4)}
+.dt-pn button:hover,.dt-exp:hover,.dt-ctl>button:hover{background:linear-gradient(135deg,#C8E040,#A3BF1E 60%,#7E9A12);box-shadow:0 0 0 max(3px,calc(5*var(--d))) rgba(200,224,64,.5),0 6px 14px -5px rgba(60,80,0,.6)}.dt-ctl>div button:hover{background:rgba(255,255,255,.2)}
+@media (max-width:859px){.dt-cta{padding:0 11px 0 26px}.dt-bc{width:36px}.dt .dt-cta .dt-l{font-size:21px}}
+.dt :is(.dt-lt,.dt-exp,.dt-lt:hover){color:#fff}
+.dt-ctl>button,.dt-ctl>button:hover,.dt-ctl>div{box-shadow:0 0 0 max(2px,calc(3*var(--d))) rgba(255,255,255,.92),0 6px 16px -4px rgba(15,30,5,.65)}
