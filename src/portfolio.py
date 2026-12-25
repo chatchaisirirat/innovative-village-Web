@@ -48,6 +48,20 @@ CI = {
 LABEL = {'phone': 'โทร', 'email': 'อีเมล', 'website': 'เว็บไซต์', 'facebook': 'Facebook', 'line': 'LINE'}
 
 
+PHOTO = {'cover': ('รูปปก', 'แนวนอน 3:2 · กว้าง 1600px ขึ้นไป', 1600), 'about': ('รูปทีมหรือสำนักงาน', 'แนวนอน 4:3 · กว้าง 1200px ขึ้นไป', 1200), 'work': ('รูปผลงาน', 'แนวนอน 2:1 · กว้าง 1200px ขึ้นไป', 1200)}
+
+
+def photo(kind, key, src, alt, style=''):
+    """The company's photo, or an empty slot it can fill while the page is a draft."""
+    if src:
+        return f'<img src="{src}" alt="{html.escape(alt)}"{style}{"" if kind == "cover" else " loading=lazy"}>'
+    t, spec, w = PHOTO[kind]
+    return (f'<div class="pf-slot" data-slot="{key}" data-min="{w}"><label><input type="file" accept="image/jpeg,image/png,image/webp" aria-label="เพิ่ม{t}">'
+            + ic('<rect x="3" y="5" width="18" height="14" rx="2.500"/><circle cx="8.500" cy="10" r="1.700"/><path d="M3.500 17l5-4.500 3.500 3 4-4.500 4.500 5"/>')
+            + f'<b>เพิ่ม{t}</b><span>คลิก หรือลากรูปมาวาง</span><small>{spec}</small></label><img alt="{html.escape(alt or t)}" hidden>'
+            + '<div class="pf-sa" hidden><button type="button" data-change>เปลี่ยนรูป</button><button type="button" data-remove>ลบรูป</button></div><p class="pf-sm" role="status" aria-live="polite"></p></div>')
+
+
 def check(d):
     bad = []
 
@@ -112,7 +126,7 @@ def render(d):
     def work(i, w):
         yr = f'<span class="pf-yr">{e(w["year"])}</span>' if w.get('year') else ''
         t = f'<a href="{w["url"]}" target="_blank" rel="noopener">{e(w["title"])}</a>' if w.get('url') else e(w['title'])
-        return f'<li class="pf-wk" data-rv style="--i:{i%2}"><div class="pf-wp"><img src="{w["src"]}" alt="{e(w["title"])}" loading="lazy">{yr}</div><div class="pf-wt"><h3>{t}</h3><p>{e(w["text"])}</p></div></li>'
+        return f'<li class="pf-wk" data-rv style="--i:{i%2}"><div class="pf-wp">{photo("work", f"work-{i + 1}", w.get("src"), w["title"])}{yr}</div><div class="pf-wt"><h3>{t}</h3><p>{e(w["text"])}</p></div></li>'
     works = ''.join(work(i, w) for i, w in enumerate(d['works']))
     tl = ''.join(f'<li data-rv style="--i:{i}"><i aria-hidden="true"></i><b>{e(t["year"])}</b><h3>{e(t["title"])}</h3><p>{e(t["text"])}</p></li>' for i, t in enumerate(d.get('timeline') or []))
     tl = f'<section class="pf-sec" aria-labelledby="pf-h-time">{head("OUR JOURNEY", "เส้นทางของบริษัท", "pf-h-time")}<ol class="pf-tl" style="--n:{len(d["timeline"])}">{tl}</ol></section>' if tl else ''
@@ -130,7 +144,7 @@ def render(d):
     pos = f' style="object-position:{d["cover"]["pos"]}"' if d['cover'].get('pos') else ''
     meta = {'title': f'{d["name"]} — {d["slogan"]} | Innovative Village', 'desc': a['text'], 'active': 'partner', 'css': 'booking.css,portfolio.css', 'script': 'portfolio.js',
             'fonts': 'https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap'}
-    body = f'''<div class="bk pf" id="pf" data-own-reveal>
+    body = f'''<div class="bk pf" id="pf" data-own-reveal data-company="{d["slug"]}">
   <svg class="pf-wave" viewBox="0 0 900 700" preserveAspectRatio="none" aria-hidden="true"><path d="M260 0C340 220 560 300 700 420S860 620 900 700V0z" fill="rgba(212,232,106,.28)"/><path d="M520 0C570 170 720 230 900 330V0z" fill="rgba(188,215,50,.24)"/></svg>
   <div class="pf-wrap">
     <nav class="pf-crumb" aria-label="ตำแหน่งในเว็บ"><a href="partner.html">Villagers &amp; Partners</a><span aria-hidden="true">/</span><span aria-current="page">{e(d["name"])}</span>{old}</nav>
@@ -141,11 +155,11 @@ def render(d):
         <p class="bk-sub"><span class="bk-br" aria-hidden="true">{{</span><span class="bk-subt">{e(d["slogan"])}</span><span class="bk-br r" aria-hidden="true">}}</span></p>
         <div class="pf-cta"><a class="pf-btn lime" href="#contact"><span>ติดต่อบริษัท</span>{AR}</a><a class="pf-btn" href="#works"><span>ดูผลงาน</span></a></div>
       </div>
-      <figure class="pf-cover"><img src="{d["cover"]["src"]}" alt="{e(d["cover"]["alt"])}"{pos}></figure>
+      <figure class="pf-cover">{photo("cover", "cover", d["cover"]["src"], d["cover"]["alt"], pos)}</figure>
     </section>
 
     <section class="pf-about" aria-labelledby="pf-h-ab">
-      <figure data-rv><img src="{a["photo"]["src"]}" alt="{e(a["photo"]["alt"])}" loading="lazy"><figcaption><small>ก่อตั้ง</small><b>{a["founded"]}</b></figcaption></figure>
+      <figure data-rv>{photo("about", "about", a["photo"]["src"], a["photo"]["alt"])}<figcaption><small>ก่อตั้ง</small><b>{a["founded"]}</b></figcaption></figure>
       <div>{head("ABOUT US", "เกี่ยวกับเรา", "pf-h-ab")}<p class="pf-lead" data-rv>{e(a["text"])}</p>{stats}</div>
     </section>
 
