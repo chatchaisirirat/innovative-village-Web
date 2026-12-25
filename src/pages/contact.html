@@ -1,62 +1,75 @@
-<!--{"title": "ติดต่อเรา — Visit the Village | Innovative Village", "active": "contact", "script": "contact.js"}-->
+<!--{"title": "ติดต่อเรา — Visit the Village | Innovative Village", "active": "contact", "css": "booking.css,contact.css", "script": "contact.js", "fonts": "https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"}-->
 
-<div class="container" style="padding-top:64px;padding-bottom:96px;display:flex;flex-direction:column;gap:40px">
+<div class="bk ct" id="ct" data-own-reveal>
+  <div class="bk-wrap">
+    <header class="bk-head">
+      <p class="bk-eb ct-eb"><i class="bk-ebl" aria-hidden="true"></i><span>CONTACT</span></p>
+      <h1 class="bk-h1 ct-h1"><span class="bk-m"><span>VISIT THE</span></span> <span class="bk-m"><span class="bk-acc">VILLAGE</span></span></h1>
+      <p class="bk-sub"><span class="bk-br" aria-hidden="true">{</span><span class="bk-subt">ติดต่อเรา และนัดชมพื้นที่</span><span class="bk-br r" aria-hidden="true">}</span></p>
+    </header>
 
-  <div class="head" style="gap:16px">
-    <p class="eyebrow">CONTACT</p>
-    <h1 class="h1">VISIT THE VILLAGE</h1>
-    <p class="sub lg">{ ติดต่อเรา และนัดชมพื้นที่ }</p>
-  </div>
-
-  <div class="contact-wrap">
-    <div class="contact-info">
-      <div class="ph map-ph" role="img" aria-label="แผนที่ Innovative Village (ฝัง Google Maps ภายหลัง)">
-        <svg width="40" height="48" viewBox="0 0 40 48" fill="none" aria-hidden="true"><path d="M20 46s16-16 16-28A16 16 0 0 0 4 18c0 12 16 28 16 28z" fill="#bcd732" stroke="#35363a" stroke-width="2"></path><circle cx="20" cy="18" r="6" fill="#35363a"></circle></svg>
-        <span>[แผนที่ Google Maps]</span>
-      </div>
-      <a class="btn btn-dark btn-md" href="https://maps.app.goo.gl/pAtN5U9M9Ka26G7o9" target="_blank" rel="noopener" style="align-self:flex-start">เปิดเส้นทางใน Google Maps</a>
-      <dl class="contact-dl">
-        <dt>ที่อยู่</dt><dd>58/4 หมู่ 7 ถ.สมโภชเชียงใหม่ 700 ปี ต.ป่าแดด อ.เมือง จ.เชียงใหม่ 50100</dd>
-        <dt>โทร</dt><dd><a href="tel:0947500500">094-750-0500</a></dd>
-        <dt>อีเมล</dt><dd><a href="mailto:info@innovativevillage.com">info@innovativevillage.com</a></dd>
-        <dt>Facebook</dt><dd><a href="https://facebook.com/InnovativeVillageCNX" target="_blank" rel="noopener">InnovativeVillageCNX</a></dd>
-        <dt>LINE</dt><dd><a href="https://lin.ee/QlYCKjI" target="_blank" rel="noopener">LINE Official</a></dd>
-        <dt>เวลาทำการ</dt><dd>[วัน / เวลาทำการ]</dd>
-      </dl>
-    </div>
-
-    <div style="flex:1 1 480px;min-width:0" aria-live="polite">
-      <form class="contact-form" id="contact-form" novalidate>
-        <h2>นัดชมพื้นที่ / สอบถาม</h2>
-        <div class="form-grid">
-          <label class="field">ชื่อ-นามสกุล <input type="text" name="name" autocomplete="name" required><span class="err"></span></label>
-          <label class="field">เบอร์โทร <input type="tel" name="phone" autocomplete="tel" inputmode="tel" pattern="[0-9+\-\s]{9,15}" required><span class="err"></span></label>
-          <label class="field">อีเมล <input type="email" name="email" autocomplete="email"><span class="err"></span></label>
-          <label class="field">สนใจเรื่อง
-            <select name="topic" id="topic">
-              <option value="office">Office for Rent</option>
-              <option value="meeting">Meeting Room</option>
-              <option value="cowork">Cowork</option>
-              <option value="partner">ร่วมเป็น Partner</option>
-              <option value="intern">ฝึกงาน</option>
-              <option value="other">อื่นๆ</option>
-            </select>
-          </label>
-          <label class="field">วันที่สะดวกเข้าชม <input type="date" name="date" id="visit-date"></label>
-          <label class="field">ช่วงเวลา <select name="slot"><option>ช่วงเช้า</option><option>ช่วงบ่าย</option></select></label>
+    <div class="ct-grid">
+      <section class="ct-card ct-left" aria-label="แผนที่และข้อมูลการติดต่อ">
+        <a class="ct-mpill" href="https://maps.app.goo.gl/pAtN5U9M9Ka26G7o9" target="_blank" rel="noopener"><svg class="ct-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.6 7-11.5a7 7 0 1 0-14 0C5 14.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span>แผนที่ Google Maps</span><svg class="ct-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
+        <div class="ct-map" id="ct-map">
+          <svg class="ct-facet" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#ECEEEA" d="M0 0h600v340H0z"/><path fill="#E4E7E1" d="M0 0h210l-70 190L0 250z"/><path fill="#F2F4F0" d="M210 0h180l-30 140-220 50z"/><path fill="#E7EAE4" d="M390 0h210v150l-240-10z"/><path fill="#E1E5DD" d="M600 150v190H420l-60-200z"/><path fill="#EFF1EC" d="M140 190l220-50 60 200H90z"/><path fill="#E5E8E1" d="M0 250l140-60-50 150H0z"/></svg>
+          <div class="ct-mlive" id="ct-mlive"></div>
+          <span class="ct-pin" aria-hidden="true"><i class="ct-ring"></i><i class="ct-ring r2"></i><svg viewBox="0 0 40 50"><path d="M20 47s16-16.500 16-28.500A16 16 0 0 0 4 18.500C4 30.500 20 47 20 47z"/><circle cx="20" cy="18.500" r="6"/></svg></span>
+          <p class="ct-mlab"><b>Innovative Village</b><span>ต.ป่าแดด อ.เมือง จ.เชียงใหม่</span></p>
+          <button type="button" class="ct-mcover" tabindex="-1" aria-hidden="true" data-map-open><span>แตะเพื่อดูแผนที่</span></button>
+          <button type="button" class="ct-fs" aria-label="ขยายแผนที่เต็มจอ" data-map-open><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M9 4H4v5"/><path class="b" d="M15 4h5v5"/><path class="c" d="M20 15v5h-5"/><path class="d" d="M4 15v5h5"/></svg></button>
         </div>
-        <label class="field">ข้อความ <textarea name="message" rows="4"></textarea></label>
-        <p class="form-note">ทีม IV จะได้รับแจ้งทาง LINE และ Email ทันที และติดต่อกลับภายใน [ระยะเวลา]</p>
-        <button class="btn btn-lime" type="submit" style="align-self:flex-start;padding:0 32px">ส่งข้อความ</button>
-      </form>
+        <h2 class="ct-h2">ข้อมูลการติดต่อ</h2>
+        <ul class="ct-rows">
+          <li class="ct-row ct-r-pin" style="--r: 0"><span class="ct-ci" aria-hidden="true"><svg class="ct-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.6 7-11.5a7 7 0 1 0-14 0C5 14.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span><span class="ct-l">ที่อยู่</span><span class="ct-v">58/4 หมู่ 7 ถ.สมโภชเชียงใหม่ 700 ปี ต.ป่าแดด อ.เมือง จ.เชียงใหม่ 50100</span></li>
+          <li class="ct-row ct-r-tel" style="--r: 1"><span class="ct-ci" aria-hidden="true"><svg class="ct-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5l3 .5 1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5.5 3c0 1-1 2-2 2C10 19.5 4.5 14 4.5 6c0-1 1-2.5 2-2.5z"/></svg></span><span class="ct-l">โทร</span><a class="ct-v" href="tel:0947500500" data-copy="094-750-0500">094-750-0500</a></li>
+          <li class="ct-row ct-r-mail" style="--r: 2"><span class="ct-ci" aria-hidden="true"><svg class="ct-ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path class="ct-flap" d="M3.5 7l8.5 6.5L20.5 7"/></svg></span><span class="ct-l">อีเมล</span><a class="ct-v" href="mailto:info@innovativevillage.com" data-copy="info@innovativevillage.com">info@innovativevillage.com</a></li>
+          <li class="ct-row ct-r-soc" style="--r: 3"><span class="ct-ci" aria-hidden="true"><svg class="ct-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h2.8l.5-3.3H14V7.8c0-1 .4-1.7 1.8-1.7h1.6V3.2C17 3.1 16.200 3 15.200 3 12.700 3 11 4.500 11 7.300v2.400H8.200V13H11v8"/></svg></span><span class="ct-l">Facebook</span><a class="ct-v" href="https://facebook.com/InnovativeVillageCNX" target="_blank" rel="noopener">InnovativeVillageCNX</a></li>
+          <li class="ct-row ct-r-soc" style="--r: 4"><span class="ct-ci" aria-hidden="true"><svg class="ct-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7 4 3 7.2 3 11.2c0 3.5 3.1 6.5 7.4 7.1l-.4 2.4c-.1.5.4.8.8.5l3.300-2.600C18.400 17.800 21 14.800 21 11.200 21 7.200 17 4 12 4z"/><path d="M8 9.500v3.500h1.800M12 9.500v3.500M14.200 13V9.500l2.300 3.500V9.500"/></svg></span><span class="ct-l">LINE</span><a class="ct-v" href="https://lin.ee/QlYCKjI" target="_blank" rel="noopener">LINE Official</a></li>
+          <li class="ct-row ct-r-clk" style="--r: 5"><span class="ct-ci" aria-hidden="true"><svg class="ct-ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path class="ct-hand" d="M12 7.500V12"/><path d="M12 12l3 2"/></svg></span><span class="ct-l">เวลาทำการ</span><a class="ct-v" href="tel:0947500500" data-copy="094-750-0500">สอบถามทีมงานก่อนเข้าชม</a></li>
+        </ul>
+        <svg class="ct-wave" viewBox="0 0 560 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C120 70 200 110 310 80S480 20 560 10V120z" fill="rgba(212,232,106,.32)"/><path d="M330 120C410 70 480 50 560 52V120z" fill="rgba(188,215,50,.38)"/></svg>
+      </section>
 
-      <div class="success" id="contact-done" hidden tabindex="-1">
-        <svg width="56" height="40" viewBox="0 0 56 40" fill="none" aria-hidden="true"><path d="M3 38 L9 14 L28 3 L47 14 L53 38" stroke="#bcd732" stroke-width="6"></path></svg>
-        <h2>ส่งข้อความแล้ว</h2>
-        <p>ทีม IV ได้รับแจ้งทาง LINE และ Email แล้ว และจะติดต่อกลับภายใน [ระยะเวลา]</p>
-        <p class="meta" id="contact-ref"></p>
-        <button class="btn btn-ghost-lime" type="button" id="contact-again" style="align-self:flex-start">ส่งข้อความใหม่</button>
-      </div>
+      <section class="ct-card ct-right" aria-labelledby="ct-fh">
+        <div id="ct-formbox">
+          <header class="ct-fhd">
+            <span class="ct-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path class="ct-flap" d="M3.500 7l8.500 6.500L20.500 7"/></svg></span>
+            <div><h2 id="ct-fh"><span>นัดชมพื้นที่ / สอบถาม</span><i class="ct-rule" aria-hidden="true"></i></h2><p>กรอกข้อมูลของคุณ แล้วเราจะติดต่อกลับโดยเร็วที่สุด</p></div>
+          </header>
+          <form class="ct-form" id="ct-form" novalidate>
+            <div class="ct-f" data-f="name" style="--c: 0"><div class="ct-fx"><svg class="ct-ic ct-fi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.800-6.500 7.500-6.500s6.700 2.500 7.500 6.500"/></svg><input id="c-name" name="name" type="text" placeholder=" " autocomplete="name" required aria-required="true" aria-describedby="ce-name"><label for="c-name">ชื่อ-นามสกุล <b class="ct-req" aria-hidden="true">*</b></label><span class="ct-ok" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg></span></div><p class="ct-err" id="ce-name" aria-live="polite"></p></div>
+            <div class="ct-f" data-f="phone" style="--c: 1"><div class="ct-fx"><svg class="ct-ic ct-fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5l3 .5 1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5.5 3c0 1-1 2-2 2C10 19.5 4.5 14 4.5 6c0-1 1-2.5 2-2.5z"/></svg><input id="c-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" maxlength="12" aria-describedby="ce-phone"><label for="c-phone">เบอร์โทร</label><span class="ct-ok" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg></span></div><p class="ct-err" id="ce-phone" aria-live="polite"></p></div>
+            <div class="ct-f" data-f="email" style="--c: 2"><div class="ct-fx"><svg class="ct-ic ct-fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path class="ct-flap" d="M3.5 7l8.5 6.5L20.5 7"/></svg><input id="c-email" name="email" type="email" placeholder=" " autocomplete="email" inputmode="email" aria-describedby="ce-email"><label for="c-email">อีเมล</label><span class="ct-ok" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg></span></div><p class="ct-err" id="ce-email" aria-live="polite"></p></div>
+            <div class="ct-f ct-sel" data-f="topic" style="--c: 3"><div class="ct-fx has"><svg class="ct-ic ct-fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500V12l8.500 8.500 7.500-7.500L11.500 4.500H5A1 1 0 0 0 4 5.500z"/><circle cx="8.300" cy="8.800" r="1.300"/></svg><button type="button" class="ct-btn" id="c-topic" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cl-topic cv-topic"><span id="cv-topic" class="ct-val">Office for Rent</span><svg class="ct-car" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><span class="ct-flab" id="cl-topic">สนใจเรื่อง</span><input type="hidden" name="topic" value="office"></div><div class="ct-pop" id="cp-topic" hidden></div></div>
+            <div class="ct-f ct-sel" data-f="date" style="--c: 4"><div class="ct-fx has"><svg class="ct-ic ct-fi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4M8 14h2M12 14h2M16 14h0M8 17h2"/></svg><button type="button" class="ct-btn" id="c-date" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="cl-date cv-date"><span id="cv-date" class="ct-val empty">เลือกวันที่</span><svg class="ct-car" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><span class="ct-flab" id="cl-date">วันที่สะดวกเข้าชม</span><input type="hidden" name="date" value=""></div><div class="ct-pop" id="cp-date" hidden></div><p class="ct-help" id="ch-date" aria-live="polite"></p></div>
+            <div class="ct-f ct-sel" data-f="slot" style="--c: 5"><div class="ct-fx has"><svg class="ct-ic ct-fi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path class="ct-hand" d="M12 7.500V12"/><path d="M12 12l3 2"/></svg><button type="button" class="ct-btn" id="c-slot" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cl-slot cv-slot"><span id="cv-slot" class="ct-val">ช่วงเช้า 09:00–12:00</span><svg class="ct-car" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><span class="ct-flab" id="cl-slot">ช่วงเวลา</span><input type="hidden" name="slot" value="morning"></div><div class="ct-pop" id="cp-slot" hidden></div></div>
+            <div class="ct-f ct-wide" data-f="message" style="--c: 6"><div class="ct-fx ct-area"><svg class="ct-ic ct-fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 4h13A1.500 1.500 0 0 1 20 5.500v9a1.500 1.500 0 0 1-1.500 1.500H10l-4.500 4v-4A1.500 1.500 0 0 1 4 14.500v-9A1.500 1.500 0 0 1 5.500 4z"/><path d="M8 10h0M12 10h0M16 10h0"/></svg><textarea id="c-message" name="message" rows="3" maxlength="500" placeholder=" " aria-describedby="ct-cnt"></textarea><label for="c-message">ข้อความ</label><span class="bk-cnt" id="ct-cnt">0/500</span></div></div>
+            <div class="ct-hp" aria-hidden="true"><label>เว็บไซต์ <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <div class="ct-wide ct-cbox" data-f="consent"><label class="bk-cons"><input type="checkbox" id="c-consent" name="consent" aria-required="true" aria-describedby="ce-consent ct-note"><span class="bk-cbox" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.5L12 5.5"/></svg></span><span>ยินยอมให้ <b class="bk-iv">Innovative Village</b> ใช้ข้อมูลนี้เพื่อติดต่อกลับ <b class="ct-req">*</b></span></label>
+              <p class="ct-note" id="ct-note">ทีม IV จะได้รับแจ้งทาง LINE และ Email และติดต่อกลับโดยเร็วที่สุด</p><p class="ct-err" id="ce-consent" aria-live="polite"></p></div>
+            <p class="ct-banner ct-wide" id="ct-banner" role="alert" hidden></p>
+            <div class="ct-acts ct-wide">
+              <button type="submit" class="ct-send" id="ct-send" aria-disabled="true"><svg class="ct-plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.500 2.500L2.500 10.300l6.300 2.600L18 6l-7 8v6.500l3.300-4.300 4 1.700z"/></svg><span>ส่งข้อความ</span><i class="ct-spin" aria-hidden="true"></i><svg class="ct-sok" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.500l4 4 8-9"/></svg></button>
+              <div class="ct-rwrap"><button type="button" class="ct-reset" id="ct-reset" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8.500A8 8 0 1 0 20 13"/><path d="M20 4v5h-5"/></svg><span>ล้างข้อมูล</span></button>
+                <div class="ct-conf" id="ct-conf" role="dialog" aria-label="ยืนยันการล้างข้อมูล" hidden><p>ล้างข้อมูลทั้งหมด?</p><div><button type="button" data-no>ยกเลิก</button><button type="button" class="y" data-yes>ล้างข้อมูล</button></div></div></div>
+            </div>
+          </form>
+        </div>
+        <div class="ct-done" id="ct-done" hidden tabindex="-1">
+          <div class="bk-burst" id="ct-burst" aria-hidden="true"></div>
+          <span class="bk-bigok" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 25l7 7 14-15"/></svg></span>
+          <h2>ส่งข้อความเรียบร้อย</h2><p>ทีมงานจะติดต่อกลับโดยเร็วที่สุด</p><p class="ct-ref">หมายเลขเรื่อง <b id="ct-ref"></b></p>
+          <dl id="ct-sum"></dl>
+          <div class="ct-dbtn"><button type="button" class="ct-reset" id="ct-again">ส่งข้อความใหม่</button><a class="ct-send" href="digital-twin.html"><span>ดูพื้นที่ใน Digital Twin</span></a></div>
+        </div>
+      </section>
     </div>
   </div>
+  <svg class="ct-lf ct-lf1" viewBox="0 0 200 200" aria-hidden="true"><path d="M10 190C20 90 90 20 190 10 170 110 110 180 10 190z" fill="#BCD732"/><path d="M14 186C70 130 120 70 186 14" stroke="#7E9A12" stroke-width="3" fill="none"/></svg><svg class="ct-lf ct-lf2" viewBox="0 0 200 200" aria-hidden="true"><path d="M10 190C20 90 90 20 190 10 170 110 110 180 10 190z" fill="#BCD732"/><path d="M14 186C70 130 120 70 186 14" stroke="#7E9A12" stroke-width="3" fill="none"/></svg>
+  <nav class="ct-quick" aria-label="ติดต่อด่วน"><a href="tel:0947500500"><svg class="ct-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5l3 .5 1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5.5 3c0 1-1 2-2 2C10 19.5 4.5 14 4.5 6c0-1 1-2.5 2-2.5z"/></svg>โทร</a><a href="https://lin.ee/QlYCKjI" target="_blank" rel="noopener"><svg class="ct-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7 4 3 7.2 3 11.2c0 3.5 3.1 6.5 7.4 7.1l-.4 2.4c-.1.5.4.8.8.5l3.300-2.600C18.400 17.800 21 14.800 21 11.200 21 7.200 17 4 12 4z"/><path d="M8 9.500v3.500h1.800M12 9.500v3.500M14.200 13V9.500l2.300 3.500V9.500"/></svg>LINE</a><a href="https://maps.app.goo.gl/pAtN5U9M9Ka26G7o9" target="_blank" rel="noopener"><svg class="ct-ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.6 7-11.5a7 7 0 1 0-14 0C5 14.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>นำทาง</a></nav>
+  <dialog class="ct-dlg" id="ct-dlg" aria-label="แผนที่ Innovative Village"><div class="ct-dmap" id="ct-dmap"><svg class="ct-facet" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#ECEEEA" d="M0 0h600v340H0z"/><path fill="#E4E7E1" d="M0 0h210l-70 190L0 250z"/><path fill="#F2F4F0" d="M210 0h180l-30 140-220 50z"/><path fill="#E7EAE4" d="M390 0h210v150l-240-10z"/><path fill="#E1E5DD" d="M600 150v190H420l-60-200z"/><path fill="#EFF1EC" d="M140 190l220-50 60 200H90z"/><path fill="#E5E8E1" d="M0 250l140-60-50 150H0z"/></svg><span class="ct-pin" aria-hidden="true"><i class="ct-ring"></i><i class="ct-ring r2"></i><svg viewBox="0 0 40 50"><path d="M20 47s16-16.500 16-28.500A16 16 0 0 0 4 18.500C4 30.500 20 47 20 47z"/><circle cx="20" cy="18.500" r="6"/></svg></span></div>
+    <div class="ct-dbar"><p><b>Innovative Village</b><span id="ct-addr">58/4 หมู่ 7 ถ.สมโภชเชียงใหม่ 700 ปี ต.ป่าแดด อ.เมือง จ.เชียงใหม่ 50100</span></p><div><button type="button" class="ct-reset" id="ct-copy">คัดลอกที่อยู่</button><a class="ct-send" href="https://maps.app.goo.gl/pAtN5U9M9Ka26G7o9" target="_blank" rel="noopener"><span>เปิดเส้นทาง</span></a></div></div>
+    <button type="button" class="ct-dx" id="ct-dx" aria-label="ปิดแผนที่"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></dialog>
+  <p class="bk-toast" id="ct-toast" role="status" aria-live="polite"></p>
 </div>

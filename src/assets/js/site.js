@@ -148,8 +148,8 @@
     writeStore('iv_requests', all);
     if (!ENDPOINT) return Promise.resolve(record);
     return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(record) })
-      .then(function () { return record; })
-      .catch(function () { return record; });
+      .then(function (res) { if (!res.ok) record.failed = true; return record; })
+      .catch(function () { record.failed = true; return record; });
   }
 
   /* ---------- form validation ---------- */
