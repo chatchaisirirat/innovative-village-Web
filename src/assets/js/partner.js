@@ -21,7 +21,7 @@
     cards.forEach(function (c) { if (!c.hidden) old.set(c, c.getBoundingClientRect()); });
     var match = cards.filter(function (c) { var d = D[c.id]; return (kind === 'all' || c.dataset.g.split(' ').indexOf(kind) >= 0) && (!w || (d.n + ' ' + d.d + ' ' + d.s.join(' ')).toLowerCase().indexOf(w) >= 0); });
     var cut = small.matches && plain && !open;
-    cards.forEach(function (c) { var on = match.indexOf(c) >= 0 && (!cut || n < FEW); if (on) n++; c.hidden = !on; mark(c.querySelector('h3'), D[c.id].n, w); mark(c.querySelector('.pt-d'), D[c.id].d, w); });
+    cards.forEach(function (c) { var on = match.indexOf(c) >= 0 && (!cut || n < FEW); if (on) n++; c.hidden = !on; mark(c.querySelector('.pt-nm'), D[c.id].n, w); mark(c.querySelector('.pt-d'), D[c.id].d, w); });
     $('pt-empty').hidden = n > 0; var rest = match.length - n; $('pt-more').hidden = !rest; $('pt-more').textContent = 'ดูอีก ' + rest + ' บริษัท';
     var up = open; pill.classList.toggle('up', up); pill.firstElementChild.textContent = up ? 'ย่อ' : 'ดูทั้งหมด'; pill.setAttribute('aria-expanded', String(up)); $('pt-tools').hidden = !up;
     if (quiet) return; $('pt-live').textContent = 'แสดง ' + n + ' จาก ' + cards.length + ' บริษัท';
