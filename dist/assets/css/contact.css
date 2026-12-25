@@ -188,3 +188,14 @@ a.ct-v:focus-visible{outline:none}.ct-row:focus-within{outline:2px solid var(--l
 @media (min-width:1061px){.ct-row{min-height:54px}.ct-area textarea{min-height:200px}.ct-form{gap:22px 20px}}
 .ct:has(.ct-f.open) .ct-quick{display:none}
 @media (min-width:1061px){.ct-done{min-height:100%}}
+/* real map: drawn from OpenStreetMap, centred on 18.745504, 98.98051; Google embed covers it where frames are allowed */
+.ct-map .ct-facet{inset:auto;left:50%;top:50%;width:920px;max-width:none;height:auto;aspect-ratio:4/3;margin:-345px 0 0 -460px}
+.ct-dmap .ct-facet{object-fit:cover}
+.ct-map .ct-pin,.ct-dmap .ct-pin{top:50%}
+.ct-mlab{top:calc(50% + 6px);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 0 6px #fff}
+.ct-osm{position:absolute;right:8px;bottom:6px;z-index:4;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.82);font:500 10.5px/1.5 'Noto Sans Thai',sans-serif;color:#5C645A;text-decoration:none}.ct-osm:hover{text-decoration:underline;color:var(--ink)}
+.ct-dmap .ct-osm{z-index:2}
+.ct-mlive iframe{top:0;height:100%;filter:none;pointer-events:auto}
+.ct-map.live .ct-mlive{z-index:1}.ct-map.live :is(.ct-pin,.ct-osm){display:none}
+@media (min-width:641px){.ct-map.live .ct-mcover{display:none}}
+@media (max-width:640px){.ct-mcover{justify-content:flex-start;padding:0 0 10px 10px}}
