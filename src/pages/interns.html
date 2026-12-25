@@ -1,4 +1,4 @@
-<!--{"title": "ฝึกงาน — Grow with the Village | Innovative Village", "active": "interns", "script": "interns.js"}-->
+<!--{"title": "ฝึกงาน — Grow with the Village | Innovative Village", "active": "interns", "css": "booking.css,interns.css", "script": "interns.js", "fonts": "https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap"}-->
 
 <section style="padding:64px 0 56px">
   <div class="container head-row" style="gap:24px 48px">
@@ -43,52 +43,41 @@
   </div>
 </section>
 
-<section id="apply" class="bg-light" style="padding:80px 0">
-  <div class="container apply-wrap">
-    <div class="apply-copy">
-      <h2>APPLY</h2>
-      <p>{ สมัครฝึกงาน }</p>
-      <p class="s">หลังส่งข้อมูล ระบบจะพาไปทำแบบสอบถามวัดลอจิกต่อทันที</p>
+<section id="apply" class="bk ap rh" aria-labelledby="ap-h">
+  <div class="ap-wrap">
+    <div class="ap-l">
+      <p class="ap-eb"><i aria-hidden="true"></i><span>APPLY</span></p>
+      <h2 class="ap-h" id="ap-h"><span><span>APPLY</span></span></h2>
+      <p class="ap-th"><span aria-hidden="true">{</span> <b>สมัครฝึกงาน</b> <span class="r" aria-hidden="true">}</span></p>
+      <p class="ap-de">หลังส่งข้อมูล ระบบจะพาไปทำแบบสอบถามวัดลอจิกต่อทันที</p>
+      <ol class="ap-list" aria-hidden="true"><li data-s="1" class=on><i class=ap-ind></i><span class="ap-n"><em>01</em><svg viewBox="0 0 16 16"><path d="M3.500 8.500l3 3L12.500 5"/></svg></span><span class="ap-t">กรอกข้อมูล</span></li><li data-s="2"><span class="ap-n"><em>02</em><svg viewBox="0 0 16 16"><path d="M3.500 8.500l3 3L12.500 5"/></svg></span><span class="ap-t">แบบสอบถามวัดลอจิก</span></li><li data-s="3"><span class="ap-n"><em>03</em><svg viewBox="0 0 16 16"><path d="M3.500 8.500l3 3L12.500 5"/></svg></span><span class="ap-t">ส่งให้ทีมบริหาร</span></li></ol>
     </div>
-
-    <div class="apply-card" aria-live="polite">
-      <div class="mini-steps th" id="mini-steps" aria-hidden="true">
-        <span data-s="1">01 กรอกข้อมูล</span><span data-s="2">02 แบบสอบถามวัดลอจิก</span><span data-s="3">03 ส่งให้ทีมบริหาร</span>
-      </div>
-
-      <!-- STEP 1: FORM -->
-      <form class="apply-form" id="intern-form" novalidate>
-        <label class="field">ชื่อ-นามสกุล <input type="text" name="name" autocomplete="name" required><span class="err"></span></label>
-        <label class="field">อีเมล <input type="email" name="email" autocomplete="email" required><span class="err"></span></label>
-        <label class="field">มหาวิทยาลัย <input type="text" name="university" required><span class="err"></span></label>
-        <label class="field">สาขา / ชั้นปี <input type="text" name="major"><span class="err"></span></label>
-        <label class="field">เริ่มฝึกงาน <input type="date" name="start" id="d-start" required><span class="err"></span></label>
-        <label class="field">สิ้นสุด <input type="date" name="end" id="d-end" required><span class="err"></span></label>
-        <label class="field">ทีมที่สนใจ <select name="team"><option>ยังไม่แน่ใจ</option><option>[ทีม / บริษัทใน Village]</option></select></label>
-        <label class="field">ลิงก์ผลงาน / Portfolio <input type="url" name="portfolio" placeholder="https://"><span class="err"></span></label>
-        <div class="full" style="display:flex;justify-content:flex-end">
-          <button class="btn btn-dark" type="submit" style="padding:0 32px">ถัดไป: แบบสอบถามวัดลอจิก</button>
+    <div class="ap-card" id="ap-card">
+      <ol class="ap-pills"><li data-s="1" class=on aria-current=step><i class=ap-ind></i><span class="ap-n"><em>01</em><svg viewBox="0 0 16 16"><path d="M3.500 8.500l3 3L12.500 5"/></svg></span><span class="ap-t">กรอกข้อมูล</span></li><li data-s="2"><span class="ap-n"><em>02</em><svg viewBox="0 0 16 16"><path d="M3.500 8.500l3 3L12.500 5"/></svg></span><span class="ap-t">แบบสอบถามวัดลอจิก</span></li><li data-s="3"><span class="ap-n"><em>03</em><svg viewBox="0 0 16 16"><path d="M3.500 8.500l3 3L12.500 5"/></svg></span><span class="ap-t">ส่งให้ทีมบริหาร</span></li></ol>
+      <div class="ap-stage" id="ap-stage">
+      <form class="ap-form" id="intern-form" data-p="1" novalidate>
+        <div class="ap-grid">
+          <div class="ap-f" data-f="name" style="--i:0"><label class="ap-lb" for="a-name">ชื่อ-นามสกุล <b class="ap-rq" aria-hidden="true">*</b></label><div class="ap-rw"><span class="ap-bg" aria-hidden="true"><svg class="ap-si" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.800"/><path d="M2.500 21.500v-2a6 6 0 0 1 6-6h7a6 6 0 0 1 6 6v2a.500.500 0 0 1-.500.500H3a.500.500 0 0 1-.500-.500z"/></svg><i class="ap-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.500l2.600 2.500L12 5.500"/></svg></i></span><input class="ap-in" id="a-name" name="name" type="text" autocomplete="name" required aria-required=true aria-describedby="ae-name"></div><p class="ap-er" id="ae-name" aria-live="polite"></p></div>
+          <div class="ap-f" data-f="email" style="--i:1"><label class="ap-lb" for="a-email">อีเมล <b class="ap-rq" aria-hidden="true">*</b></label><div class="ap-rw"><span class="ap-bg" aria-hidden="true"><svg class="ap-si" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 4h17A2 2 0 0 1 22.500 6v.600L12 13.800 1.500 6.600V6a2 2 0 0 1 2-2z"/><path d="M1.500 9l9.900 6.700a1 1 0 0 0 1.200 0L22.500 9v9a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2z"/></svg><i class="ap-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.500l2.600 2.500L12 5.500"/></svg></i></span><input class="ap-in" id="a-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-required=true aria-describedby="ae-email"></div><p class="ap-er" id="ae-email" aria-live="polite"></p></div>
+          <div class="ap-f" data-f="university" style="--i:2"><label class="ap-lb" for="a-university">มหาวิทยาลัย <b class="ap-rq" aria-hidden="true">*</b></label><div class="ap-rw"><span class="ap-bg" aria-hidden="true"><svg class="ap-si" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L.500 9 12 14.500 23.500 9z"/><path d="M5.500 13v4.300c0 1.500 3 3.200 6.500 3.200s6.500-1.700 6.500-3.200V13L12 16.200z"/><path d="M2 10.200h1.600v7.300H2z"/></svg><i class="ap-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.500l2.600 2.500L12 5.500"/></svg></i></span><input class="ap-in" id="a-university" name="university" type="text" autocomplete="organization" required aria-required=true aria-describedby="ae-university"></div><p class="ap-er" id="ae-university" aria-live="polite"></p></div>
+          <div class="ap-f" data-f="major" style="--i:3"><label class="ap-lb" for="a-major">สาขา / ชั้นปี <small>(ไม่บังคับ)</small></label><div class="ap-rw"><span class="ap-bg" aria-hidden="true"><svg class="ap-si" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500L1.500 7 12 12.500 22.500 7z"/><path d="M4.300 10.500L1.500 12 12 17.500 22.500 12l-2.800-1.500L12 14.600z"/><path d="M4.300 15.500L1.500 17 12 22.500 22.500 17l-2.800-1.500L12 19.600z"/></svg><i class="ap-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.500l2.600 2.500L12 5.500"/></svg></i></span><input class="ap-in" id="a-major" name="major" type="text" aria-describedby="ae-major"></div><p class="ap-er" id="ae-major" aria-live="polite"></p></div>
+          <div class="ap-f" data-f="start" style="--i:4"><span class="ap-lb" id="al-start">เริ่มฝึกงาน <b class="ap-rq" aria-hidden="true">*</b></span><div class="ap-rw"><span class="ap-bg" aria-hidden="true"><svg class="ap-si" viewBox="0 0 24 24" aria-hidden="true"><g class="ap-page"><path fill-rule="evenodd" d="M7 1.500a1 1 0 0 1 1 1V4h8V2.500a1 1 0 1 1 2 0V4h1.500a2.500 2.500 0 0 1 2.500 2.500v13a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 19.500v-13A2.500 2.500 0 0 1 4.500 4H6V2.500a1 1 0 0 1 1-1zM4.500 9.500v9.500h15V9.500z"/><path d="M6.500 11.200h2.800v2.600H6.500zM10.600 11.200h2.800v2.600h-2.800zM14.700 11.200h2.800v2.600h-2.800zM6.500 15h2.800v2.600H6.500zM10.600 15h2.800v2.600h-2.800z"/></g></svg><i class="ap-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.500l2.600 2.500L12 5.500"/></svg></i></span><button type="button" class="ap-in ap-btn" id="a-start" aria-haspopup="dialog" aria-expanded="false" aria-controls="ap-start" aria-labelledby="al-start av-start" aria-describedby="ae-start"><span class="ap-v empty" id="av-start">เลือกวันที่</span><svg class="ap-ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16V20H4zM4 10h16M8 4v4M16 4v4"/></svg></button><input type="hidden" name="start" value=""><div class="ap-pop date" id="ap-start" hidden></div></div><p class="ap-er" id="ae-start" aria-live="polite"></p></div>
+          <div class="ap-f" data-f="end" style="--i:5"><span class="ap-lb" id="al-end">สิ้นสุด <b class="ap-rq" aria-hidden="true">*</b></span><div class="ap-rw"><span class="ap-bg" aria-hidden="true"><svg class="ap-si" viewBox="0 0 24 24" aria-hidden="true"><g class="ap-page"><path fill-rule="evenodd" d="M7 1.500a1 1 0 0 1 1 1V4h8V2.500a1 1 0 1 1 2 0V4h1.500a2.500 2.500 0 0 1 2.500 2.500v13a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 19.500v-13A2.500 2.500 0 0 1 4.500 4H6V2.500a1 1 0 0 1 1-1zM4.500 9.500v9.500h15V9.500z"/><path d="M6.500 11.200h2.800v2.600H6.500zM10.600 11.200h2.800v2.600h-2.800zM14.700 11.200h2.800v2.600h-2.800zM6.500 15h2.800v2.600H6.500zM10.600 15h2.800v2.600h-2.800z"/></g></svg><i class="ap-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.500l2.600 2.500L12 5.500"/></svg></i></span><button type="button" class="ap-in ap-btn" id="a-end" aria-haspopup="dialog" aria-expanded="false" aria-controls="ap-end" aria-labelledby="al-end av-end" aria-describedby="ae-end"><span class="ap-v empty" id="av-end">เลือกวันที่</span><svg class="ap-ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16V20H4zM4 10h16M8 4v4M16 4v4"/></svg></button><input type="hidden" name="end" value=""><div class="ap-pop date" id="ap-end" hidden></div></div><p class="ap-er" id="ae-end" aria-live="polite"></p></div>
+          <p class="ap-dur" id="ap-dur" aria-live="polite" hidden></p>
+          <div class="ap-f" data-f="team" style="--i:6"><span class="ap-lb" id="al-team">ทีมที่สนใจ</span><div class="ap-rw"><span class="ap-bg" aria-hidden="true"><svg class="ap-si" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1.500 4v6.300c0 .600.200 1.100.600 1.500l7.900 7.900a2 2 0 0 0 2.800 0l6-6a2 2 0 0 0 0-2.800L10.900 3.100a2 2 0 0 0-1.500-.600H3A1.500 1.500 0 0 0 1.500 4zM6 8.700a1.700 1.700 0 1 1 0-3.400 1.700 1.700 0 0 1 0 3.400z"/><path d="M13.800 3.500l7.900 7.900a2.700 2.700 0 0 1 0 3.800l-6 6-1.200-1.200 5.900-5.900a1.200 1.200 0 0 0 0-1.700L12.600 4.700z"/></svg><i class="ap-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.500l2.600 2.500L12 5.500"/></svg></i></span><button type="button" class="ap-in ap-btn" id="a-team" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ap-team" aria-labelledby="al-team av-team" aria-describedby="ae-team"><span class="ap-v" id="av-team">ยังไม่แน่ใจ</span><svg class="ap-ri car" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><input type="hidden" name="team" value="ยังไม่แน่ใจ"><div class="ap-pop list" id="ap-team" hidden></div></div><p class="ap-er" id="ae-team" aria-live="polite"></p></div>
+          <div class="ap-f" data-f="portfolio" style="--i:7"><label class="ap-lb" for="a-portfolio">ลิงก์ผลงาน / Portfolio <small>(ไม่บังคับ)</small></label><div class="ap-rw"><span class="ap-bg" aria-hidden="true"><svg class="ap-si" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path class="a" d="M10 14a4.500 4.500 0 0 0 6.400 0l3.700-3.700a4.500 4.500 0 1 0-6.400-6.400L12 5.600"/><path class="b" d="M14 10a4.500 4.500 0 0 0-6.400 0l-3.700 3.700a4.500 4.500 0 1 0 6.400 6.400l1.700-1.700"/></g></svg><i class="ap-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.500l2.600 2.500L12 5.500"/></svg></i></span><input class="ap-in" id="a-portfolio" name="portfolio" type="url" autocomplete="url" inputmode="url" placeholder="https://" aria-describedby="ae-portfolio"></div><p class="ap-er" id="ae-portfolio" aria-live="polite"></p></div>
         </div>
+        <div class="ap-cta"><p class="ap-cnt" id="ap-cnt" aria-live="polite" hidden></p><button type="submit" class="ap-go" id="ap-next"><span>ถัดไป: แบบสอบถามวัดลอจิก</span><svg class="ap-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13.500 5.500L20 12l-6.500 6.500"/></svg></button></div>
       </form>
-
-      <!-- STEP 2: LOGIC QUIZ (content to be provided) -->
-      <div class="quiz-ph th" id="quiz" hidden tabindex="-1">
-        <h3 style="margin:0;font-size:24px;font-weight:500">แบบสอบถามวัดลอจิก</h3>
-        <p style="margin:0;font-size:16px;font-weight:300;line-height:1.7">[จำนวนข้อ / เวลาที่ใช้]</p>
-        <div class="ph" style="min-height:220px;flex-direction:column;gap:8px">[ชุดคำถามวัดลอจิก — รอเนื้อหาจริง]</div>
-        <div class="nav-row">
-          <button class="btn btn-outline" type="button" id="quiz-back" style="padding:0 24px">ย้อนกลับ</button>
-          <button class="btn btn-dark" type="button" id="quiz-submit" style="padding:0 32px">ส่งให้ทีมบริหาร</button>
-        </div>
+      <div class="ap-quiz" id="quiz" data-p="2" hidden tabindex="-1" aria-labelledby="ap-qh">
+        <h3 id="ap-qh">แบบสอบถามวัดลอจิก</h3><p>ข้อมูลของคุณครบแล้ว เหลืออีกขั้นเดียวก่อนส่งให้ทีมบริหาร</p>
+        <div class="ap-wait"><svg class="ap-si" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500L1.500 7 12 12.500 22.500 7z"/><path d="M4.300 10.500L1.500 12 12 17.500 22.500 12l-2.800-1.500L12 14.600z"/><path d="M4.300 15.500L1.500 17 12 22.500 22.500 17l-2.800-1.500L12 19.600z"/></svg><b>รอชุดคำถามจากทีม Innovative Village</b><span>คำถามจะแสดงตรงนี้เมื่อพร้อม</span></div>
+        <div class="ap-cta"><button type="button" class="ap-back" id="quiz-back">ย้อนกลับ</button><button type="button" class="ap-go" id="quiz-submit"><span>ส่งให้ทีมบริหาร</span><svg class="ap-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13.500 5.500L20 12l-6.500 6.500"/></svg></button></div>
+        <p class="ap-er" id="ap-fail" role="alert"></p>
       </div>
-
-      <!-- STEP 3: DONE -->
-      <div class="success" id="intern-done" hidden tabindex="-1">
-        <svg width="56" height="40" viewBox="0 0 56 40" fill="none" aria-hidden="true"><path d="M3 38 L9 14 L28 3 L47 14 L53 38" stroke="#bcd732" stroke-width="6"></path></svg>
-        <h3>ส่งใบสมัครแล้ว</h3>
-        <p>ทีมบริหารจะพิจารณาและติดต่อกลับ [ภายในกี่วัน]</p>
-        <p class="meta" id="intern-ref"></p>
-        <a class="btn btn-ghost-lime" href="activities.html" style="align-self:flex-start">ดูผลงาน &amp; กิจกรรมของ Village</a>
+      <div class="ap-done" id="intern-done" data-p="3" hidden tabindex="-1"><span class="bk-bigok" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 25l7 7 14-15"/></svg></span>
+        <h3>ส่งใบสมัครเรียบร้อย</h3><p>ทีมบริหารจะพิจารณาและติดต่อกลับโดยเร็วที่สุด</p><p>หมายเลขใบสมัคร <b id="intern-ref"></b></p>
+        <a class="ap-back" href="activities.html">ดูผลงาน &amp; กิจกรรมของ Village</a></div>
       </div>
     </div>
   </div>
