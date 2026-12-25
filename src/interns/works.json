@@ -1,0 +1,25 @@
+{
+  "_help": "ใส่ข้อมูลจริงแทน null ช่องที่เป็น null แสดงข้อความในวงเล็บ [ ] ไม่ใส่ชื่อจริงของนักศึกษา ใช้สาขาและมหาวิทยาลัยแทน type ต้องเป็นหนึ่งใน types",
+  "totals": {"hired": null, "used": null, "awards": null, "thesis": null},
+  "types": ["เว็บและแอป", "ดีไซน์", "คอนเทนต์", "AI และข้อมูล"],
+  "works": [
+    {"type": "เว็บและแอป", "title": null, "problem": null, "role": null, "result": null, "major": null, "university": null, "team": null, "year": null, "image": null},
+    {"type": "ดีไซน์", "title": null, "problem": null, "role": null, "result": null, "major": null, "university": null, "team": null, "year": null, "image": null},
+    {"type": "คอนเทนต์", "title": null, "problem": null, "role": null, "result": null, "major": null, "university": null, "team": null, "year": null, "image": null},
+    {"type": "AI และข้อมูล", "title": null, "problem": null, "role": null, "result": null, "major": null, "university": null, "team": null, "year": null, "image": null},
+    {"type": "เว็บและแอป", "title": null, "problem": null, "role": null, "result": null, "major": null, "university": null, "team": null, "year": null, "image": null},
+    {"type": "ดีไซน์", "title": null, "problem": null, "role": null, "result": null, "major": null, "university": null, "team": null, "year": null, "image": null},
+    {"type": "AI และข้อมูล", "title": null, "problem": null, "role": null, "result": null, "major": null, "university": null, "team": null, "year": null, "image": null}
+  ],
+  "milestones": [
+    {"kind": "รางวัล", "year": null, "title": null, "text": null},
+    {"kind": "ใช้งานจริง", "year": null, "title": null, "text": null},
+    {"kind": "ได้งานต่อ", "year": null, "title": null, "text": null},
+    {"kind": "โปรเจกต์จบ", "year": null, "title": null, "text": null}
+  ],
+  "voices": [
+    {"quote": null, "major": null, "university": null, "year": null},
+    {"quote": null, "major": null, "university": null, "year": null},
+    {"quote": null, "major": null, "university": null, "year": null}
+  ]
+}

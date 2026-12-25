@@ -1,0 +1,10 @@
+{
+  "_help": "ใส่ตัวเลขจริงแทน null ทุกจุด แล้ว build ใหม่ กราฟจะวาดตามค่าจริงและป้าย 'รอข้อมูล' จะหายไปเอง ถ้าปล่อย null จะแสดงขีด — และแท่งเป็นรูปทรงตัวอย่าง",
+  "updated": null,
+  "totals": {"applied": null, "interned": null, "universities": null, "current": null},
+  "years": [{"label": "[ปี]", "value": null}, {"label": "[ปี]", "value": null}, {"label": "[ปี]", "value": null}, {"label": "[ปี]", "value": null}, {"label": "[ปี]", "value": null}],
+  "funnel": [{"label": "ส่งใบสมัคร", "value": null}, {"label": "ทำแบบสอบถามวัดลอจิก", "value": null}, {"label": "ผ่านการพิจารณา", "value": null}, {"label": "ฝึกงานจบ", "value": null}],
+  "fields": [{"label": "[สาขาวิชา]", "value": null}, {"label": "[สาขาวิชา]", "value": null}, {"label": "[สาขาวิชา]", "value": null}, {"label": "[สาขาวิชา]", "value": null}, {"label": "อื่นๆ", "value": null}],
+  "universities": [{"label": "[ชื่อมหาวิทยาลัย]", "value": null}, {"label": "[ชื่อมหาวิทยาลัย]", "value": null}, {"label": "[ชื่อมหาวิทยาลัย]", "value": null}, {"label": "[ชื่อมหาวิทยาลัย]", "value": null}, {"label": "อื่นๆ", "value": null}],
+  "teams": [{"label": "[ชื่อทีม]", "value": null}, {"label": "[ชื่อทีม]", "value": null}, {"label": "[ชื่อทีม]", "value": null}, {"label": "[ชื่อทีม]", "value": null}, {"label": "อื่นๆ", "value": null}]
+}
