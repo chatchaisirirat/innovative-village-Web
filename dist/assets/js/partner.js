@@ -23,7 +23,7 @@
     var cut = small.matches && plain && !open;
     cards.forEach(function (c) { var on = match.indexOf(c) >= 0 && (!cut || n < FEW); if (on) n++; c.hidden = !on; mark(c.querySelector('h3'), D[c.id].n, w); mark(c.querySelector('.pt-d'), D[c.id].d, w); });
     $('pt-empty').hidden = n > 0; var rest = match.length - n; $('pt-more').hidden = !rest; $('pt-more').textContent = 'ดูอีก ' + rest + ' บริษัท';
-    var up = small.matches && plain && open; pill.classList.toggle('up', up); pill.firstElementChild.textContent = up ? 'ย่อ' : 'ดูทั้งหมด';
+    var up = open; pill.classList.toggle('up', up); pill.firstElementChild.textContent = up ? 'ย่อ' : 'ดูทั้งหมด'; pill.setAttribute('aria-expanded', String(up)); $('pt-tools').hidden = !up;
     if (quiet) return; $('pt-live').textContent = 'แสดง ' + n + ' จาก ' + cards.length + ' บริษัท';
     if (reduce) { match.forEach(function (c) { c.classList.add('go'); }); return; }
     var k = 0; cards.forEach(function (c) {
@@ -36,10 +36,7 @@
   all('.pt-chip').forEach(function (b) { b.addEventListener('click', function () { chip(b.dataset.k); apply(); if (small.matches) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }); });
   var qT; q.addEventListener('input', function () { clearTimeout(qT); qT = setTimeout(apply, 200); });
   function reset() { chip('all'); q.value = ''; }
-  pill.addEventListener('click', function () {
-    var plain = kind === 'all' && !q.value.trim(); if (plain && small.matches) open = !open; else { reset(); open = true; }
-    apply(); if (plain && !small.matches) { cards[0].scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); if (!reduce) cards.forEach(function (c, i) { c.animate([{ transform: 'none' }, { transform: 'translateY(-8px)' }, { transform: 'none' }], { duration: 450, delay: i * 45 }); }); }
-  });
+  pill.addEventListener('click', function () { open = !open; if (!open) reset(); apply(); });
   $('pt-more').addEventListener('click', function () { open = true; apply(); cards[FEW].querySelector('.pt-link').focus({ preventScroll: true }); });
   $('pt-reset').addEventListener('click', function () { reset(); apply(); q.focus(); });
   if (small.addEventListener) small.addEventListener('change', function () { apply(true); });
