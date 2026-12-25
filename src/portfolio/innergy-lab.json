@@ -1,0 +1,49 @@
+{
+  "slug": "innergy-lab",
+  "old_page": "innergy-lab.html",
+  "name": "Innergy Lab",
+  "logo": "assets/img/partner/innergy.png",
+  "category": "Tech & AI",
+  "slogan": "เปลี่ยนงานวิจัยให้เป็นระบบที่ใช้งานได้จริง",
+  "cover": {"src": "assets/img/innergy/work-smart-craft.jpg", "alt": "ทีมงาน Innergy Lab บรรยายให้ผู้ประกอบการและชาวบ้านในศาลาใต้ร่มไม้", "pos": "left"},
+  "about": {
+    "text": "Innergy Lab เป็นบริษัทเทคโนโลยีจากเชียงใหม่ ก่อตั้งจากความร่วมมือของ Celestica Thailand และ CAMT มช. พัฒนาระบบ IoT ฮาร์ดแวร์สมองกลฝังตัว ซอฟต์แวร์ และพลังงานหมุนเวียน ตั้งแต่ต้นแบบในห้องแล็บจนติดตั้งใช้งานจริงในฟาร์ม โรงงาน และชุมชน",
+    "founded": 2560,
+    "photo": {"src": "assets/img/innergy/work-weather-station.jpg", "alt": "ทีมงานและเกษตรกรถือกล่องสถานีวัดอากาศในแปลงเกษตร"}
+  },
+  "stats": [
+    {"num": "5", "label": "ด้านบริการหลัก"},
+    {"num": "4", "label": "จังหวัดภาคเหนือ ใน Halal Smart Farm"},
+    {"num": "3", "label": "ประเทศที่ถ่ายทอดเทคโนโลยี"}
+  ],
+  "services": [
+    {"icon": "iot", "title": "ระบบ IoT & แพลตฟอร์ม", "text": "เซ็นเซอร์ กล่องควบคุม และระบบสั่งงานผ่านอินเทอร์เน็ต"},
+    {"icon": "chip", "title": "ฮาร์ดแวร์ & สมองกลฝังตัว", "text": "อุปกรณ์ตรวจวัดเฉพาะทาง กล้อง AI และตู้ควบคุมอัตโนมัติ"},
+    {"icon": "craft", "title": "Smart Craft", "text": "เชื่อมงานหัตถกรรมไทยเข้ากับ IoT เพื่อเพิ่มมูลค่า"},
+    {"icon": "code", "title": "เว็บไซต์ & ซอฟต์แวร์", "text": "เว็บไซต์ โมบายแอป และโครงสร้างพื้นฐานดิจิทัล"},
+    {"icon": "event", "title": "อีเวนต์ & ถ่ายทอดเทคโนโลยี", "text": "ประชุมวิชาการ สัมมนา นิทรรศการ และฝึกอบรม"}
+  ],
+  "works": [
+    {"src": "assets/img/innergy/work-halal-smart-farm.jpg", "title": "Halal Smart Farm", "year": "2566", "text": "ชุดโซลูชัน 5 ระบบย่อยสำหรับปลูกพืชสมุนไพร ร่วมกับศูนย์วิทยาศาสตร์ฮาลาล จุฬาฯ"},
+    {"src": "assets/img/innergy/work-training-set.jpg", "title": "Training Set ลุ่มแม่น้ำโขง", "year": "2566", "text": "ชุดฝึกความปลอดภัย AI & IoT ในโรงงาน ส่งมอบที่ สปป.ลาว และกัมพูชา"},
+    {"src": "assets/img/innergy/work-weather-station.jpg", "title": "สถานีวัดอากาศรายแปลง", "year": "", "text": "Weather Station และชุดวัดความชื้นในดิน ในแปลงเกษตรกรที่ลำปางและเชียงใหม่"},
+    {"src": "assets/img/innergy/work-smart-craft.jpg", "title": "บัณฑิตพันธุ์ใหม่ Smart Craft & IoT", "year": "", "text": "หลักสูตรนักพัฒนาหัตถกรรมอัจฉริยะ ร่วมกับมหาวิทยาลัยเชียงใหม่"}
+  ],
+  "timeline": [
+    {"year": "2560", "title": "ก่อตั้งใน Innovative Village", "text": "เริ่มจาก 3 โครงการวิจัยด้านพลังงานแสงอาทิตย์และเซ็นเซอร์"},
+    {"year": "2562–2565", "title": "ขยายสู่ระบบครบวงจร", "text": "ขึ้นทะเบียน Digital Provider กับ depa และร่วมทำหลักสูตรกับ มช."},
+    {"year": "2566", "title": "ออกสู่ลุ่มแม่น้ำโขง", "text": "พัฒนา Halal Smart Farm และส่งมอบชุดฝึกที่ลาวและกัมพูชา"},
+    {"year": "2567–ปัจจุบัน", "title": "AI & Smart City", "text": "วิจัยระบบ AI ตรวจจับโคเนื้อ และข้อมูลการท่องเที่ยวอัจฉริยะ"}
+  ],
+  "clients": [
+    {"name": "CAMT มหาวิทยาลัยเชียงใหม่", "logo": "assets/img/card-logo/camt.png"},
+    {"name": "ศูนย์วิทยาศาสตร์ฮาลาล จุฬาฯ", "logo": "assets/img/card-logo/halal.png"},
+    {"name": "depa", "logo": "assets/img/card-logo/depa.png"},
+    {"name": "มหาวิทยาลัยแม่ฟ้าหลวง", "logo": "assets/img/card-logo/mfu.png"},
+    {"name": "Celestica Thailand"},
+    {"name": "ARIST สปป.ลาว"},
+    {"name": "CamTech กัมพูชา"}
+  ],
+  "video": "",
+  "contact": {"phone": "065-039-9853", "email": "info@innergylab.com", "website": "https://www.innergylab.com/", "facebook": "https://facebook.com/innergylab", "line": ""}
+}

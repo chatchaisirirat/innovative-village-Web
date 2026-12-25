@@ -8,6 +8,8 @@ and contains only the <main> content. This script wraps it with the shared
 """
 import json, re, shutil, pathlib
 
+import portfolio
+
 SRC = pathlib.Path(__file__).resolve().parent
 DIST = SRC.parent / 'dist'
 
@@ -119,6 +121,10 @@ def main():
         meta = json.loads(m.group(1))
         (DIST / f.name).write_text(page(meta, raw[m.end():]), encoding='utf-8')
         print('built', f.name)
+    for f in sorted((SRC / 'portfolio').glob('*.json')):
+        name, meta, body = portfolio.render(json.loads(f.read_text(encoding='utf-8')))
+        (DIST / name).write_text(page(meta, body), encoding='utf-8')
+        print('built', name)
 
 
 if __name__ == '__main__':
