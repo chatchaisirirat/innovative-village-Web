@@ -580,7 +580,6 @@ section.is-flash:not(.st-office) .h2{background:linear-gradient(#BCD732,#BCD732)
 .sm-go:focus-visible{outline:2px solid #BCD732;outline-offset:4px}
 html.sm-lock{overflow:hidden}
 /* responsive */
-@media (max-width:1280px){.sm-cards{grid-template-columns:repeat(5,minmax(200px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;margin:0 -4px;scrollbar-width:none}.sm-cards::-webkit-scrollbar{display:none}.sm-card{scroll-snap-align:start}.sm-cards:hover .sm-card:not(:hover){opacity:1;scale:1}}
 @media (max-width:1100px){
   .sm{padding-top:0}
   .sm-photo{position:relative;width:100%;height:300px;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
@@ -636,3 +635,23 @@ body:has(.st-hero){background:#F4F6F1}
 .sm-pr{font:700 17px/1 'Montserrat',sans-serif;color:#7E9A12}
 .sm-pn{font-size:13px;color:var(--muted)}
 .sm-nw{white-space:nowrap}
+/* 3 + 2 cards: photo half / details half */
+.sm-ft{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+@media (min-width:1101px){
+  .sm-cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+  .sm-card{grid-column:span 2}
+  .sm-card:nth-child(4){grid-column:2 / span 2}
+  .sm-ph{aspect-ratio:16/10}
+  .sm-badge{width:64px;height:64px}
+  .sm-ph-in svg{width:56px;height:56px}
+  .sm-cb{padding:16px 20px 20px}
+  .sm-cb h3{font-size:23px}
+  .sm-row{grid-template-columns:22px 58px 1fr;gap:10px;font-size:15px}
+  .sm-row-price dd{min-height:40px}
+  .sm-ft{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding-top:4px}
+  .sm-best{margin:0}
+  .sm-book{flex:none;align-self:center;width:auto;margin:0;min-height:50px;padding:0 20px;gap:10px;font-size:17px}
+}
+@media (min-width:1101px) and (max-width:1380px){.sm-ph{aspect-ratio:4/3}.sm-cards{gap:20px}.sm-cb{padding:14px 16px 18px}}
+@media (min-width:1101px) and (max-width:1200px){.sm-ph{aspect-ratio:5/4}.sm-row{grid-template-columns:22px 54px 1fr;gap:7px}}
+@media (max-width:1100px){.sm-ph{aspect-ratio:6/5}}
