@@ -126,3 +126,31 @@
   upd();
   if (!reduce && 'IntersectionObserver' in window) { root.classList.add('js'); var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); root.classList.add('go'); } }, { threshold: .08 }); io.observe(root); }
 })();
+
+/* Internship landing: reveal, magnetic CTA, lime wipe into the form, sticky mini CTA */
+(function () {
+  'use strict';
+  var root = document.getElementById('intern-top'); if (!root) return;
+  var go = document.getElementById('ig-go'), mini = document.getElementById('ig-mini'), form = document.getElementById('apply'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function jump() { scrollTo({ top: form.getBoundingClientRect().top + scrollY - 70, behavior: 'instant' }); try { history.replaceState(history.state, '', '#apply'); } catch (e) { /* sandboxed */ } var f = document.getElementById('a-name'); if (f && f.offsetParent) f.focus({ preventScroll: true }); }
+  [go, mini].forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey) return; e.preventDefault(); if (reduce || !b.animate) { jump(); return; }
+      var r = b.getBoundingClientRect(), at = ' at ' + (r.left + r.width / 2) + 'px ' + (r.top + r.height / 2) + 'px)', w = document.createElement('i'); w.className = 'ig-wipe'; document.body.appendChild(w);
+      w.animate([{ clipPath: 'circle(0' + at }, { clipPath: 'circle(' + Math.hypot(innerWidth, innerHeight) + 'px' + at }], { duration: 600, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }).onfinish = function () { jump(); w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-out', fill: 'forwards' }).onfinish = function () { w.remove(); }; };
+    });
+  });
+  if (!('IntersectionObserver' in window)) return;
+  var seen = { go: true, form: false };
+  function sync() { var on = !seen.go && !seen.form && go.getBoundingClientRect().bottom < 0 && form.getBoundingClientRect().top > 0; mini.classList.toggle('on', on); mini.tabIndex = on ? 0 : -1; mini.setAttribute('aria-hidden', on ? 'false' : 'true'); }
+  new IntersectionObserver(function (e) { seen.go = e[0].isIntersecting; sync(); }).observe(go);
+  new IntersectionObserver(function (e) { seen.form = e[0].isIntersecting; sync(); }, { rootMargin: '0px 0px -12% 0px' }).observe(form);
+  if (reduce) return;
+  root.classList.add('js');
+  var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('go'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  root.querySelectorAll('[data-rv]').forEach(function (x) { io.observe(x); });
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    var box = go.parentNode; box.addEventListener('pointermove', function (e) { var r = box.getBoundingClientRect(); go.style.transform = 'translate(' + ((e.clientX - r.left) / r.width - .5) * 14 + 'px,' + ((e.clientY - r.top) / r.height - .5) * 10 + 'px)'; });
+    box.addEventListener('pointerleave', function () { go.style.transform = ''; });
+  }
+})();
