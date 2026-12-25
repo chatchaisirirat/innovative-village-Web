@@ -1,67 +1,51 @@
-<!--{"title": "Digital Twin — ผังพื้นที่ Innovative Village", "active": "twin", "script": "digital-twin.js"}-->
+<!--{"title": "Digital Twin — ผังพื้นที่ Innovative Village", "active": "twin", "css": "booking.css,digital-twin.css", "script": "units.js,digital-twin.js", "fonts": "https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap"}-->
 
-<div style="max-width:1280px;margin:0 auto;padding:56px 24px 96px;display:flex;flex-direction:column;gap:28px">
+<div class="bk dt" id="dt" data-own-reveal>
+  <svg class="dt-wave" viewBox="0 0 720 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dtw" x1="0" y1="0" x2="1" y2=".25"><stop offset=".1" stop-color="#E8F3B4" stop-opacity="0"/><stop offset=".62" stop-color="#DCEC8C"/><stop offset="1" stop-color="#A9C92E"/></linearGradient></defs><path d="M0 0C160 70 330 40 470 62S660 130 720 170V0z" fill="#fff"/><path d="M200 0C330 62 470 30 580 70S690 125 720 150V84C660 50 590 18 480 0z" fill="url(#dtw)"/></svg>
+  <div class="dt-w">
+    <header class="dt-head">
+      <div><p class="dt-eb"><i aria-hidden="true"></i>DIGITAL TWIN</p><h1><span>THE</span> <span class="g">VILLAGE</span></h1><p class="dt-sub">{ ผังออฟฟิศและพื้นที่ทั้งหมด — กดที่วงกลมบนผังเพื่อดูรายละเอียด }</p></div>
+      <div class="dt-fl" id="dt-fl" role="group" aria-label="กรองตามประเภทพื้นที่"><i class="dt-pill" aria-hidden="true"></i><button type="button" data-f="all" aria-pressed="true" style="--i:0"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v6H3zM14 4h7v3h-7zM14 11h7v3h-7zM3 14h7v6H3zM14 18h7v2h-7z" fill="currentColor"/></svg><span>ทั้งหมด</span></button><button type="button" data-f="tenant" aria-pressed="false" style="--i:1"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="4.500" width="15" height="11" rx="1.500"/><path d="M2 19.500h20l-2-4H4z"/></svg><span>ออฟฟิศให้เช่า</span></button><button type="button" data-f="cowork" aria-pressed="false" style="--i:2"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="9.500" r="2"/><circle cx="19" cy="9.500" r="2"/><path d="M7 19v-1.500a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4V19zM1.500 17v-1a3 3 0 0 1 4-2.800M22.500 17v-1a3 3 0 0 0-4-2.800"/></svg><span>Cowork</span></button><button type="button" data-f="facility" aria-pressed="false" style="--i:3"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8.500 4.700v9.600L12 21.500l-8.500-4.700V7.200zM3.500 7.200L12 12l8.500-4.800M12 12v9.500"/></svg><span>Facility</span></button><button type="button" data-f="villager" aria-pressed="false" style="--i:4"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 11.500L12 3.500l9.500 8M5 10v10.500h14V10M9.500 20.500v-6h5v6"/></svg><span>Villager</span></button><button type="button" data-f="common" aria-pressed="false" style="--i:5"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="2.200"/><circle cx="12" cy="12" r="2.200"/><circle cx="19" cy="12" r="2.200"/></g></svg><span>ส่วนกลาง</span></button></div>
+    </header>
 
-  <div class="head-row" style="gap:16px 32px">
-    <div class="head">
-      <p class="eyebrow">DIGITAL TWIN</p>
-      <h1 class="h1" style="font-size:clamp(32px,4vw,52px);line-height:1.1">THE VILLAGE</h1>
-      <p class="sub">{ ผังออฟฟิศและพื้นที่ทั้งหมด — กดที่วงกลมบนผังเพื่อดูรายละเอียด }</p>
-    </div>
-    <div id="filters" role="group" aria-label="ไฮไลต์ตามประเภท" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-  </div>
-
-  <div class="twin-wrap">
-    <!-- MAP -->
-    <div class="twin-map">
-      <div class="map" id="map">
-        <img src="assets/img/floorplan.jpg" alt="ผังออฟฟิศ Innovative Village: ยูนิต A, B, C, D รอบบ่อน้ำ ที่จอดรถด้านหน้า" width="1606" height="933">
+    <div class="dt-stage" id="dt-stage">
+      <div class="dt-mapc">
+        <div class="dt-frame" id="dt-frame"><div class="dt-view" id="dt-view">
+          <div class="dt-layer" id="dt-layer"><img src="assets/img/map/village-map.webp" alt="ผัง Innovative Village: อาคารโซน A B C D รอบบ่อน้ำและลำธาร ลานจอดรถหลังคาโซลาร์อยู่ด้านหน้า" width="2550" height="1535" draggable="false">
+            <svg class="dt-flow" viewBox="0 0 2040 1228" aria-hidden="true"><path d="M1000 646C1100 640 1130 760 1216 756S1430 728 1528 746 1760 830 1824 906M300 560C380 520 480 590 590 580M650 600C740 650 850 570 960 640"/></svg><i class="dt-cloud" aria-hidden="true"></i><div id="dt-marks"></div></div>
+          <div class="dt-tip" id="dt-tip" aria-hidden="true"></div>
+          <p class="dt-found" id="dt-found" role="status" aria-live="polite"></p>
+          <details class="dt-lgm" id="dt-lgm" open><summary aria-label="ซ่อนหรือแสดงคำอธิบายสี"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></summary><ul><li><i class="t-facility"></i>Facility</li><li><i class="t-tenant"></i>Tenant</li><li><i class="t-cowork"></i>Cowork</li><li><i class="t-villager"></i>Villager</li><li><i class="t-common"></i>Common</li></ul></details>
+          <div class="dt-ctl"><button type="button" id="dt-full" aria-label="ดูผังเต็มจอ" aria-pressed="false"><svg class="dt-l a" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="dt-l b" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div><button type="button" data-z="1" aria-label="ซูมเข้า"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-z="-1" aria-label="ซูมออก"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div></div>
+          <p class="dt-hint" id="dt-hint" aria-hidden="true">กด Ctrl ค้างแล้วเลื่อนล้อเมาส์เพื่อซูม</p>
+        </div><svg class="dt-edge" aria-hidden="true"><rect pathLength="1"/></svg></div>
+        <div class="dt-lg" id="dt-lg" role="group" aria-label="คำอธิบายสี กดเพื่อกรอง"><p>วงสีบนผัง:</p><button type="button" data-f="facility" aria-pressed="false"><i class="t-facility" aria-hidden="true"></i><b>Facility</b><span>(สิ่งอำนวยความสะดวก)</span></button><button type="button" data-f="tenant" aria-pressed="false"><i class="t-tenant" aria-hidden="true"></i><b>Tenant</b><span>(ผู้เช่า)</span></button><button type="button" data-f="cowork" aria-pressed="false"><i class="t-cowork" aria-hidden="true"></i><b>Cowork</b><span>(พื้นที่ทำงานร่วม)</span></button><button type="button" data-f="villager" aria-pressed="false"><i class="t-villager" aria-hidden="true"></i><b>Villager</b><span>(สมาชิกประจำ)</span></button><button type="button" data-f="common" aria-pressed="false"><i class="t-common" aria-hidden="true"></i><b>Common</b><span>(พื้นที่ส่วนกลาง)</span></button></div>
       </div>
-      <p class="th" style="margin:0;font-size:14px;font-weight:300;color:var(--muted)">วงสีบนผัง: ฟ้า Facility · เทา Tenant · ส้ม Cowork · เขียว Villager · เหลือง Common</p>
-    </div>
 
-    <!-- DETAIL PANEL -->
-    <aside class="panel" id="panel" aria-live="polite">
-      <div class="ph ph-b r-16-10" role="img" id="p-photo" aria-label="">[ภาพ]</div>
-      <button type="button" class="r3d-link" id="p-3d-link" hidden>
-        <span class="r3d-badge" aria-hidden="true">3D</span>
-        <b>ดูห้อง A3–A4 แบบ 3D</b>
-        <span>เปิดโมเดลขนาดใหญ่ด้านล่าง ↓</span>
-      </button>
-      <div class="in">
-        <div class="stack" style="gap:6px">
-          <span class="cat"><span class="dot" id="p-dot" aria-hidden="true"></span><span id="p-cat"></span></span>
-          <h2 id="p-code"></h2>
-          <p class="t" id="p-title"></p>
-          <p class="n" id="p-note"></p>
+      <aside class="dt-panel" id="panel" aria-label="รายละเอียดพื้นที่">
+        <button type="button" class="dt-grip" id="dt-grip" aria-label="ขยายหรือย่อรายละเอียด"><i aria-hidden="true"></i></button><button type="button" class="dt-close" id="dt-close" aria-label="ปิดรายละเอียด"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="dt-photo" id="p-photo"><div class="dt-ph" id="p-ph"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 3.500h16A2.500 2.500 0 0 1 22.500 6v12a2.500 2.500 0 0 1-2.500 2.500H4A2.500 2.500 0 0 1 1.500 18V6A2.500 2.500 0 0 1 4 3.500zm.300 2.800v9.200l4.200-4.700 4 4.500 2.500-2.700 4.700 4.400V6.300zM16 7.500a1.700 1.700 0 1 1 0 3.400 1.700 1.700 0 0 1 0-3.400z"/></svg><span id="p-pht"></span></div><svg class="dt-pw" viewBox="0 0 410 168" preserveAspectRatio="none" aria-hidden="true"><path d="M0 168C190 160 300 130 410 98V168z" fill="#E3F0A6"/><path d="M130 168C260 158 340 140 410 112V168z" fill="#C8E040"/><path d="M250 168C330 160 370 148 410 128V168z" fill="#A3BF1E"/></svg>
+          <button type="button" class="dt-3d" id="p-3d-link" hidden><b>3D</b><span>ดูห้อง A3–A4 แบบ 3D</span></button><button type="button" class="dt-exp" id="p-exp" aria-label="ดูตำแหน่งนี้บนผังเต็มจอ"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+        <div class="dt-in" id="dt-in">
+          <div class="dt-top"><span class="dt-badge"><i id="p-dot" aria-hidden="true"></i><span id="p-cat"></span></span><span class="dt-pn"><button type="button" id="p-prev" aria-label="พื้นที่ก่อนหน้า"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button><button type="button" id="p-next" aria-label="พื้นที่ถัดไป"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button></span></div>
+          <div aria-live="polite" id="p-live"><h2 id="p-code"></h2><p class="dt-t" id="p-title"></p><p class="dt-n" id="p-n"><i aria-hidden="true"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l5-3v15M9 21V3h7v18M16 9h4v12M2.500 21h19M12 7h1M12 11h1M12 15h1"/></svg></i><span id="p-note"></span></p></div>
+          <dl class="dt-dl" id="p-dl"></dl>
         </div>
-        <dl class="dl" id="p-dl"></dl>
-        <a class="btn btn-lime btn-md" id="p-cta" href="#" style="align-self:flex-start"></a>
-      </div>
-    </aside>
-  </div>
+        <a class="dt-cta" id="p-cta" href="booking.html"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M7 1.500a1 1 0 0 1 1 1v1h8v-1a1 1 0 1 1 2 0v1h1.500A2.500 2.500 0 0 1 22 6v13.500a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 19.500V6a2.500 2.500 0 0 1 2.500-2.500H6v-1a1 1 0 0 1 1-1zM4.500 9v10h15V9zM8 13h8v2H8z"/></svg><span></span><svg class="dt-l ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></a>
+      </aside>
+    </div>
 
-  <!-- 3D (A3–A4 only) — full width so it never needs fullscreen -->
     <div class="r3d r3d-wide" id="p-3d" hidden>
       <div class="r3d-stage" aria-label="โมเดล 3D ห้อง A3–A4 หมุนดูด้วยการลาก ซูมด้วยล้อเมาส์หรือสองนิ้ว"></div>
-      <button type="button" class="r3d-open" id="r3d-open">
-        <span class="r3d-badge" aria-hidden="true">3D</span>
-        <b>ดูห้อง A3–A4 แบบ 3D</b>
-        <span>หมุน ซูม และดูภายในห้องได้</span>
-      </button>
+      <button type="button" class="r3d-open" id="r3d-open"><span class="r3d-badge" aria-hidden="true">3D</span><b>ดูห้อง A3–A4 แบบ 3D</b><span>หมุน ซูม และดูภายในห้องได้</span></button>
       <p class="r3d-status" hidden></p>
-      <div class="r3d-tools" hidden>
-        <button type="button" data-r3d="roof" aria-pressed="false">หลังคา</button>
-        <button type="button" data-r3d="home">มุมเริ่มต้น</button>
-      </div>
+      <div class="r3d-tools" hidden><button type="button" data-r3d="roof" aria-pressed="false">หลังคา</button><button type="button" data-r3d="home">มุมเริ่มต้น</button></div>
       <p class="r3d-hint" hidden>ลากเพื่อหมุน · เลื่อนล้อ/จีบนิ้วเพื่อซูม · คลิกขวาลากเพื่อเลื่อน</p>
     </div>
 
-  <!-- LIST VIEW -->
-  <section aria-label="รายการยูนิตทั้งหมด" class="th" style="display:flex;flex-direction:column;gap:20px;padding-top:24px;border-top:1px solid var(--light)">
-    <h2 class="eyebrow" style="font-family:var(--font-en)">ALL UNITS · ยูนิตทั้งหมด</h2>
-    <div id="groups" style="display:flex;flex-direction:column;gap:20px"></div>
-    <p style="margin:0;font-size:15px;font-weight:300;color:var(--muted)">ยังไม่ระบุตำแหน่งบนผัง: Café ชั้น 1 — Lounge · Café ชั้น 2 — Library</p>
-  </section>
-
+    <section class="dt-list" aria-label="รายการพื้นที่ทั้งหมด">
+      <button type="button" class="dt-lt" id="dt-lt" aria-expanded="false" aria-controls="dt-groups"><svg class="dt-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>ดูแบบรายการ</span></button>
+      <div id="dt-groups" hidden><div class="dt-gr" id="groups"></div><p>ยังไม่ระบุตำแหน่งบนผัง: Café ชั้น 1 — Lounge · Café ชั้น 2 — Library</p></div>
+    </section>
+  </div>
 </div>
